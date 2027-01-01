@@ -1,0 +1,2493 @@
+{
+ "year": 2026,
+ "recipes": [
+  {
+   "team": 5940,
+   "variant": "division",
+   "drive": {},
+   "extra": 2.38,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 38.88
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.856
+   },
+   "endgame": null
+  },
+  {
+   "team": 5940,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -2.5,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 38.88
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 25,
+    "partialLoads": true,
+    "pickupTime": 3.9,
+    "scoreTime": 4.35,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 7407,
+   "variant": "division",
+   "drive": {},
+   "extra": 6.63,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 33.245
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.999
+   },
+   "endgame": null
+  },
+  {
+   "team": 7407,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -0.62,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 33.245
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 23,
+    "partialLoads": true,
+    "pickupTime": 1.9,
+    "scoreTime": 4.3,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 9470,
+   "variant": "division",
+   "drive": {},
+   "extra": -4.43,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 60.926
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.886
+   },
+   "endgame": null
+  },
+  {
+   "team": 9470,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -0.31,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 60.926
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 41,
+    "partialLoads": true,
+    "pickupTime": 2.6,
+    "scoreTime": 3.75,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 254,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 8.1,
+    "foc": true
+   },
+   "extra": -4.91,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 67.036
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.866
+   },
+   "endgame": null
+  },
+  {
+   "team": 254,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 8.1,
+    "foc": true
+   },
+   "extra": -2.56,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 67.036
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 38,
+    "partialLoads": true,
+    "pickupTime": 2.6,
+    "scoreTime": 5.4,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 6800,
+   "variant": "division",
+   "drive": {},
+   "extra": -4.43,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 42.064
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.945
+   },
+   "endgame": null
+  },
+  {
+   "team": 6800,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -4.42,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 42.064
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 45,
+    "partialLoads": true,
+    "pickupTime": 5,
+    "scoreTime": 5.61,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 8613,
+   "variant": "division",
+   "drive": {},
+   "extra": 6.63,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 7.855
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.832
+   },
+   "endgame": null
+  },
+  {
+   "team": 8613,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -3.57,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 7.855
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 20,
+    "partialLoads": true,
+    "pickupTime": 8.6,
+    "scoreTime": 2,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 1323,
+   "variant": "division",
+   "drive": {},
+   "extra": -4.43,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 57.91
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.956
+   },
+   "endgame": null
+  },
+  {
+   "team": 1323,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -3.32,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 57.91
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 37,
+    "partialLoads": true,
+    "pickupTime": 3.9,
+    "scoreTime": 4.8,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 4065,
+   "variant": "division",
+   "drive": {},
+   "extra": 22.32,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 6.747
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Tower",
+    "level": "Level 1",
+    "success": 0.8,
+    "executeTime": 3,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4065,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 25.88,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 6.747
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 1.1,
+    "scoreTime": 3.7,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Tower",
+    "level": "Level 1",
+    "success": 0.8,
+    "executeTime": 3,
+    "leaveAt": null
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 4414,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 7.67,
+    "foc": true
+   },
+   "extra": -6.72,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 60.756
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.984
+   },
+   "endgame": null
+  },
+  {
+   "team": 4414,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 7.67,
+    "foc": true
+   },
+   "extra": -3.52,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 60.756
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 44,
+    "partialLoads": true,
+    "pickupTime": 3.7,
+    "scoreTime": 4.8,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 1690,
+   "variant": "division",
+   "drive": {},
+   "extra": -4.43,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 66.416
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.895
+   },
+   "endgame": null
+  },
+  {
+   "team": 1690,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -1.42,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 66.416
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 35,
+    "partialLoads": true,
+    "pickupTime": 2.8,
+    "scoreTime": 4,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 5181,
+   "variant": "division",
+   "drive": {},
+   "extra": 36.71,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 10.937000000000001
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.515
+   },
+   "endgame": null
+  },
+  {
+   "team": 5181,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 44.86,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 10.937000000000001
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 3.1,
+    "scoreTime": 0.75,
+    "accuracy": 0.515
+   },
+   "endgame": null,
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 7769,
+   "variant": "division",
+   "drive": {},
+   "extra": -4.43,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 61.247
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.947
+   },
+   "endgame": null
+  },
+  {
+   "team": 7769,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -1.67,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 61.247
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 36,
+    "partialLoads": true,
+    "pickupTime": 3.4,
+    "scoreTime": 3.65,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 2056,
+   "variant": "division",
+   "drive": {},
+   "extra": -1.61,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 91.236
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.962
+   },
+   "endgame": null
+  },
+  {
+   "team": 2056,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0.43,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 91.236
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 41,
+    "partialLoads": true,
+    "pickupTime": 3.2,
+    "scoreTime": 3.7,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 3506,
+   "variant": "division",
+   "drive": {},
+   "extra": 19.46,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 17.806
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.687
+   },
+   "endgame": null
+  },
+  {
+   "team": 3506,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -6.52,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 17.806
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 8,
+    "partialLoads": true,
+    "pickupTime": 3.05,
+    "scoreTime": 6.4,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 6329,
+   "variant": "division",
+   "drive": {},
+   "extra": -1.61,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 59.031000000000006
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.851
+   },
+   "endgame": null
+  },
+  {
+   "team": 6329,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -3.29,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 59.031000000000006
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 21,
+    "partialLoads": true,
+    "pickupTime": 2.9,
+    "scoreTime": 3.5,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 2337,
+   "variant": "division",
+   "drive": {},
+   "extra": 6.63,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 36.971
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.848
+   },
+   "endgame": null
+  },
+  {
+   "team": 2337,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -3.46,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 36.971
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 20,
+    "partialLoads": true,
+    "pickupTime": 3.35,
+    "scoreTime": 5.75,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 4946,
+   "variant": "division",
+   "drive": {},
+   "extra": 6.63,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 40.49
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.865
+   },
+   "endgame": null
+  },
+  {
+   "team": 4946,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 1.65,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 40.49
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 25,
+    "partialLoads": true,
+    "pickupTime": 2.9,
+    "scoreTime": 3.2,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 6324,
+   "variant": "division",
+   "drive": {},
+   "extra": 2.38,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 9.565000000000001
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.822
+   },
+   "endgame": null
+  },
+  {
+   "team": 6324,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0.58,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 9.565000000000001
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 25,
+    "partialLoads": true,
+    "pickupTime": 1.45,
+    "scoreTime": 3.9,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 1678,
+   "variant": "division",
+   "drive": {},
+   "extra": -1.61,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 49.604
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.94
+   },
+   "endgame": null
+  },
+  {
+   "team": 1678,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -4.62,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 49.604
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 30,
+    "partialLoads": true,
+    "pickupTime": 4.6,
+    "scoreTime": 5.4,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 2481,
+   "variant": "division",
+   "drive": {},
+   "extra": -1.61,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 52.944
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.956
+   },
+   "endgame": null
+  },
+  {
+   "team": 2481,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -4.07,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 52.944
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 38,
+    "partialLoads": true,
+    "pickupTime": 5,
+    "scoreTime": 5.3,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 4915,
+   "variant": "division",
+   "drive": {},
+   "extra": 6.63,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 17.583
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.957
+   },
+   "endgame": null
+  },
+  {
+   "team": 4915,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 43.56,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 17.583
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 146,
+    "partialLoads": true,
+    "pickupTime": 2.55,
+    "scoreTime": 2.6,
+    "accuracy": 0.524
+   },
+   "endgame": null,
+   "note": "tracked cycle 104.7s from too few cycles; division calibration used"
+  },
+  {
+   "team": 868,
+   "variant": "division",
+   "drive": {},
+   "extra": 6.63,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 9.558
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.908
+   },
+   "endgame": null
+  },
+  {
+   "team": 868,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 14.82,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 9.558
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 3.2,
+    "scoreTime": 2.06,
+    "accuracy": 0.908
+   },
+   "endgame": null,
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 2046,
+   "variant": "division",
+   "drive": {},
+   "extra": -1.61,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 43.851
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.973
+   },
+   "endgame": null
+  },
+  {
+   "team": 2046,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -2.02,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 43.851
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 3.7,
+    "scoreTime": 4.46,
+    "accuracy": 1
+   },
+   "endgame": null
+  },
+  {
+   "team": 2910,
+   "variant": "division",
+   "drive": {},
+   "extra": -6.33,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 56.57599999999999
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 40,
+    "partialLoads": true,
+    "pickupTime": 8,
+    "scoreTime": 4,
+    "accuracy": 0.939
+   },
+   "endgame": null
+  },
+  {
+   "team": 2910,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -4.55,
+   "auto": {
+    "actions": [],
+    "pieces": [
+     {
+      "target": "Hub",
+      "source": null,
+      "count": 8
+     },
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "count": 56.57599999999999
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Hub",
+      "source": [
+       "Fuel",
+       "Neutral zone (recycled)"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 35,
+    "partialLoads": true,
+    "pickupTime": 5.16,
+    "scoreTime": 2.7,
+    "accuracy": 1
+   },
+   "endgame": null
+  }
+ ],
+ "matches": [
+  {
+   "key": "2026cmptx_f1m1",
+   "red": [
+    4065,
+    4414,
+    1323
+   ],
+   "blue": [
+    868,
+    2910,
+    2046
+   ],
+   "actual": {
+    "red": 451,
+    "blue": 518
+   },
+   "activeShifts": {
+    "red": [
+     1,
+     3
+    ],
+    "blue": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_f1m2",
+   "red": [
+    4065,
+    4414,
+    1323
+   ],
+   "blue": [
+    868,
+    2910,
+    2046
+   ],
+   "actual": {
+    "red": 671,
+    "blue": 561
+   },
+   "activeShifts": {
+    "red": [
+     2,
+     4
+    ],
+    "blue": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_f1m3",
+   "red": [
+    4065,
+    4414,
+    1323
+   ],
+   "blue": [
+    868,
+    2046,
+    2910
+   ],
+   "actual": {
+    "red": 712,
+    "blue": 406
+   },
+   "activeShifts": {
+    "red": [
+     2,
+     4
+    ],
+    "blue": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf10m1",
+   "red": [
+    8613,
+    6800,
+    254
+   ],
+   "blue": [
+    7407,
+    5940,
+    9470
+   ],
+   "actual": {
+    "red": 769,
+    "blue": 633
+   },
+   "activeShifts": {
+    "red": [
+     2,
+     4
+    ],
+    "blue": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf11m1",
+   "red": [
+    868,
+    2046,
+    2910
+   ],
+   "blue": [
+    4065,
+    4414,
+    1323
+   ],
+   "actual": {
+    "red": 565,
+    "blue": 667
+   },
+   "activeShifts": {
+    "red": [
+     1,
+     3
+    ],
+    "blue": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf12m1",
+   "red": [
+    8613,
+    6800,
+    254
+   ],
+   "blue": [
+    5181,
+    7769,
+    1690
+   ],
+   "actual": {
+    "red": 694,
+    "blue": 705
+   },
+   "activeShifts": {
+    "red": [
+     1,
+     3
+    ],
+    "blue": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf13m1",
+   "red": [
+    868,
+    2910,
+    2046
+   ],
+   "blue": [
+    5181,
+    7769,
+    1690
+   ],
+   "actual": {
+    "red": 616,
+    "blue": 605
+   },
+   "activeShifts": {
+    "red": [
+     1,
+     3
+    ],
+    "blue": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf1m1",
+   "red": [
+    7407,
+    5940,
+    9470
+   ],
+   "blue": [
+    868,
+    2910,
+    2046
+   ],
+   "actual": {
+    "red": 438,
+    "blue": 645
+   },
+   "activeShifts": {
+    "red": [
+     2,
+     4
+    ],
+    "blue": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf2m1",
+   "red": [
+    5181,
+    7769,
+    1690
+   ],
+   "blue": [
+    3506,
+    2056,
+    6329
+   ],
+   "actual": {
+    "red": 598,
+    "blue": 468
+   },
+   "activeShifts": {
+    "red": [
+     1,
+     3
+    ],
+    "blue": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf3m1",
+   "red": [
+    8613,
+    6800,
+    254
+   ],
+   "blue": [
+    4915,
+    2481,
+    1678
+   ],
+   "actual": {
+    "red": 717,
+    "blue": 627
+   },
+   "activeShifts": {
+    "red": [
+     2,
+     4
+    ],
+    "blue": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf4m1",
+   "red": [
+    4065,
+    4414,
+    1323
+   ],
+   "blue": [
+    6324,
+    4946,
+    2337
+   ],
+   "actual": {
+    "red": 842,
+    "blue": 479
+   },
+   "activeShifts": {
+    "red": [
+     2,
+     4
+    ],
+    "blue": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf5m1",
+   "red": [
+    7407,
+    5940,
+    9470
+   ],
+   "blue": [
+    3506,
+    2056,
+    6329
+   ],
+   "actual": {
+    "red": 693,
+    "blue": 594
+   },
+   "activeShifts": {
+    "red": [
+     2,
+     4
+    ],
+    "blue": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf6m1",
+   "red": [
+    4915,
+    2481,
+    1678
+   ],
+   "blue": [
+    6324,
+    4946,
+    2337
+   ],
+   "actual": {
+    "red": 678,
+    "blue": 691
+   },
+   "activeShifts": {
+    "red": [
+     2,
+     4
+    ],
+    "blue": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf7m1",
+   "red": [
+    868,
+    2910,
+    2046
+   ],
+   "blue": [
+    5181,
+    7769,
+    1690
+   ],
+   "actual": {
+    "red": 707,
+    "blue": 470
+   },
+   "activeShifts": {
+    "red": [
+     1,
+     3
+    ],
+    "blue": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf8m1",
+   "red": [
+    8613,
+    6800,
+    254
+   ],
+   "blue": [
+    4065,
+    4414,
+    1323
+   ],
+   "actual": {
+    "red": 617,
+    "blue": 678
+   },
+   "activeShifts": {
+    "red": [
+     2,
+     4
+    ],
+    "blue": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "key": "2026cmptx_sf9m1",
+   "red": [
+    5181,
+    7769,
+    1690
+   ],
+   "blue": [
+    6324,
+    4946,
+    2337
+   ],
+   "actual": {
+    "red": 826,
+    "blue": 513
+   },
+   "activeShifts": {
+    "red": [
+     2,
+     4
+    ],
+    "blue": [
+     1,
+     3
+    ]
+   }
+  }
+ ],
+ "opr": {
+  "254": 317.23,
+  "868": 162.98,
+  "1323": 333.14,
+  "1678": 283,
+  "1690": 324.85,
+  "2046": 286.95,
+  "2056": 330.6,
+  "2337": 180.56,
+  "2481": 290.83,
+  "2910": 402.67,
+  "3506": 107.4,
+  "4065": 123.14,
+  "4414": 423.63,
+  "4915": 176.12,
+  "4946": 188.35,
+  "5181": 60.16,
+  "5940": 216.47,
+  "6324": 183.24,
+  "6329": 269.94,
+  "6800": 315.54,
+  "7407": 201.56,
+  "7769": 333.38,
+  "8613": 149.17,
+  "9470": 322.48
+ }
+}

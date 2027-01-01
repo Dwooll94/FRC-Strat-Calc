@@ -15,8 +15,16 @@ import type {
   ArriveKind,
   FieldConfig,
   Drivetrain,
+  MatchSetup,
 } from './types';
 import { DEFAULT_DRIVETRAIN, x2Ratio } from './physics';
+import { buildRealRobot, type RealVariant, type RealYearData } from './realRobots';
+import real2023 from './data/real/2023.json';
+import real2024 from './data/real/2024.json';
+import real2025 from './data/real/2025.json';
+import real2026 from './data/real/2026.json';
+
+const REAL_DATA = { 2023: real2023, 2024: real2024, 2025: real2025, 2026: real2026 } as unknown as Record<2023 | 2024 | 2025 | 2026, RealYearData>;
 
 let counter = 0;
 export const uid = (prefix = 'id') => `${prefix}-${Date.now().toString(36)}-${(counter++).toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
@@ -88,10 +96,17 @@ function place<T extends { pos?: unknown; arrive?: ArriveKind }>(item: T, x: num
   return item;
 }
 
+/** Split a source into feeder stations that share its supply: [name, x, y, robots at once]. */
+function stations(src: PieceSource, arrive: ArriveKind, list: [string, number, number, number][], throwDistance: number | null = null) {
+  src.pos = null;
+  src.stations = list.map(([name, x, y, lanes]) => ({ id: uid('st'), name, pos: { x, y }, arrive, lanes, throwDistance }));
+  return src;
+}
+
 /** True if anything in the game has been placed on the field map. */
 export function hasFieldSpots(game: GameConfig) {
   return (
-    game.pieceTypes.some((p) => p.sources.some((s) => s.pos)) || game.targets.some((t) => t.pos) || game.endgameElements.some((e) => e.pos)
+    game.pieceTypes.some((p) => p.sources.some((s) => s.pos || s.stations?.some((st) => st.pos))) || game.targets.some((t) => t.pos) || game.endgameElements.some((e) => e.pos)
   );
 }
 
@@ -170,6 +185,8 @@ interface Preset {
   make: () => GameConfig;
   /** Optional preset-specific example robots; default is two generic contrasting robots. */
   robots?: (game: GameConfig) => RobotStrategy[];
+  /** Optional Match-tab lineup for the robots above. */
+  match?: (robots: RobotStrategy[]) => MatchSetup;
 }
 
 function blank(): GameConfig {
@@ -251,7 +268,7 @@ function chargedUp2023(): GameConfig {
   const charge = place(newEndgame('Charge station', [['Park', 2], ['Docked', 6], ['Engaged', 10]]), 3.89, 2.75);
   return {
     name: '2023-style (cone/cube grid, links)',
-    field: { length: 16.54, width: 8.02 },
+    field: { length: 16.54, width: 8.02, symmetry: 'mirror' },
     autoLength: 15,
     teleopLength: 135,
     endgameLength: 30,
@@ -338,10 +355,12 @@ function crescendo2024(): GameConfig {
     boostedPoints: 5,
     duration: 10,
     maxPieces: 4,
+    // The human player presses amplify when a robot is lined up at the speaker, not the moment 2 notes are banked.
+    trigger: 'staged',
   };
   return {
     name: '2024-style (speaker/amp, amplify, trap)',
-    field: { length: 16.54, width: 8.21 },
+    field: { length: 16.54, width: 8.21, symmetry: 'mirror' },
     autoLength: 15,
     teleopLength: 135,
     endgameLength: 20,
@@ -375,10 +394,16 @@ function robots2024(game: GameConfig): RobotStrategy[] {
     ],
   });
   const fromSource = { driveToPickup: 5, pickupTime: 1, driveToScore: 5, pickupAccuracy: 98 };
+  // Line up for a banked amplification; otherwise shoot unamplified.
+  const speakerPair = (): CyclePattern[] => [
+    newPattern(sourceHp.id, { ...fromSource, name: 'Source → speaker (amplified)', scoreTime: 1, scoreAccuracy: 90, targetId: speaker.id, when: { kind: 'boost-active', refId: amplify.id } }),
+    newPattern(sourceHp.id, { ...fromSource, name: 'Source → speaker', scoreTime: 1, scoreAccuracy: 90, targetId: speaker.id, when: { kind: 'boost-inactive', refId: amplify.id } }),
+  ];
 
   const a = newRobot(game, 0, { name: 'Speaker-only cycler' });
   a.auto = auto4();
-  a.teleop.patterns = [newPattern(sourceHp.id, { ...fromSource, name: 'Source → speaker', scoreTime: 1, scoreAccuracy: 90, targetId: speaker.id })];
+  a.teleop.repeatPatterns = true;
+  a.teleop.patterns = speakerPair();
   a.endgame = { ...a.endgame, elementId: stage.id, levelId: stage.levels[1].id, driveTime: 4, executeTime: 5, successRate: 90 };
 
   const b = newRobot(game, 1, { name: 'Amps 2, then speaker (loop)' });
@@ -394,13 +419,14 @@ function robots2024(game: GameConfig): RobotStrategy[] {
       targetId: amp.id,
       when: { kind: 'boost-inactive', refId: amplify.id },
     }),
-    newPattern(sourceHp.id, { ...fromSource, name: 'Speaker', scoreTime: 1, scoreAccuracy: 90, targetId: speaker.id, maxCycles: 3 }),
+    newPattern(sourceHp.id, { ...fromSource, name: 'Speaker (amplified)', scoreTime: 1, scoreAccuracy: 90, targetId: speaker.id, maxCycles: 3, when: { kind: 'boost-active', refId: amplify.id } }),
   ];
   b.endgame = { ...b.endgame, elementId: stage.id, levelId: stage.levels[1].id, driveTime: 4, executeTime: 5, successRate: 90 };
 
   const c = newRobot(game, 2, { name: 'Speaker + trap' });
   c.auto = auto4();
-  c.teleop.patterns = [newPattern(sourceHp.id, { ...fromSource, name: 'Source → speaker', scoreTime: 1, scoreAccuracy: 90, targetId: speaker.id })];
+  c.teleop.repeatPatterns = true;
+  c.teleop.patterns = speakerPair();
   c.endgame = {
     ...c.endgame,
     elementId: trap.id,
@@ -482,7 +508,7 @@ function rebuilt2026(): GameConfig {
   return {
     name: '2026-style (fuel, hub shifts, tower)',
     winRankingPoints: 3,
-    field: { length: 16.54, width: 8.07 },
+    field: { length: 16.54, width: 8.07, symmetry: 'rotational' },
     autoLength: 20,
     teleopLength: 140,
     endgameLength: 30,
@@ -569,8 +595,17 @@ function reefscape2025(): GameConfig {
   ]);
   coral.maxHeld = 1;
   algae.maxHeld = 1;
-  place(coral.sources[0], 1.2, 7.0, 'wall');
-  coral.sources[0].throwDistance = 1.5; // coral rolls out of the chute onto the floor
+  // Two double-wide coral stations in the corners of your wall, sharing the human player's coral.
+  // Coral rolls out of the chute onto the floor (up to ~1.5 m), where ground intakes grab it without tying up the station.
+  stations(
+    coral.sources[0],
+    'wall',
+    [
+      ['Left', 1.2, 7.0, 2],
+      ['Right', 1.2, 1.05, 2],
+    ],
+    1.5,
+  );
   place(coral.sources[1], 1.3, 4.03, 'through');
   place(algae.sources[0], 3.3, 4.03);
   place(algae.sources[1], 1.3, 4.03, 'through');
@@ -591,7 +626,7 @@ function reefscape2025(): GameConfig {
   return {
     name: '2025-style (reef, 1 coral + 1 algae held)',
     winRankingPoints: 3,
-    field: { length: 17.55, width: 8.05 },
+    field: { length: 17.55, width: 8.05, symmetry: 'rotational' },
     autoLength: 15,
     teleopLength: 135,
     endgameLength: 20,
@@ -690,7 +725,7 @@ function rapidReact2022(): GameConfig {
   const lower = place(t('Lower hub', 'shoot', cargo, 2, 1, null), 7.0, 4.1, 'wall');
   return {
     name: '2022-style (recycling shooter)',
-    field: { length: 16.46, width: 8.23 },
+    field: { length: 16.46, width: 8.23, symmetry: 'rotational' },
     autoLength: 15,
     teleopLength: 135,
     endgameLength: 30,
@@ -715,9 +750,14 @@ function ultimateAscent2013(): GameConfig {
     ['Ground', 6],
   ]);
   const colored = newPieceType('Colored disc', [['Feeder station', 6]]);
-  place(white.sources[0], 0.5, 7.6, 'wall');
+  // One double-wide and one single-wide feeder station, all drawing from the same discs.
+  const feeders: [string, number, number, number][] = [
+    ['Double-wide', 0.5, 7.6, 2],
+    ['Single-wide', 0.5, 0.6, 1],
+  ];
+  stations(white.sources[0], 'wall', feeders);
   place(white.sources[1], 8.2, 4.1, 'through');
-  place(colored.sources[0], 0.5, 7.6, 'wall');
+  stations(colored.sources[0], 'wall', feeders);
   const both = [white, colored];
   const high = t('High goal', 'shoot', both, 6, 3, null, { scoreTimeAdjust: 0.3 });
   const mid = t('Middle goals', 'shoot', both, 4, 2, null);
@@ -800,6 +840,40 @@ function robots2013(game: GameConfig): RobotStrategy[] {
   return [a, b, c];
 }
 
+/**
+ * Einstein finals with real robots: both versions of each finalist (division = fitted to division component OPRs,
+ * tracking = cycle times measured from Einstein video), with the Match tab set to the final, division version.
+ * tools/real-robots/ builds the data and checks every Einstein match.
+ */
+function einsteinFinal(year: 2023 | 2024 | 2025 | 2026, make: () => GameConfig, label: string): Preset {
+  const data = REAL_DATA[year];
+  const final = data.matches.find((m) => /_f1m1$/.test(m.key)) ?? data.matches[0];
+  const teams = [...final.red, ...final.blue];
+  const name = (team: number, v: RealVariant) => `${team} · ${v === 'division' ? 'division' : 'Einstein tracking'}`;
+  return {
+    key: `${year}-einstein`,
+    label: `${year} Einstein final — real robots (${label})`,
+    make,
+    robots: (game) =>
+      (['division', 'tracking'] as const).flatMap((v) =>
+        teams.map((team, i) => {
+          const rec = (t: number) => {
+            const r = data.recipes.find((x) => x.team === t && x.variant === v);
+            if (!r) throw new Error(`Real robots: no ${v} recipe for ${t} in ${year}`);
+            return r;
+          };
+          // Strategy can depend on the alliance (2024: speaker-only robots wait for a partner's amplification).
+          const partners = (i < 3 ? final.red : final.blue).filter((t) => t !== team).map(rec);
+          return buildRealRobot(game, rec(team), i + (v === 'tracking' ? 6 : 0), partners);
+        }),
+      ),
+    match: (robots) => {
+      const id = (team: number) => robots.find((r) => r.name === name(team, 'division'))?.id ?? null;
+      return { red: final.red.map(id), blue: final.blue.map(id), traffic: true };
+    },
+  };
+}
+
 export const PRESETS: Preset[] = [
   { key: 'blank', label: 'Generic starting point', make: blank },
   { key: '2013', label: '2013-style — feeder/ground discs, pyramid goal', make: ultimateAscent2013, robots: robots2013 },
@@ -808,13 +882,20 @@ export const PRESETS: Preset[] = [
   { key: '2024', label: '2024-style — speaker/amp, amplify, trap', make: crescendo2024, robots: robots2024 },
   { key: '2025', label: '2025-style — reef, coral + algae robots', make: reefscape2025, robots: robots2025 },
   { key: '2026', label: '2026-style — fuel, hub shifts (approx.)', make: rebuilt2026, robots: robots2026 },
+  einsteinFinal(2023, chargedUp2023, '2 × 6 robots'),
+  einsteinFinal(2024, crescendo2024, '2 × 6 robots'),
+  einsteinFinal(2025, reefscape2025, '2 × 6 robots'),
+  einsteinFinal(2026, rebuilt2026, '2 × 6 robots; one hub schedule for both sides'),
 ];
 
 /** Builds a preset plus example robots. */
 export function makeState(key = 'blank'): AppState {
   const preset = PRESETS.find((p) => p.key === key) ?? PRESETS[0];
   const game = preset.make();
-  if (preset.robots) return { game, robots: preset.robots(game) };
+  if (preset.robots) {
+    const robots = preset.robots(game);
+    return preset.match ? { game, robots, match: preset.match(robots) } : { game, robots };
+  }
   const a = newRobot(game, 0, { name: 'Fast single-piece cycler' });
   const b = newRobot(game, 1, { name: 'Slow multi-piece hauler' });
   b.teleop.patterns = [{ ...b.teleop.patterns[0], piecesPerCycle: 3, driveToPickup: 6, pickupTime: 5, driveToScore: 6, scoreTime: 5 }];

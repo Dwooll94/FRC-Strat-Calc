@@ -1,0 +1,5402 @@
+{
+ "year": 2023,
+ "recipes": [
+  {
+   "team": 687,
+   "variant": "division",
+   "drive": {},
+   "extra": 7.48,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.49
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.297
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.073
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.126
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.401
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.968
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.74,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 687,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -20,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.49
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.297
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.073
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.126
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.401
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.6,
+    "scoreTime": 3.25,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.74,
+    "executeTime": 6,
+    "leaveAt": null
+   },
+   "note": "tracked 6.6s cycle is faster than this preset allows"
+  },
+  {
+   "team": 972,
+   "variant": "division",
+   "drive": {},
+   "extra": 2.02,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.135
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.557
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.051
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.23
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.897
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.7816,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 972,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -20,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.135
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.557
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.051
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.23
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.6,
+    "scoreTime": 2.3,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.7816,
+    "executeTime": 6,
+    "leaveAt": 6.8
+   },
+   "note": "tracked 9.1s cycle is faster than this preset allows"
+  },
+  {
+   "team": 6328,
+   "variant": "division",
+   "drive": {},
+   "extra": 7.54,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.75
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 1.031
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.816
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.983
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.34,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 6328,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0.9,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.75
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 1.031
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.816
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.45,
+    "scoreTime": 3.7,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.34,
+    "executeTime": 6,
+    "leaveAt": 2
+   }
+  },
+  {
+   "team": 8085,
+   "variant": "division",
+   "drive": {},
+   "extra": 5.38,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.05
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.968
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.7816,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 8085,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 2.06,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.05
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.6,
+    "scoreTime": 3.4,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.7816,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 148,
+   "variant": "division",
+   "drive": {},
+   "extra": 2.02,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.786
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.347
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.285
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.924
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.78,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 148,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -2.13,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.786
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.347
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.285
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 2.8,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.78,
+    "executeTime": 6,
+    "leaveAt": 2
+   }
+  },
+  {
+   "team": 818,
+   "variant": "division",
+   "drive": {},
+   "extra": 5.36,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.681
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.531
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.115
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.101
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.86
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6799999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 818,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -20,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.681
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.531
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.115
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.101
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.6,
+    "scoreTime": 2.65,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6799999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   },
+   "note": "tracked 8.6s cycle is faster than this preset allows"
+  },
+  {
+   "team": 6329,
+   "variant": "division",
+   "drive": {},
+   "extra": 0.62,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.025
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.938
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.203
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.916
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.8799999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 6329,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 6.54,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.025
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.938
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.203
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 1.7,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.8799999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 125,
+   "variant": "division",
+   "drive": {},
+   "extra": 7.77,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.019
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 1.056
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.14
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.972
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.8,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 125,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -20,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.019
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 1.056
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.14
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 1,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.8,
+    "executeTime": 6,
+    "leaveAt": null
+   },
+   "note": "tracked 8.1s cycle is faster than this preset allows"
+  },
+  {
+   "team": 870,
+   "variant": "division",
+   "drive": {},
+   "extra": 7.44,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cube nodes",
+      "source": null,
+      "count": 0.805
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.684
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.11
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.886
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.96,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 870,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -0.48,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cube nodes",
+      "source": null,
+      "count": 0.805
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.684
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.11
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 1.8,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.96,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 5460,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.88,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.866
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.323
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.301
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.912
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 5460,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -1.03,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.866
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.323
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.301
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 2,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 59,
+   "variant": "division",
+   "drive": {},
+   "extra": 3.47,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cube nodes",
+      "source": null,
+      "count": 0.322
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.872
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.331
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.206
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.958
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.76,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 59,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -20,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cube nodes",
+      "source": null,
+      "count": 0.322
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.872
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.331
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.206
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 2,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.76,
+    "executeTime": 6,
+    "leaveAt": null
+   },
+   "note": "tracked 8.8s cycle is faster than this preset allows"
+  },
+  {
+   "team": 461,
+   "variant": "division",
+   "drive": {},
+   "extra": 5.28,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.051
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.662
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.083
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.109
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.967
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.8399999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 461,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -1.29,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.051
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.662
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.083
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.109
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.3,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.8399999999999999,
+    "executeTime": 6,
+    "leaveAt": 7.4
+   }
+  },
+  {
+   "team": 1678,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 5.755485893416928,
+    "foc": false
+   },
+   "extra": 1.87,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.878
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.507
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.804
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.897
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.9199999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1678,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 5.755485893416928,
+    "foc": false
+   },
+   "extra": 0.41,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.878
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.507
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.804
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 2.2,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.9199999999999999,
+    "executeTime": 6,
+    "leaveAt": 5.6
+   }
+  },
+  {
+   "team": 3476,
+   "variant": "division",
+   "drive": {},
+   "extra": 3.56,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.676
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.318
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 1.013
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.113
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.657
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.919
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6599999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 3476,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0.47,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.676
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.318
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 1.013
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.113
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.657
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.65,
+    "scoreTime": 1.1,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6599999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1323,
+   "variant": "division",
+   "drive": {},
+   "extra": 0.81,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.107
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 1.054
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.237
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.118
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 4
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.95
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.44000000000000006,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1323,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0.7,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.107
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 1.054
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.237
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.118
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 4
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 2.05,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.44000000000000006,
+    "executeTime": 6,
+    "leaveAt": 8
+   }
+  },
+  {
+   "team": 2609,
+   "variant": "division",
+   "drive": {},
+   "extra": 10.85,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.749
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.12
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.155
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.881
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.72,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2609,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 1.19,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.749
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.12
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.155
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.8,
+    "scoreTime": 5.41,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.72,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4096,
+   "variant": "division",
+   "drive": {},
+   "extra": 7.82,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.816
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.082
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.293
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.917
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.86,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4096,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -1,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.816
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.082
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.293
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 1.1,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.86,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4414,
+   "variant": "division",
+   "drive": {},
+   "extra": 0.63,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.137
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 1.576
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.906
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4414,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 4.01,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.137
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 1.576
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.3,
+    "scoreTime": 2.4,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6,
+    "executeTime": 6,
+    "leaveAt": 7.8
+   }
+  },
+  {
+   "team": 973,
+   "variant": "division",
+   "drive": {},
+   "extra": 3.3,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.431
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.282
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.761
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.331
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.325
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.979
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.86,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 973,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -20,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.431
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.282
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.761
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.331
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.325
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 1.1,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.86,
+    "executeTime": 6,
+    "leaveAt": 6.1
+   },
+   "note": "tracked 8.5s cycle is faster than this preset allows"
+  },
+  {
+   "team": 2075,
+   "variant": "division",
+   "drive": {},
+   "extra": 3.43,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.183
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.682
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.515
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.187
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.917
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.76,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2075,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -20,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 1.183
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.682
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.515
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.187
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 2.8,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.76,
+    "executeTime": 6,
+    "leaveAt": null
+   },
+   "note": "tracked 9.3s cycle is faster than this preset allows"
+  },
+  {
+   "team": 4607,
+   "variant": "division",
+   "drive": {},
+   "extra": 5.28,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.889
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.272
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.095
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.088
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.978
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.72,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4607,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -20,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.889
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.272
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.095
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.088
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 1,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.72,
+    "executeTime": 6,
+    "leaveAt": null
+   },
+   "note": "tracked 9.3s cycle is faster than this preset allows"
+  },
+  {
+   "team": 9312,
+   "variant": "division",
+   "drive": {},
+   "extra": 7.49,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cube nodes",
+      "source": null,
+      "count": 0.47
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 1.61
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.977
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.76,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 9312,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 8.38,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cube nodes",
+      "source": null,
+      "count": 0.47
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 1.61
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 1,
+    "accuracy": 0.977
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.76,
+    "executeTime": 6,
+    "leaveAt": null
+   },
+   "note": "tracked cycle 36.5s from too few cycles; division calibration used"
+  },
+  {
+   "team": 3655,
+   "variant": "division",
+   "drive": {},
+   "extra": 5.17,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.626
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.563
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.25
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.999
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.8799999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 3655,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -3.33,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.626
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.563
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.25
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.45,
+    "scoreTime": 3.5,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.8799999999999999,
+    "executeTime": 6,
+    "leaveAt": 2
+   }
+  },
+  {
+   "team": 5895,
+   "variant": "division",
+   "drive": {},
+   "extra": 3.3,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.658
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.254
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.067
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.334
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.909
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.64,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 5895,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.658
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.254
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.067
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.334
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 2.5,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.64,
+    "executeTime": 6,
+    "leaveAt": 2
+   }
+  },
+  {
+   "team": 6672,
+   "variant": "division",
+   "drive": {},
+   "extra": 2.02,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Mid – cone nodes",
+      "source": null,
+      "count": 1.185
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.162
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.309
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.917
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6799999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 6672,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 7.16,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Mid – cone nodes",
+      "source": null,
+      "count": 1.185
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.162
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.309
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.3,
+    "scoreTime": 2.4,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6799999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1746,
+   "variant": "division",
+   "drive": {},
+   "extra": 3.26,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cube nodes",
+      "source": null,
+      "count": 0.62
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.176
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 1.241
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.937
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6799999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1746,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 4.28,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cube nodes",
+      "source": null,
+      "count": 0.62
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.176
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 1.241
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 2.7,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6799999999999999,
+    "executeTime": 6,
+    "leaveAt": 2
+   }
+  },
+  {
+   "team": 3184,
+   "variant": "division",
+   "drive": {},
+   "extra": 5.18,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.669
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.597
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.125
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.937
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.66,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 3184,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -0.81,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.669
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.597
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.125
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.6,
+    "scoreTime": 2.05,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.66,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4329,
+   "variant": "division",
+   "drive": {},
+   "extra": 5.23,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.254
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.929
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.076
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.053
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.904
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.8400000000000001,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4329,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 8.76,
+   "auto": {
+    "actions": [
+     "Mobility",
+     "Auto engaged"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.254
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.929
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.076
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.053
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.7,
+    "scoreTime": 1.65,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.8400000000000001,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 5804,
+   "variant": "division",
+   "drive": {},
+   "extra": 7.74,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.927
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.059
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.12
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.435
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Double substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Double substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.2,
+    "accuracy": 0.945
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6199999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 5804,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 1.32,
+   "auto": {
+    "actions": [
+     "Mobility"
+    ],
+    "pieces": [
+     {
+      "target": "Top – cone nodes",
+      "source": null,
+      "count": 0.927
+     },
+     {
+      "target": "Mid – cone nodes",
+      "source": [
+       "Cone",
+       "Staged – loading side"
+      ],
+      "count": 0.059
+     },
+     {
+      "target": "Mid – cube nodes",
+      "source": [
+       "Cube",
+       "Staged – loading side"
+      ],
+      "count": 0.12
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Staged – bump side"
+      ],
+      "count": 0.435
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Top – cone nodes",
+      "source": [
+       "Cone",
+       "Single substation"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Top – cube nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Hybrid nodes",
+      "source": [
+       "Cube",
+       "Single substation"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 2.5,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Charge station",
+    "level": "Engaged",
+    "success": 0.6199999999999999,
+    "executeTime": 6,
+    "leaveAt": null
+   }
+  }
+ ],
+ "matches": [
+  {
+   "key": "2023cmptx_f1m1",
+   "red": [
+    1323,
+    4096,
+    4414
+   ],
+   "blue": [
+    5460,
+    125,
+    870
+   ],
+   "actual": {
+    "red": 213,
+    "blue": 141
+   }
+  },
+  {
+   "key": "2023cmptx_f1m2",
+   "red": [
+    1323,
+    4096,
+    4414
+   ],
+   "blue": [
+    5460,
+    125,
+    870
+   ],
+   "actual": {
+    "red": 209,
+    "blue": 203
+   }
+  },
+  {
+   "key": "2023cmptx_sf10m1",
+   "red": [
+    125,
+    5460,
+    870
+   ],
+   "blue": [
+    3476,
+    1678,
+    461
+   ],
+   "actual": {
+    "red": 206,
+    "blue": 203
+   }
+  },
+  {
+   "key": "2023cmptx_sf11m1",
+   "red": [
+    1323,
+    2609,
+    4414
+   ],
+   "blue": [
+    6329,
+    148,
+    818
+   ],
+   "actual": {
+    "red": 200,
+    "blue": 189
+   }
+  },
+  {
+   "key": "2023cmptx_sf12m1",
+   "red": [
+    125,
+    5460,
+    870
+   ],
+   "blue": [
+    973,
+    2075,
+    9312
+   ],
+   "actual": {
+    "red": 184,
+    "blue": 196
+   }
+  },
+  {
+   "key": "2023cmptx_sf13m1",
+   "red": [
+    818,
+    148,
+    6329
+   ],
+   "blue": [
+    5460,
+    125,
+    870
+   ],
+   "actual": {
+    "red": 181,
+    "blue": 203
+   }
+  },
+  {
+   "key": "2023cmptx_sf1m1",
+   "red": [
+    687,
+    6328,
+    972
+   ],
+   "blue": [
+    3184,
+    1746,
+    5804
+   ],
+   "actual": {
+    "red": 187,
+    "blue": 189
+   }
+  },
+  {
+   "key": "2023cmptx_sf2m1",
+   "red": [
+    3476,
+    1678,
+    461
+   ],
+   "blue": [
+    4414,
+    1323,
+    4096
+   ],
+   "actual": {
+    "red": 163,
+    "blue": 197
+   }
+  },
+  {
+   "key": "2023cmptx_sf3m1",
+   "red": [
+    148,
+    6329,
+    818
+   ],
+   "blue": [
+    6672,
+    3655,
+    5895
+   ],
+   "actual": {
+    "red": 200,
+    "blue": 169
+   }
+  },
+  {
+   "key": "2023cmptx_sf4m1",
+   "red": [
+    125,
+    5460,
+    870
+   ],
+   "blue": [
+    973,
+    2075,
+    9312
+   ],
+   "actual": {
+    "red": 201,
+    "blue": 194
+   }
+  },
+  {
+   "key": "2023cmptx_sf5m1",
+   "red": [
+    8085,
+    6328,
+    972
+   ],
+   "blue": [
+    1678,
+    461,
+    59
+   ],
+   "actual": {
+    "red": 166,
+    "blue": 176
+   }
+  },
+  {
+   "key": "2023cmptx_sf6m1",
+   "red": [
+    6672,
+    3655,
+    5895
+   ],
+   "blue": [
+    973,
+    2075,
+    9312
+   ],
+   "actual": {
+    "red": 164,
+    "blue": 207
+   }
+  },
+  {
+   "key": "2023cmptx_sf7m1",
+   "red": [
+    4329,
+    1746,
+    3184
+   ],
+   "blue": [
+    4414,
+    4096,
+    1323
+   ],
+   "actual": {
+    "red": 129,
+    "blue": 174
+   }
+  },
+  {
+   "key": "2023cmptx_sf8m1",
+   "red": [
+    148,
+    6329,
+    818
+   ],
+   "blue": [
+    125,
+    5460,
+    870
+   ],
+   "actual": {
+    "red": 204,
+    "blue": 192
+   }
+  },
+  {
+   "key": "2023cmptx_sf9m1",
+   "red": [
+    4329,
+    1746,
+    3184
+   ],
+   "blue": [
+    2075,
+    973,
+    4607
+   ],
+   "actual": {
+    "red": 173,
+    "blue": 203
+   }
+  }
+ ],
+ "opr": {
+  "59": 62.86,
+  "125": 59.01,
+  "148": 60.49,
+  "461": 52.7,
+  "687": 57.7,
+  "818": 54.24,
+  "870": 49.71,
+  "972": 66.57,
+  "973": 68.28,
+  "1323": 79.31,
+  "1678": 73.16,
+  "1746": 64.52,
+  "2075": 65.56,
+  "2609": 40.4,
+  "3184": 56.41,
+  "3476": 64.3,
+  "3655": 61.15,
+  "4096": 47.64,
+  "4329": 53.7,
+  "4414": 65,
+  "4607": 59.44,
+  "5460": 67.33,
+  "5804": 54.29,
+  "5895": 58.18,
+  "6328": 49.76,
+  "6329": 76.9,
+  "6672": 58.66,
+  "8085": 51.6,
+  "9312": 51.3
+ }
+}

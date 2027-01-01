@@ -17,6 +17,9 @@ export interface FieldConfig {
   length: number;
   /** Side to side, meters (≈8.1). */
   width: number;
+  /** How the two alliances' halves relate (for putting opponents on your map): 'mirror' = reflected across
+   *  the centre line (2023, 2024), 'rotational' = turned 180° about the field centre (2022, 2025, 2026). Default mirror. */
+  symmetry?: 'mirror' | 'rotational';
 }
 
 /**
@@ -25,6 +28,23 @@ export interface FieldConfig {
  *  - piece-limited: only so many game pieces are available to the alliance (2013 feeder station) → PieceSource.supply
  * Unlimited / recycling games (2022, 2026) leave both blank.
  */
+
+/**
+ * One physical feeder station of a source. Stations of the same source share its supply
+ * (2025: two coral stations; 2013: a double-wide and a single-wide feeder drawing from the same discs).
+ */
+export interface FeederStation {
+  id: string;
+  name: string;
+  pos?: FieldPoint | null;
+  arrive?: ArriveKind;
+  /** Pieces can be thrown / roll out up to this many meters onto the floor. */
+  throwDistance?: number | null;
+  /** Robots it can serve at once (double-wide = 2). Default 1. */
+  lanes?: number;
+  /** Whether a robot grabbing a thrown-out piece off the floor still ties up a lane. Default false. */
+  throwOccupies?: boolean;
+}
 
 /** Where pieces of a type come from: feeder station, ground/center line, etc. */
 export interface PieceSource {
@@ -39,6 +59,8 @@ export interface PieceSource {
   throwDistance?: number | null;
   /** How robots usually arrive here. Default 'stop'. */
   arrive?: ArriveKind;
+  /** Several stations sharing this source's supply. When set, their spots replace pos/arrive/throwDistance above. */
+  stations?: FeederStation[];
 }
 
 export interface GamePieceType {
@@ -89,6 +111,12 @@ export interface BoostWindow {
   boostedPoints: number;
   duration: number;
   maxPieces: number | null;
+  /**
+   * When a charged window opens. 'charged' (default): the moment it is charged. 'staged': it is banked until a robot
+   * that lines up for it (has a "while boosted" pattern) reaches the boosted target with a piece, and opens as that
+   * piece scores: a human player pressing the button (2024 amplify). Charging pauses while banked or open.
+   */
+  trigger?: 'charged' | 'staged';
 }
 
 /**
@@ -219,10 +247,12 @@ export interface CyclePattern {
    *  'pickup' = right where it picked up (full-court shooter, passing from the neutral zone), 'custom' = scoreFromPos. */
   scoreFrom?: 'target' | 'pickup' | 'custom';
   scoreFromPos?: FieldPoint | null;
-  /** Override how the robot arrives at the pickup / scoring spot. null/undefined = the location's default. */
+  /** Use only this station of a multi-station source. null = whichever is fastest (drive + waiting for a free spot). */
+  stationId?: string | null;
   /** Grab the piece off the floor after it's thrown / rolled out of the station (needs a ground intake
    *  and a source with throwDistance). The pickup spot moves toward the robot by up to that distance. */
   pickupFromFloor?: boolean;
+  /** Override how the robot arrives at the pickup / scoring spot. null/undefined = the location's default. */
   pickupArrive?: ArriveKind | null;
   scoreArrive?: ArriveKind | null;
 }
@@ -261,6 +291,21 @@ export interface Drivetrain {
   pathFactor: number;
   /** Seconds added to every drive leg: lining up, traffic, driver reaction. */
   legOverhead: number;
+  /** Very low and compact in its driving configuration: raises the speed and acceleration caps (less tipping). */
+  lowProfile?: boolean;
+}
+
+/**
+ * Teleop defense: instead of cycling, the robot guards a choke point where the opponents already have traffic
+ * (2024: between a stage leg and their source; 2026: a trench or bump). Only acts in a full match (field drive mode).
+ */
+export interface Defense {
+  /** Where it plays, in its own alliance's field frame. */
+  pos: FieldPoint;
+  /** Opposing legs passing within this many meters are slowed. */
+  radius: number;
+  /** Seconds added to each opposing cycle whose route passes through. */
+  delay: number;
 }
 
 export interface RobotStrategy {
@@ -270,6 +315,8 @@ export interface RobotStrategy {
   visible: boolean;
   /** Missing on old saves = manual drive times. */
   drive?: Drivetrain;
+  /** Plays defense in teleop instead of cycling (auto and endgame as normal). */
+  defense?: Defense | null;
   auto: {
     actionIds: string[];
     scores: AutoScore[];
@@ -315,6 +362,8 @@ export interface RobotStrategy {
 export interface MatchSetup {
   red: (string | null)[];
   blue: (string | null)[];
+  /** Robots slow each other down when their paths cross (field drive mode). Default on. */
+  traffic?: boolean;
 }
 
 export interface AppState {

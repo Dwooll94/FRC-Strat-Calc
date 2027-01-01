@@ -6,6 +6,12 @@ import type { ArriveKind, Drivetrain, FieldPoint, X2Set } from './types';
  * Each motor follows a linear torque–speed curve, capped by the stator current limit; total force is
  * capped by wheel traction (μ·m·g). The robot accelerates from rest, then brakes at the best rate the
  * current limit / traction allow, so it stops on the target. Losses are lumped into two efficiencies.
+ *
+ * Real drivers don't use all of that. Match tracking (2023 Zebra, Einstein 2023–2026) shows robots level off
+ * at about 65–92% of free speed (and rarely above ~4.5 m/s) and launch at about 4–6 m/s², well under the traction limit. Taller robots
+ * have to be gentler (tipping, driver caution); very low, compact robots get closer to the physics. So the
+ * profile is capped at a fraction of free speed and at an acceleration/braking limit, with higher caps
+ * for a robot marked very low and compact. See docs/elite-action-timings.md, "Driving".
  */
 
 export const KRAKEN_X60 = { freeRpm: 6000, stallTorque: 7.09, stallCurrent: 366 };
@@ -21,6 +27,18 @@ const BATTERY_R = 0.018;
 /** Gearbox / wheel efficiency on torque. */
 const TORQUE_EFF = 0.95;
 const LB = 0.4536;
+
+/**
+ * Driver/software caps fitted to elite match tracking. Cruise speed is the lower of a fraction of theoretical
+ * free speed and an absolute speed: tall robots top out around 4.2–4.6 m/s however tall they're geared
+ * (2910 2023 at 23 ft/s held 62–70%, 3061 2024 at 19.5 ft/s 67%; 16 ft/s robots 87–91%).
+ */
+export const DRIVE_CAPS = {
+  normal: { cruiseFraction: 0.9, maxSpeed: 4.5, accelCap: 6 },
+  /** Very low and compact (1690 2024: held 5.0 m/s, 91% of free speed; 2910 2023: 5.55 m/s for 1 s, launches up to 8 m/s²). */
+  lowProfile: { cruiseFraction: 0.92, maxSpeed: 5.5, accelCap: 8 },
+};
+export const driveCaps = (dt: Drivetrain) => (dt.lowProfile ? DRIVE_CAPS.lowProfile : DRIVE_CAPS.normal);
 
 /**
  * WCP Swerve X2 (X2i / X2c / X2t share ratios). Gear path:
@@ -55,7 +73,8 @@ export const DEFAULT_DRIVETRAIN: Drivetrain = {
   supplyLimit: 60,
   wheelCof: 1.1,
   pathFactor: 1.15,
-  legOverhead: 0.4,
+  legOverhead: 0.1,
+  lowProfile: false,
 };
 
 interface Profile {
@@ -77,7 +96,7 @@ const MAX_T = 6;
 const cache = new Map<string, Profile>();
 
 function profile(dt: Drivetrain): Profile {
-  const key = `${dt.gearRatio}|${dt.massLb}|${dt.currentLimit}|${dt.supplyLimit}|${dt.wheelCof}|${dt.foc !== false}`;
+  const key = `${dt.gearRatio}|${dt.massLb}|${dt.currentLimit}|${dt.supplyLimit}|${dt.wheelCof}|${dt.foc !== false}|${!!dt.lowProfile}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const gr = Math.max(1, dt.gearRatio);
@@ -91,7 +110,10 @@ function profile(dt: Drivetrain): Profile {
   const statorLim = Math.max(1, Math.min(motor.stallCurrent, dt.currentLimit));
   const supplyLim = Math.max(1, dt.supplyLimit ?? 60);
   const limTorque = kt * statorLim;
-  const traction = Math.max(0.1, dt.wheelCof) * m * G;
+  const caps = driveCaps(dt);
+  // Traction and the driver/software acceleration cap both limit the push; the cap also limits braking.
+  const traction = Math.min(Math.max(0.1, dt.wheelCof) * m * G, caps.accelCap * m);
+  const vCap = Math.min(caps.maxSpeed, caps.cruiseFraction * ((motor.freeRpm * 2 * Math.PI) / 60 / gr) * WHEEL_RADIUS);
   /** Stator current per motor at motor speed w: limited by voltage (with battery sag), stator limit and supply limit. */
   const R4 = MOTORS * BATTERY_R; // every motor's supply current flows through the battery
   const currentAt = (w: number) => {
@@ -114,6 +136,7 @@ function profile(dt: Drivetrain): Profile {
     return I;
   };
   const forceAt = (v: number) => {
+    if (v >= vCap) return 0;
     const w = (v / WHEEL_RADIUS) * gr; // motor rad/s
     const tq = kt * currentAt(w);
     return Math.min(traction, (MOTORS * tq * gr * TORQUE_EFF) / WHEEL_RADIUS);
@@ -127,7 +150,7 @@ function profile(dt: Drivetrain): Profile {
     const a1 = forceAt(v[i - 1]) / m;
     const vm = v[i - 1] + (a1 * DT) / 2;
     const a2 = forceAt(vm) / m;
-    v[i] = v[i - 1] + a2 * DT;
+    v[i] = Math.min(vCap, v[i - 1] + a2 * DT);
     x[i] = x[i - 1] + vm * DT;
     t[i] = i * DT;
   }
@@ -252,14 +275,23 @@ export function totalDriveTime(dt: Drivetrain, legs: LegRec[]) {
   return s;
 }
 
-/** Gear ratio (4:1 – 10:1) that minimizes total drive time over these legs. */
+/** Ratios within this fraction of the fastest count as equally fast; the one with the most torque wins. */
+export const RATIO_TIE = 0.0025;
+
+/**
+ * Gear ratio (4:1 – 10:1) that minimizes total drive time over these legs. When many ratios are about
+ * equally fast (short legs, where the acceleration cap binds), pick the one with the most torque
+ * (highest ratio): it pushes harder and draws less current for the same cycle time.
+ */
 export function bestRatio(dt: Drivetrain, legs: LegRec[]) {
-  let best = { ratio: dt.gearRatio, time: Infinity };
+  const runs: { ratio: number; time: number }[] = [];
   for (let r = 4; r <= 10.0001; r += 0.05) {
     const ratio = Math.round(r * 100) / 100;
-    const time = totalDriveTime({ ...dt, gearRatio: ratio }, legs);
-    if (time < best.time - 1e-9) best = { ratio, time };
+    runs.push({ ratio, time: totalDriveTime({ ...dt, gearRatio: ratio }, legs) });
   }
+  const fastest = Math.min(...runs.map((x) => x.time));
+  let best = { ratio: dt.gearRatio, time: Infinity };
+  for (const x of runs) if (x.time <= fastest * (1 + RATIO_TIE) + 1e-9) best = x;
   return best;
 }
 

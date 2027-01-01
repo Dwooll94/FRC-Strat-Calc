@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import type { GameConfig, MatchSetup, RobotStrategy } from '../types';
-import { allSources, opponentEvents, simulateAlliance, summarizeEvents, type AllianceResult } from '../sim';
+import { TRAFFIC, allSources, opponentEvents, simulateMatch, summarizeEvents, type AllianceResult } from '../sim';
 import { ScoreChart, type ChartResult } from './ScoreChart';
 import { FieldMap } from './FieldMap';
-import { SelectField } from './fields';
+import { Check, SelectField } from './fields';
 
 type Side = 'red' | 'blue';
 const SIDES: { key: Side; name: string; colorSlot: number }[] = [
@@ -31,8 +31,7 @@ export function MatchView({ game, robots, match, onChange }: Props) {
   const lineup = (side: Side) => (match[side] ?? []).slice(0, SLOTS).map((id) => (id ? byId.get(id) : undefined)).filter((r): r is RobotStrategy => !!r);
 
   const sim = useMemo(() => {
-    const red = simulateAlliance(game, lineup('red'));
-    const blue = simulateAlliance(game, lineup('blue'));
+    const { red, blue } = simulateMatch(game, lineup('red'), lineup('blue'), { traffic: match.traffic !== false });
     // Each side's score includes points the other side's scoring hands it (2025 processor).
     const redFinal = summarizeEvents(game, [...red.events, ...opponentEvents(game, blue)]);
     const blueFinal = summarizeEvents(game, [...blue.events, ...opponentEvents(game, red)]);
@@ -75,8 +74,15 @@ export function MatchView({ game, robots, match, onChange }: Props) {
         <p className="muted small">
           Build two alliances from the robots on page 2 (a design can be used more than once). Each alliance shares its slot limits, piece supplies,
           boosts and set bonuses, so partners compete for the same nodes and pieces. Robots claim work in time order, whoever finishes first gets it.
-          “Share of limits” from page 2 is ignored here; partners are real.
+          “Share of limits” from page 2 is ignored here; partners are real. Both alliances run together, so with Traffic on, robots whose paths
+          cross (partners or opponents) slow each other down.
         </p>
+        <Check
+          label="Traffic"
+          checked={match.traffic !== false}
+          onChange={(v) => onChange({ ...match, traffic: v })}
+          hint={`Field drive mode: each robot (partner or opponent) whose path passes within ${TRAFFIC.radius} m at the same time costs about ${TRAFFIC.partner} s (partner) / ${TRAFFIC.opponent} s (opponent) to both robots, weighted by a ${Math.round(TRAFFIC.meetChance * 100)}% chance they really meet (real paths spread out). Measured from 2023 Zebra tracking: about 0.5 s per full-field leg. Opponents are placed using the field symmetry on the Game page.`}
+        />
         <div className="match-grid">
           {SIDES.map((s, si) => (
             <div key={s.key} className={`alliance-pick alliance-${s.key}`} style={{ order: si === 0 ? 0 : 2 }}>
@@ -174,6 +180,8 @@ function AllianceDetail({
                   <th>Total</th>
                   <th>Cycles</th>
                   <th>Idle</th>
+                  <th title="Teleop seconds lost to robots passing close by (partners and opponents)">Traffic</th>
+                  <th title="Teleop seconds lost to opposing defenders guarding choke points on this robot's routes">Defended</th>
                 </tr>
               </thead>
               <tbody>
@@ -196,6 +204,8 @@ function AllianceDetail({
                     <td className={r.idleTime > 5 || r.warnings.some((w) => w.includes('idles')) ? 'bad' : ''}>
                       {r.warnings.some((w) => w.includes('idles')) ? 'yes' : r.idleTime > 0.5 ? `${r.idleTime.toFixed(0)}s` : '—'}
                     </td>
+                    <td>{r.trafficTime > 0.05 ? `${r.trafficTime.toFixed(1)}s` : '—'}</td>
+                    <td>{lineup[i].defense ? 'defending' : r.defenseTime > 0.05 ? `${r.defenseTime.toFixed(1)}s` : '—'}</td>
                   </tr>
                 ))}
                 {fromOpp > 0.05 && (

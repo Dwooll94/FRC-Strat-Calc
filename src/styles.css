@@ -286,3 +286,8 @@ table.results .total { font-weight: 700; }
 .ms-result { font-weight: 700; font-size: 15px; }
 .ms-rp { display: flex; flex-direction: column; gap: 2px; }
 @media (max-width: 800px) { .match-grid { grid-template-columns: 1fr; } .match-score { order: -1 !important; } }
+
+.station-list { display: flex; flex-direction: column; gap: 4px; padding: 0 0 6px 8px; }
+.station-row { align-items: center; }
+.station-row .field input[type='text'] { width: 120px; }
+.link-btn { align-self: flex-start; border-style: dashed; }

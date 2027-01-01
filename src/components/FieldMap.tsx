@@ -22,13 +22,22 @@ interface Item {
   arrive: ArriveKind;
   /** Sources only: how far pieces can be thrown / roll out. */
   reach?: number | null;
+  /** Set when this item is one feeder station of a multi-station source. */
+  stationId?: string;
 }
 
 function items(game: GameConfig): Item[] {
   const out: Item[] = [];
   for (const p of game.pieceTypes)
-    for (const s of p.sources)
+    for (const s of p.sources) {
+      const base = p.sources.length > 1 ? `${p.name} – ${s.name}` : p.name;
+      if (s.stations?.length) {
+        for (const st of s.stations)
+          out.push({ key: `station:${s.id}:${st.id}`, kind: 'source', id: s.id, stationId: st.id, label: `${base} (${st.name})`, pos: st.pos ?? null, arrive: st.arrive ?? 'stop', reach: st.throwDistance ?? null });
+        continue;
+      }
       out.push({ key: `source:${s.id}`, kind: 'source', id: s.id, label: p.sources.length > 1 ? `${p.name} – ${s.name}` : p.name, pos: s.pos ?? null, arrive: s.arrive ?? 'stop', reach: s.throwDistance ?? null });
+    }
   for (const t of game.targets) out.push({ key: `target:${t.id}`, kind: 'target', id: t.id, label: t.name, pos: t.pos ?? null, arrive: t.arrive ?? 'stop' });
   for (const e of game.endgameElements) out.push({ key: `endgame:${e.id}`, kind: 'endgame', id: e.id, label: e.name, pos: e.pos ?? null, arrive: e.arrive ?? 'stop' });
   return out;
@@ -36,6 +45,14 @@ function items(game: GameConfig): Item[] {
 
 /** Return a copy of the game with one item's position / arrival changed. */
 function patchItem(game: GameConfig, it: Item, patch: { pos?: FieldPoint | null; arrive?: ArriveKind; throwDistance?: number | null }): GameConfig {
+  if (it.kind === 'source' && it.stationId)
+    return {
+      ...game,
+      pieceTypes: game.pieceTypes.map((p) => ({
+        ...p,
+        sources: p.sources.map((s) => (s.id === it.id ? { ...s, stations: s.stations?.map((st) => (st.id === it.stationId ? { ...st, ...patch } : st)) } : s)),
+      })),
+    };
   if (it.kind === 'source')
     return { ...game, pieceTypes: game.pieceTypes.map((p) => ({ ...p, sources: p.sources.map((s) => (s.id === it.id ? { ...s, ...patch } : s)) })) };
   if (it.kind === 'target') return { ...game, targets: game.targets.map((t) => (t.id === it.id ? { ...t, ...patch } : t)) };
@@ -281,6 +298,16 @@ export function FieldMap({ game, onChange, routes }: Props) {
               width={70}
             />
             <NumField label="Field width" unit="m" min={2} step={0.1} value={field.width} onChange={(v) => onChange({ ...game, field: { ...field, width: v } })} width={70} />
+            <SelectField
+              label="Field symmetry"
+              value={field.symmetry ?? 'mirror'}
+              options={[
+                { value: 'mirror', label: 'Mirrored across centre line' },
+                { value: 'rotational', label: 'Rotated 180°' },
+              ]}
+              onChange={(v) => onChange({ ...game, field: { ...field, symmetry: v as 'mirror' | 'rotational' } })}
+              hint="How the opposing alliance's half relates to yours. Used by the match simulation to place opponents for traffic. Mirrored: 2023, 2024. Rotated: 2022, 2025, 2026."
+            />
           </div>
           <table className="fm-table">
             <thead>

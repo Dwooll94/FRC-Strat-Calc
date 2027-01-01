@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ArriveKind, CyclePattern, GameConfig, PatternWhen, PatternWhenKind, RobotStrategy } from '../types';
+import type { ArriveKind, CyclePattern, FeederStation, GameConfig, PatternWhen, PatternWhenKind, RobotStrategy } from '../types';
 import { allSources, type PatternStats, type SimResult } from '../sim';
 import { newPattern, uid } from '../presets';
 import { Check, IconButton, NumField, SelectField, TextField, arr } from './fields';
@@ -137,6 +137,27 @@ export function RobotEditor({ robot, game, result, onChange, onDuplicate, onRemo
           {/* ---------- TELEOP ---------- */}
           <section>
             <h4>Teleop cycles</h4>
+            <div className="row gap wrap">
+              <Check
+                label="Plays defense instead"
+                checked={!!robot.defense}
+                onChange={(v) => onChange({ ...robot, defense: v ? { pos: { x: 4.1, y: 1.2 }, radius: 1.5, delay: 2 } : null })}
+                hint="Guards a choke point where the opponents already have traffic (2024: between a stage leg and their source; 2026: a trench or bump). Opposing cycles whose route passes within the radius take the delay. Needs field drive mode and the Match tab (an opponent)."
+              />
+              {robot.defense && (
+                <>
+                  <NumField label="at x" unit="m" step={0.1} value={robot.defense.pos.x} onChange={(v) => onChange({ ...robot, defense: { ...robot.defense!, pos: { ...robot.defense!.pos, x: v } } })} width={52} />
+                  <NumField label="y" unit="m" step={0.1} value={robot.defense.pos.y} onChange={(v) => onChange({ ...robot, defense: { ...robot.defense!, pos: { ...robot.defense!.pos, y: v } } })} width={52} />
+                  <NumField label="radius" unit="m" min={0} step={0.1} value={robot.defense.radius} onChange={(v) => onChange({ ...robot, defense: { ...robot.defense!, radius: v } })} width={48} />
+                  <NumField label="delay" unit="s / opposing cycle" min={0} step={0.1} value={robot.defense.delay} onChange={(v) => onChange({ ...robot, defense: { ...robot.defense!, delay: v } })} width={48} />
+                </>
+              )}
+            </div>
+            {robot.defense && (
+              <div className="muted small">
+                Position is in this alliance's own frame (as on the field map). {fieldMode ? 'The cycle patterns below are ignored while defending.' : 'Defense needs field drive mode.'}
+              </div>
+            )}
             <div className="muted small">
               Cycle patterns run top to bottom. The robot moves to the next one when the current source runs out, its targets are full, it hits its
               cycle cap, or its “When” condition ends. With <strong>Repeat patterns in a loop</strong> on, it goes back to the top after the last one and
@@ -152,7 +173,9 @@ export function RobotEditor({ robot, game, result, onChange, onDuplicate, onRemo
                 dests={destOpts}
                 whens={whenOpts}
                 fieldMode={fieldMode}
-                throwReach={sources.find((x) => x.id === p.sourceId)?.throwDistance ?? 0}
+                throwReach={throwReachOf(sources.find((x) => x.id === p.sourceId))}
+                stations={sources.find((x) => x.id === p.sourceId)?.stations ?? []}
+                stationUse={stationUse(result, p.id)}
                 stats={result.patterns.find((x) => x.patternId === p.id)}
                 onChange={(np) => setTp({ patterns: arr.set(tp.patterns, i, np) })}
                 onMove={(d) => setTp({ patterns: arr.move(tp.patterns, i, d) })}
@@ -374,6 +397,20 @@ export function RobotEditor({ robot, game, result, onChange, onDuplicate, onRemo
   );
 }
 
+/** Longest throw-out distance among a source's stations (or the source itself). */
+function throwReachOf(src: { throwDistance?: number | null; stations?: FeederStation[] } | undefined) {
+  if (!src) return 0;
+  if (src.stations?.length) return Math.max(0, ...src.stations.map((st) => st.throwDistance ?? 0));
+  return src.throwDistance ?? 0;
+}
+
+/** "Left 6 · Right 4": how often a pattern used each station. */
+function stationUse(result: SimResult, patternId: string) {
+  const n = new Map<string, number>();
+  for (const c of result.cycles) if (c.patternId === patternId && c.station) n.set(c.station, (n.get(c.station) ?? 0) + 1);
+  return [...n.entries()].map(([k, v]) => `${k.replace(/^.*\((.*)\)$/, '$1')} ${v}`).join(' · ');
+}
+
 const STOP_TEXT: Record<PatternStats['stop'], string> = {
   'source-empty': 'source ran out',
   'targets-full': 'targets full / capped',
@@ -392,6 +429,8 @@ function PatternCard({
   whens,
   fieldMode,
   throwReach,
+  stations,
+  stationUse,
   stats,
   onChange,
   onMove,
@@ -405,6 +444,8 @@ function PatternCard({
   whens: { value: string; label: string }[];
   fieldMode: boolean;
   throwReach: number;
+  stations: FeederStation[];
+  stationUse: string;
   stats: PatternStats | undefined;
   onChange: (p: CyclePattern) => void;
   onMove: (d: number) => void;
@@ -472,6 +513,15 @@ function PatternCard({
       </div>
       {fieldMode && (
         <div className="row gap wrap">
+          {stations.length > 1 && (
+            <SelectField
+              label="Station"
+              value={p.stationId && stations.some((st) => st.id === p.stationId) ? p.stationId : ''}
+              options={[{ value: '', label: 'Fastest available' }, ...stations.map((st) => ({ value: st.id, label: st.name }))]}
+              onChange={(v) => set({ stationId: v || null })}
+              hint="Fastest available = whichever station gets the robot back scoring soonest, counting the drive and any wait for a free spot (partners in a Match)."
+            />
+          )}
           {throwReach > 0 && (
             <Check
               label={`Grab it off the floor (thrown out ≤ ${throwReach} m)`}
@@ -571,6 +621,7 @@ function PatternCard({
             {' '}
             · <strong>{stats.cycles}</strong> cycles
             {stats.start != null && stats.end != null && ` (${stats.start.toFixed(0)}–${stats.end.toFixed(0)}s)`}, then {STOP_TEXT[stats.stop]}
+            {stationUse && ` · stations: ${stationUse}`}
           </>
         )}
       </p>

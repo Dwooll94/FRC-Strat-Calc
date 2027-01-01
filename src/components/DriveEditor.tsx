@@ -22,7 +22,7 @@ export function DriveEditor({ drive: d, legs, onChange }: Props) {
   const field = d.mode === 'field';
 
   // Gear suggestion: re-time the legs this strategy actually drove with other ratios.
-  const physKey = `${d.massLb}|${d.currentLimit}|${d.supplyLimit}|${d.wheelCof}|${d.foc}|${d.pathFactor}|${d.legOverhead}`;
+  const physKey = `${d.massLb}|${d.currentLimit}|${d.supplyLimit}|${d.wheelCof}|${d.foc}|${d.pathFactor}|${d.legOverhead}|${!!d.lowProfile}`;
   const suggestion = useMemo(() => {
     if (!field || legs.length === 0) return null;
     const ideal = bestRatio(d, legs);
@@ -83,6 +83,12 @@ export function DriveEditor({ drive: d, legs, onChange }: Props) {
               onChange={(v) => set({ foc: v })}
               hint="Field Oriented Control (Phoenix Pro): ~30% more torque, free speed 5800 instead of 6000 RPM. WCP's speed tables assume FOC off."
             />
+            <Check
+              label="Very low & compact"
+              checked={!!d.lowProfile}
+              onChange={(v) => set({ lowProfile: v })}
+              hint="Under about 1 ft tall while driving. Real robots level off at ~90% of free speed but rarely above 4.5 m/s, and accelerate at ≤6 m/s² (tipping, driver caution). Very low robots measured up to 5.5 m/s and ~8 m/s²."
+            />
           </div>
           <div className="small">
             <strong>{d.gearRatio.toFixed(2)}:1</strong> · free speed {freeSpeedFps(d.gearRatio, d.foc !== false).toFixed(1)} ft/s · reaches ~
@@ -128,7 +134,7 @@ export function DriveEditor({ drive: d, legs, onChange }: Props) {
                 step={0.1}
                 value={d.legOverhead}
                 onChange={(v) => set({ legOverhead: v })}
-                hint="Added to every drive leg: driver reaction, traffic, small corrections."
+                hint="Added to every drive leg: driver reaction, traffic, small corrections. 0.1 s fits elite short legs; full-field legs to a precise target run about 1–1.5 s longer than the model in real matches."
               />
             </div>
           </details>

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import type { GameConfig, GamePieceType, RankingPointGoal, RpConditionType, ScoringMethod, ScoringTarget } from '../types';
+import { Fragment, useState } from 'react';
+import type { FeederStation, GameConfig, GamePieceType, PieceSource, RankingPointGoal, RpConditionType, ScoringMethod, ScoringTarget } from '../types';
 import { PRESETS, newEndgame, newPieceType, newSource, newTarget, uid } from '../presets';
 import { Check, IconButton, NumField, SelectField, TextField, arr } from './fields';
 import { FieldMap } from './FieldMap';
@@ -348,8 +348,8 @@ export function GameEditor({ game, onChange, onTargetAdded, onLoadPreset }: Prop
           </button>
         </div>
         <p className="muted small">
-          Timed bonuses like 2024 amplification: scoring enough teleop pieces into one target opens a window where another target is worth more. A robot
-          triggers it from its own scoring; make it alternate with cycle patterns that score into a specific target and loop.
+          Timed bonuses like 2024 amplification: scoring enough teleop pieces into one target opens a window where another target is worth more. Robots
+          charge it with cycle patterns that score into the charge target; give shooters a “while boosted” pattern so they line up for a banked window.
         </p>
         <div className="card-list">
           {game.boosts.map((b, i) => {
@@ -384,6 +384,12 @@ export function GameEditor({ game, onChange, onTargetAdded, onLoadPreset }: Prop
                     width={48}
                   />
                 </div>
+                <Check
+                  label="Banked until a robot lines up (human player presses the button)"
+                  checked={b.trigger === 'staged'}
+                  onChange={(v) => upd({ ...b, trigger: v ? 'staged' : 'charged' })}
+                  hint="Off: the window opens the moment it is charged. On: it stays banked until a robot with a “while boosted” pattern reaches the boosted target, and opens as that piece scores. Charging pauses while banked or open."
+                />
               </div>
             );
           })}
@@ -464,6 +470,60 @@ export function GameEditor({ game, onChange, onTargetAdded, onLoadPreset }: Prop
   );
 }
 
+/** Feeder stations of one source: several spots sharing its supply, each with its own lanes. */
+function StationList({ source: src, onChange }: { source: PieceSource; onChange: (s: PieceSource) => void }) {
+  const stations = src.stations ?? [];
+  const setSt = (i: number, patch: Partial<FeederStation>) => onChange({ ...src, stations: arr.set(stations, i, { ...stations[i], ...patch }) });
+  const newStation = (n: number): FeederStation => ({ id: uid('st'), name: `Station ${n}`, lanes: 1, arrive: src.arrive, throwDistance: src.throwDistance ?? null });
+  const split = () => {
+    // First split: the source's own spot becomes station 1.
+    if (stations.length === 0) onChange({ ...src, pos: null, stations: [{ ...newStation(1), pos: src.pos ?? null }, newStation(2)] });
+    else onChange({ ...src, stations: [...stations, newStation(stations.length + 1)] });
+  };
+  const remove = (i: number) => {
+    if (stations.length > 1) return onChange({ ...src, stations: arr.remove(stations, i) });
+    // Last station: fold its spot back into the source.
+    const st = stations[0];
+    onChange({ ...src, stations: undefined, pos: st.pos ?? null, arrive: st.arrive, throwDistance: st.throwDistance ?? null });
+  };
+  return (
+    <div className="station-list">
+      {stations.map((st, i) => (
+        <div className="row gap wrap station-row" key={st.id}>
+          <span className="muted small">↳</span>
+          <TextField value={st.name} onChange={(v) => setSt(i, { name: v })} />
+          <NumField
+            label="Robots at once"
+            min={1}
+            step={1}
+            value={st.lanes ?? 1}
+            onChange={(v) => setSt(i, { lanes: Math.max(1, Math.round(v)) })}
+            hint="How many robots this station can serve at the same time (double-wide = 2). Matters when alliance partners use it in a Match."
+            width={44}
+          />
+          <Check
+            label="Floor pickups tie it up"
+            checked={!!st.throwOccupies}
+            onChange={(v) => setSt(i, { throwOccupies: v })}
+            hint="If pieces are thrown / roll out of the station, does a robot grabbing one off the floor still block a spot at the station? Off = it doesn't, so partners can feed at the same time."
+          />
+          <IconButton label={stations.length > 1 ? 'Remove station' : 'Merge back into one spot'} onClick={() => remove(i)}>
+            ✕
+          </IconButton>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="small-btn link-btn"
+        onClick={split}
+        title="Several feeder stations sharing this source's supply (2025: two coral stations; 2013: a double-wide and a single-wide feeder). Place each on the field map."
+      >
+        {stations.length ? '+ Station' : '+ Split into stations'}
+      </button>
+    </div>
+  );
+}
+
 function PieceCard({ piece: p, canRemove, onChange, onRemove }: { piece: GamePieceType; canRemove: boolean; onChange: (p: GamePieceType) => void; onRemove: () => void }) {
   return (
     <div className="card">
@@ -483,7 +543,8 @@ function PieceCard({ piece: p, canRemove, onChange, onRemove }: { piece: GamePie
         </thead>
         <tbody>
           {p.sources.map((src, si) => (
-            <tr key={src.id}>
+            <Fragment key={src.id}>
+            <tr>
               <td>
                 <TextField value={src.name} onChange={(v) => onChange({ ...p, sources: arr.set(p.sources, si, { ...src, name: v }) })} />
               </td>
@@ -504,6 +565,12 @@ function PieceCard({ piece: p, canRemove, onChange, onRemove }: { piece: GamePie
                 </IconButton>
               </td>
             </tr>
+            <tr>
+              <td colSpan={3}>
+                <StationList source={src} onChange={(ns) => onChange({ ...p, sources: arr.set(p.sources, si, ns) })} />
+              </td>
+            </tr>
+            </Fragment>
           ))}
         </tbody>
       </table>

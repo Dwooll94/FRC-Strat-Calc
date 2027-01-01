@@ -1,4 +1,4 @@
-import type { ArriveKind, FieldPoint, GameConfig, PatternWhen, PieceSource, RobotStrategy, ScoringTarget } from './types';
+import type { ArriveKind, BoostWindow, Defense, FieldPoint, GameConfig, PatternWhen, PieceSource, RobotStrategy, ScoringTarget } from './types';
 import { dist, legMotion, turnCarry, type LegRec } from './physics';
 
 /**
@@ -11,6 +11,12 @@ import { dist, legMotion, turnCarry, type LegRec } from './physics';
  * state; the cycle that finishes first is committed, then everyone re-plans, so
  * contention resolves in time order. A single robot is just a one-robot
  * alliance that only gets its "share of limits".
+ *
+ * Traffic (field drive mode): every committed cycle is recorded as timed path
+ * segments. A drive leg that passes within TRAFFIC.radius of another robot at
+ * the same time costs both robots a measured delay (2023 Zebra tracking). In
+ * simulateMatch both alliances run in one event loop, so opponents count too,
+ * using the game's field symmetry to put them in each alliance's frame.
  */
 
 export type EventCategory = 'auto' | 'teleop' | 'endgame' | 'bonus';
@@ -34,6 +40,10 @@ export interface CycleInfo {
   end: number;
   pieces: number;
   points: number;
+  /** Station used, for multi-station sources (e.g. "Coral – Coral station (Left)"). */
+  station?: string;
+  /** When the robot occupied the pickup spot [start, end]. */
+  pickup?: [number, number];
 }
 
 export type PatternStop = 'source-empty' | 'targets-full' | 'max-cycles' | 'out-of-time' | 'condition' | 'invalid';
@@ -78,6 +88,12 @@ export interface SimResult {
   piecesPassed: Record<string, number>;
   /** Teleop seconds spent waiting because no pattern's condition allowed a cycle. */
   idleTime: number;
+  /** Teleop seconds lost to traffic (robots passing close by), included in cycle times. */
+  trafficTime: number;
+  /** Teleop seconds lost to opposing defense (choke points on this robot's routes), included in cycle times. */
+  defenseTime: number;
+  /** Robots met on this robot's teleop legs (seen when planning, or charged later by the robot that met it). */
+  trafficMeets: number;
   /** Expected points this robot's scoring hands to the other alliance (e.g. 2025 processor). */
   opponentPoints: number;
   cycles: CycleInfo[];
@@ -118,6 +134,125 @@ export interface AllianceResult {
 
 const EPS = 1e-9;
 const pct = (v: number) => Math.max(0, Math.min(100, v)) / 100;
+
+/**
+ * Traffic cost, measured on 1,913 substation ↔ grid legs at 2023pncmp (Zebra, all six robots tracked):
+ * each other robot that passes within 1.5 m during a leg adds ≈0.28 s (partner) / 0.34 s (opponent),
+ * relative to that team's own typical leg. Real legs met 1.7 robots on average (0.98 partners, 0.71 opponents).
+ * Simulated robots drive zero-width lines between identical spots, so their paths cross more often; meetChance
+ * scales the cost so the 2023 preset match reproduces the measured ≈0.5 s of traffic per leg.
+ * See tools/action-timings/traffic2023.py.
+ */
+export const TRAFFIC = { radius: 1.5, partner: 0.28, opponent: 0.34, meetChance: 0.6 };
+
+/** Distance from point q to segment a–b. */
+function segDist(q: FieldPoint, a: FieldPoint, b: FieldPoint) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const dd = dx * dx + dy * dy;
+  const f = dd > EPS ? Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.y - a.y) * dy) / dd)) : 0;
+  return Math.hypot(a.x + dx * f - q.x, a.y + dy * f - q.y);
+}
+
+/** A robot's position over [t0, t1], moving linearly from a to b (a = b while parked), in its own alliance frame. */
+type TrackPiece = { t0: number; t1: number; a: FieldPoint; b: FieldPoint };
+
+/** Shared record of where every robot is, for traffic between partners and (in simulateMatch) opponents. */
+class TrafficRegistry {
+  private tracks = new Map<string, { side: number; pieces: TrackPiece[]; debt: number; defDebt: number; meets: number }>();
+  private defenders: { side: number; pos: FieldPoint; radius: number; delay: number }[] = [];
+  constructor(
+    private game: GameConfig,
+    readonly enabled: boolean,
+  ) {}
+  private toSide(p: FieldPoint, from: number, to: number): FieldPoint {
+    if (from === to) return p;
+    const L = this.game.field?.length ?? 16.54;
+    const W = this.game.field?.width ?? 8.07;
+    return (this.game.field?.symmetry ?? 'mirror') === 'rotational' ? { x: L - p.x, y: W - p.y } : { x: L - p.x, y: p.y };
+  }
+  register(key: string, side: number) {
+    this.tracks.set(key, { side, pieces: [], debt: 0, defDebt: 0, meets: 0 });
+  }
+  /** A robot guarding a choke point all teleop (defense works whether or not traffic is on). */
+  addDefender(side: number, d: Defense) {
+    if (d.radius > 0 && d.delay > 0) this.defenders.push({ side, pos: d.pos, radius: d.radius, delay: d.delay });
+  }
+  /** Delay opposing defenders add to a cycle whose legs (a → b) pass through their choke points. */
+  defenseCost(side: number, legs: [FieldPoint, FieldPoint][]) {
+    let cost = 0;
+    for (const d of this.defenders) {
+      if (d.side === side) continue;
+      const q = this.toSide(d.pos, d.side, side);
+      if (legs.some(([a, b]) => segDist(q, a, b) < d.radius)) cost += d.delay;
+    }
+    return cost;
+  }
+  /** Other robots whose track comes within the radius of a leg from a to b over [t0, t1]. */
+  encounters(key: string, side: number, a: FieldPoint, b: FieldPoint, t0: number, t1: number): { key: string; cost: number }[] {
+    if (!this.enabled) return [];
+    const out: { key: string; cost: number }[] = [];
+    const span = Math.max(t1 - t0, EPS);
+    const at = (u: number) => ({ x: a.x + ((b.x - a.x) * (u - t0)) / span, y: a.y + ((b.y - a.y) * (u - t0)) / span });
+    const R2 = TRAFFIC.radius * TRAFFIC.radius;
+    for (const [k, tr] of this.tracks) {
+      if (k === key) continue;
+      for (const pc of tr.pieces) {
+        // A robot parked at this leg's own start or end spot is sharing a station or target: station lanes and
+        // target fill penalties cover that, and real robots spread across a target's width (grid nodes, reef faces).
+        if (dist(pc.a, pc.b) < EPS) {
+          const q = this.toSide(pc.a, tr.side, side);
+          if (dist(q, a) < TRAFFIC.radius || dist(q, b) < TRAFFIC.radius) continue;
+        }
+        const u0 = Math.max(t0, pc.t0);
+        const u1 = Math.min(t1, pc.t1);
+        if (u1 < u0 - EPS) continue;
+        const ps = Math.max(pc.t1 - pc.t0, EPS);
+        const oAt = (u: number) => this.toSide({ x: pc.a.x + ((pc.b.x - pc.a.x) * (u - pc.t0)) / ps, y: pc.a.y + ((pc.b.y - pc.a.y) * (u - pc.t0)) / ps }, tr.side, side);
+        // Relative position is linear over the overlap: closest approach of a segment to the origin.
+        const p0 = at(u0), q0 = oAt(u0), p1 = at(u1), q1 = oAt(u1);
+        const rx = p0.x - q0.x, ry = p0.y - q0.y;
+        const dx = p1.x - q1.x - rx, dy = p1.y - q1.y - ry;
+        const dd = dx * dx + dy * dy;
+        const f = dd > EPS ? Math.max(0, Math.min(1, -(rx * dx + ry * dy) / dd)) : 0;
+        if ((rx + dx * f) ** 2 + (ry + dy * f) ** 2 < R2) {
+          out.push({ key: k, cost: TRAFFIC.meetChance * (tr.side === side ? TRAFFIC.partner : TRAFFIC.opponent) });
+          break;
+        }
+      }
+    }
+    return out;
+  }
+  /** Delay owed from the last cycle: traffic + defense. */
+  debt(key: string) {
+    const tr = this.tracks.get(key);
+    return tr ? tr.debt + tr.defDebt : 0;
+  }
+  defenseDebt(key: string) {
+    return this.tracks.get(key)?.defDebt ?? 0;
+  }
+  meets(key: string) {
+    return this.tracks.get(key)?.meets ?? 0;
+  }
+  /**
+   * Commit a cycle: record its path, clear the delay it just paid, and charge every meeting to both robots.
+   * Both pay at the start of their next cycle, so the outcome doesn't depend on which robot committed first.
+   */
+  commit(key: string, pieces: TrackPiece[], met: { key: string; cost: number }[], defense = 0) {
+    const tr = this.tracks.get(key);
+    if (!tr) return;
+    tr.pieces.push(...pieces.filter((p) => p.t1 > p.t0 + EPS));
+    tr.debt = 0;
+    tr.defDebt = defense;
+    for (const m of met) {
+      const o = this.tracks.get(m.key);
+      if (!o) continue;
+      tr.debt += m.cost;
+      tr.meets++;
+      o.debt += m.cost;
+      o.meets++;
+    }
+  }
+}
 
 export function matchLength(game: GameConfig) {
   return game.autoLength + game.teleopLength;
@@ -177,7 +312,61 @@ function summarize(game: GameConfig, list: ScoreEvent[]) {
   return { events, series, total: score, breakdown, rp, piecesByTarget: running, sets: runningSets };
 }
 
-export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?: number; solo?: boolean } = {}): AllianceResult {
+export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?: number; solo?: boolean; traffic?: boolean } = {}): AllianceResult {
+  const traffic = new TrafficRegistry(game, opts.traffic !== false);
+  const al = setupAlliance(game, robots, opts, traffic, 0);
+  runMatch([al]);
+  return al.finish();
+}
+
+/**
+ * Both alliances in one event loop, so their robots' traffic affects each other. Red is side 0, blue side 1;
+ * each alliance keeps its own slot limits, supplies, boosts and set bonuses.
+ */
+export function simulateMatch(
+  game: GameConfig,
+  red: RobotStrategy[],
+  blue: RobotStrategy[],
+  opts: { traffic?: boolean; redGame?: GameConfig; blueGame?: GameConfig } = {},
+): { red: AllianceResult; blue: AllianceResult } {
+  // Per-alliance games (same ids and field) let rules differ by side, e.g. 2026 hub shifts.
+  const traffic = new TrafficRegistry(game, opts.traffic !== false);
+  const r = setupAlliance(opts.redGame ?? game, red, {}, traffic, 0);
+  const b = setupAlliance(opts.blueGame ?? game, blue, {}, traffic, 1);
+  runMatch([r, b]);
+  return { red: r.finish(), blue: b.finish() };
+}
+
+type AllianceRun = ReturnType<typeof setupAlliance>;
+
+/** Auto, then teleop cycles for every robot of every alliance in time order, then endgame. */
+function runMatch(alliances: AllianceRun[]) {
+  const agents = alliances.flatMap((al) => al.agents);
+  for (const a of agents) a.runAuto();
+  for (const a of agents) a.planEndgame();
+  for (let guard = 0; guard < 40000; guard++) {
+    const live = agents.filter((a) => !a.finished);
+    if (live.length === 0) break;
+    const steps = live.map((a) => ({ a, s: a.planStep() }));
+    for (const { s } of steps) if (s.kind === 'done') s.apply();
+    // Commit whatever happens first: a cycle finishing, or a robot's wait ending.
+    let best: { a: (typeof agents)[number]; s: (typeof steps)[number]['s']; at: number } | null = null;
+    for (const { a, s } of steps) {
+      const at = s.kind === 'cycle' ? s.end : s.kind === 'wait' ? s.until : Infinity;
+      if (Number.isFinite(at) && (!best || at < best.at - EPS)) best = { a, s, at };
+    }
+    if (!best) break; // everyone is done or waiting on something that will never happen
+    best.s.apply();
+    if (best.s.kind === 'cycle') {
+      // Partners waiting on "nothing to do" re-check now that shared state changed.
+      for (const { a, s } of steps) if (a !== best.a && a.side === best.a.side && s.kind === 'wait' && !Number.isFinite(s.until)) a.wake(best.at);
+    }
+  }
+  for (const a of agents) if (!a.finished) a.finalStops = a.plans.map((pl) => pl.stats.stop);
+  for (const al of alliances) for (const a of [...al.agents].sort((x, y) => x.leaveTime - y.leaveTime)) a.runEndgame();
+}
+
+function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?: number; solo?: boolean }, traffic: TrafficRegistry, side: number) {
   const T = matchLength(game);
   const share = opts.share ?? 1;
   const solo = !!opts.solo;
@@ -196,6 +385,36 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
   for (const s of sources.values()) supplyLeft[s.id] = s.supply == null ? Infinity : s.supply * share;
   const supplyOutAt: Record<string, number> = {};
   const supplyOf = (id: string | null | undefined) => (id && id in supplyLeft ? supplyLeft[id] : Infinity);
+
+  // ---------- Pickup spots (feeder stations) ----------
+  /** The physical spots of a source. Several stations share the source's supply; each has its own lanes. */
+  type Spot = { key: string; id: string | null; name: string; pos: FieldPoint | null; arrive?: ArriveKind; throwDistance: number; lanes: number; throwOccupies: boolean };
+  const spotsOf = (src: SourceInfo): Spot[] =>
+    src.stations?.length
+      ? src.stations.map((st) => ({
+          key: `${src.id}/${st.id}`,
+          id: st.id,
+          name: `${src.label} (${st.name})`,
+          pos: st.pos ?? null,
+          arrive: st.arrive,
+          throwDistance: st.throwDistance ?? 0,
+          lanes: Math.max(1, st.lanes ?? 1),
+          throwOccupies: !!st.throwOccupies,
+        }))
+      : [{ key: src.id, id: null, name: src.label, pos: src.pos ?? null, arrive: src.arrive, throwDistance: src.throwDistance ?? 0, lanes: Infinity, throwOccupies: false }];
+  /** Pickup intervals robots have committed at each spot. */
+  const busy: Record<string, [number, number][]> = {};
+  /** Earliest start ≥ at when a lane is free for `dur` seconds. */
+  const laneStart = (spot: Spot, at: number, dur: number) => {
+    const list = busy[spot.key];
+    if (!list || !Number.isFinite(spot.lanes)) return at;
+    const starts = [at, ...list.map((b) => b[1]).filter((e) => e > at)].sort((a, b) => a - b);
+    for (const s of starts) {
+      const overlap = list.filter((b) => b[0] < s + dur - EPS && b[1] > s + EPS).length;
+      if (overlap < spot.lanes) return s;
+    }
+    return starts[starts.length - 1];
+  };
 
   // Set bonuses: completed sets = min over recipe parts of floor(count / needed).
   const bonuses = (game.setBonuses ?? []).filter((b) => b.parts.length > 0 && b.parts.every((p) => targets.has(p.targetId) && p.count > 0));
@@ -224,18 +443,25 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
 
   // Boost windows (2024 amplification) are alliance-wide.
   const boosts = (game.boosts ?? []).filter((b) => targets.has(b.chargeTargetId) && targets.has(b.boostedTargetId) && b.chargeCount > 0);
-  const boostState = new Map(boosts.map((b) => [b.id, { charges: 0, start: -Infinity, end: -Infinity, left: 0 }]));
+  const boostState = new Map(boosts.map((b) => [b.id, { charges: 0, start: -Infinity, end: -Infinity, left: 0, armed: false, armedAt: -Infinity }]));
   const boostWindows: AllianceResult['boostWindows'] = [];
   const boostActive = (id: string | undefined, at: number) => {
     const st = id ? boostState.get(id) : undefined;
     return !!st && at >= st.start - EPS && at < st.end - EPS && st.left > EPS;
   };
+  /** A staged boost that is charged and waiting for a robot to line up. */
+  const boostArmed = (id: string | undefined, at = -Infinity) => {
+    const st = id ? boostState.get(id) : undefined;
+    if (!st) return false;
+    // Banked, or a staged window a partner opens after `at` (this robot can still line up for it).
+    return st.armed || (st.start > at + EPS && st.left > EPS && boosts.find((b) => b.id === id)?.trigger === 'staged');
+  };
 
   // ---------- Pattern conditions ("when") ----------
   const condOk = (w: PatternWhen | undefined, at: number) => {
     if (!w || w.kind === 'always') return true;
-    if (w.kind === 'boost-active') return boostActive(w.refId, at);
-    if (w.kind === 'boost-inactive') return !boostActive(w.refId, at);
+    if (w.kind === 'boost-active') return boostActive(w.refId, at) || boostArmed(w.refId, at);
+    if (w.kind === 'boost-inactive') return !boostActive(w.refId, at) && !boostState.get(w.refId ?? '')?.armed;
     const tg = w.refId ? targets.get(w.refId) : undefined;
     if (!tg || windowsOf(tg).length === 0) return w.kind === 'target-active';
     return w.kind === 'target-active' ? !!windowAt(tg, at) : !windowAt(tg, at);
@@ -248,7 +474,13 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
       const st = boostState.get(w.refId ?? '');
       return st && st.start > at + EPS ? st.start : Infinity;
     }
-    if (w.kind === 'boost-active') return boostState.get(w.refId ?? '')?.end ?? Infinity;
+    if (w.kind === 'boost-active') {
+      // Banked and not yet open: the window opens when this robot (or a partner) lines up.
+      // Staged (human-player) boosts: a robot that set out for the window scores when it gets there, boosted or not
+      // (it lines up for the next bank if one is waiting).
+      if (boosts.find((b) => b.id === w.refId)?.trigger === 'staged') return Infinity;
+      return boostState.get(w.refId ?? '')?.end ?? Infinity;
+    }
     const tg = w.refId ? targets.get(w.refId) : undefined;
     if (!tg) return Infinity;
     const ws = windowsOf(tg);
@@ -260,7 +492,7 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
   const condNext = (w: PatternWhen | undefined, at: number) => {
     if (!w || w.kind === 'always') return at;
     const st = boostState.get(w.refId ?? '');
-    if (w.kind === 'boost-inactive') return st ? st.end : Infinity;
+    if (w.kind === 'boost-inactive') return st?.armed ? Infinity : st ? st.end : Infinity; // banked: a partner will open it
     if (w.kind === 'boost-active') return st && st.start > at + EPS ? st.start : Infinity; // a window someone already opened
     const tg = w.refId ? targets.get(w.refId) : undefined;
     if (!tg) return at;
@@ -295,6 +527,8 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
     const piecesUsed: Record<string, number> = {};
     const piecesPassed: Record<string, number> = {};
     const myBoosts: SimResult['boostWindows'] = [];
+    /** Boosts this robot lines up for (it has a "while boosted" pattern for them). */
+    const stagesFor = new Set(robot.teleop.patterns.flatMap((p) => (p.when?.kind === 'boost-active' && p.when.refId ? [p.when.refId] : [])));
     let opponentPts = 0;
 
     const drawSupply = (id: string, n: number, t: number) => {
@@ -305,8 +539,20 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
     };
 
     /** Record scored pieces and any boost / set bonus they unlock. */
-    const addPieces = (target: ScoringTarget, n: number, t: number, category: 'auto' | 'teleop', label: string) => {
+    const openBoost = (b: BoostWindow, t: number) => {
+      const st = boostState.get(b.id)!;
+      st.armed = false;
+      st.start = t;
+      st.end = t + Math.max(0, b.duration);
+      st.left = b.maxPieces ?? Infinity;
+      const w = { boostId: b.id, name: b.name, start: t, end: st.end };
+      boostWindows.push(w);
+      myBoosts.push(w);
+    };
+    /** `opens`: a banked (staged) boost this score opens, because the robot lined up for it. */
+    const addPieces = (target: ScoringTarget, n: number, t: number, category: 'auto' | 'teleop', label: string, opens?: BoostWindow) => {
       if (n <= EPS) return 0;
+      if (opens && category === 'teleop' && boostState.get(opens.id)?.armed) openBoost(opens, t);
       counts[target.id] = (counts[target.id] ?? 0) + n;
       const ppp = category === 'auto' ? target.autoPoints : target.teleopPoints;
       const active = isActive(target, t);
@@ -328,16 +574,16 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
       if (category === 'teleop') {
         for (const b of boosts) {
           const st = boostState.get(b.id)!;
-          if (b.chargeTargetId !== target.id || (t >= st.start - EPS && t <= st.end + EPS)) continue; // no charging while a window is active
+          if (b.chargeTargetId !== target.id || st.armed || (t >= st.start - EPS && t <= st.end + EPS)) continue; // no charging while a window is active or banked
           st.charges += n;
           if (st.charges >= b.chargeCount - 1e-6) {
+            // Expected-value surplus carries over (it is the chance an earlier piece was the one that missed).
             st.charges -= b.chargeCount;
-            st.start = t;
-            st.end = t + Math.max(0, b.duration);
-            st.left = b.maxPieces ?? Infinity;
-            const w = { boostId: b.id, name: b.name, start: t, end: st.end };
-            boostWindows.push(w);
-            myBoosts.push(w);
+            if (b.trigger === 'staged') {
+              st.armed = true;
+              st.armedAt = t;
+            }
+            else openBoost(b, t);
           }
         }
       }
@@ -392,9 +638,12 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
     const priorities = tp.priorities.filter((p) => targets.has(p.targetId));
     const patternStats: PatternStats[] = [];
     const plans: Plan[] = [];
-    if (tp.patterns.length === 0) warnings.push('Teleop: no cycle patterns defined.');
-    if (priorities.length === 0 && tp.patterns.some((p) => !p.targetId && !p.passToSourceId)) warnings.push('Teleop: no scoring targets selected.');
-    for (const p of tp.patterns) {
+    // A defender guards its choke point all teleop instead of cycling (field drive mode only: it needs positions).
+    const defense: Defense | null = fieldMode && robot.defense ? robot.defense : null;
+    if (defense) traffic.addDefender(side, defense);
+    if (!defense && tp.patterns.length === 0) warnings.push('Teleop: no cycle patterns defined.');
+    if (!defense && priorities.length === 0 && tp.patterns.some((p) => !p.targetId && !p.passToSourceId)) warnings.push('Teleop: no scoring targets selected.');
+    for (const p of defense ? [] : tp.patterns) {
       const stats: PatternStats = { patternId: p.id, name: p.name, cycles: 0, avgCycleTime: 0, start: null, end: null, stop: 'invalid', drive: 0 };
       patternStats.push(stats);
       const src = sources.get(p.sourceId);
@@ -452,9 +701,14 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
       return { pos: tgtPos, arrive: (p.scoreArrive ?? tgtArrive ?? 'stop') as ArriveKind, name: '' };
     };
 
+    const key = `${side}:${ri}`;
+    traffic.register(key, side);
     const agent = {
       robot,
       index: ri,
+      side,
+      trafficTime: 0,
+      defenseTime: 0,
       t: game.autoLength,
       events,
       warnings,
@@ -467,6 +721,7 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
       reserve: 0,
       endgameDrive: 0,
       endgameInfo: null as SimResult['endgame'],
+      fetchSpot: null as Spot | null,
       finished: false,
       /** Cursor through the pattern list: current pattern, cycles this pass, cycles in the current pattern. */
       cur: { idx: 0, ranPass: 0, ranCur: 0 },
@@ -517,6 +772,10 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
         const endSpots: FieldPoint[] = [];
         if (ms.pos) endSpots.push(ms.pos);
         for (const pl of plans) {
+          if (pl.p.scoreFrom === 'pickup') {
+            for (const sp of spotsOf(pl.src)) if (sp.pos) endSpots.push(sp.pos);
+            continue;
+          }
           const tgs = pl.dest ? [null] : pl.prios.map((pr) => targets.get(pr.targetId)!);
           for (const tg of tgs) {
             const sp = scoreSpot(pl, tg ? (tg.pos ?? null) : (pl.dest!.pos ?? null), 'stop').pos;
@@ -527,16 +786,28 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
           if (!fieldMode || !to || endSpots.length === 0) return move(ms, to, arrive, manual, name).time;
           return Math.max(...endSpots.map((sp) => move({ pos: sp, vel: 0, prev: null }, to, arrive, manual, name).time));
         };
-        const fetchArrive: ArriveKind = fetchSrc?.arrive ?? 'stop';
         const egArrive: ArriveKind = element?.arrive ?? 'stop';
+        // Fetch from whichever station makes the whole trip (there, then to the endgame element) shortest.
+        let fetchSpot: Spot | null = null;
+        let fetchDrive = 0;
+        if (bring.bringing && fetchSrc) {
+          const options = spotsOf(fetchSrc).map((sp) => {
+            const there = fieldMode && sp.pos ? worstDrive(sp.pos, sp.arrive ?? 'stop', 0, sp.name) : 0;
+            const after = element && sp.pos ? move({ pos: sp.pos, vel: 0, prev: null }, element.pos, egArrive, eg.driveTime, element.name).time : 0;
+            return { sp, there, total: there + after };
+          });
+          const pickBest = options.reduce((a, b) => (b.total < a.total - EPS ? b : a));
+          fetchSpot = pickBest.sp;
+          fetchDrive = pickBest.there;
+        }
+        this.fetchSpot = fetchSpot;
         // Field mode: "fetch time" is just the pickup; the drive to the source is added from the map.
-        const fetchDrive = bring.bringing && fieldMode && fetchSrc?.pos ? worstDrive(fetchSrc.pos, fetchArrive, 0, fetchSrc.label) : 0;
         const fetchTime = bring.bringing ? fetchDrive + Math.max(0, eg.pieceFetchTime ?? 0) : 0;
         const pieceTime = bring.bringing ? Math.max(0, eg.pieceScoreTime) : 0;
         const egDrive = !element
           ? 0
-          : bring.bringing && fieldMode && fetchSrc?.pos
-            ? move({ pos: fetchSrc.pos, vel: 0, prev: null }, element.pos, egArrive, eg.driveTime, element.name).time
+          : bring.bringing && fieldMode && fetchSpot?.pos
+            ? move({ pos: fetchSpot.pos, vel: 0, prev: null }, element.pos, egArrive, eg.driveTime, element.name).time
             : worstDrive(element.pos, egArrive, eg.driveTime, element.name);
         const egNeed = egDrive + Math.max(0, eg.executeTime) + pieceTime;
         if (element) {
@@ -545,7 +816,7 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
         }
         this.reserve = fetchTime; // time held back for the final endgame pickup
         this.endgameDrive = egDrive;
-        if (!ms.pos && plans.length) ms = { pos: plans[0].src.pos ?? null, vel: 0, prev: null };
+        if (!ms.pos && plans.length) ms = { pos: spotsOf(plans[0].src)[0].pos, vel: 0, prev: null };
       },
 
       bringInfo() {
@@ -563,7 +834,7 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
 
       // ----- Teleop: plan one step without changing anything until apply() -----
       tryCycle(pl: Plan, ranCur: number): { stop: PatternStop } | { end: number; commit: () => void } {
-        const { p, src, dest, prios, pick, sacc, carry } = pl;
+        const { p, src, pick, carry } = pl;
         const t = this.t;
         if (p.maxCycles != null && ranCur >= p.maxCycles) return { stop: 'max-cycles' };
         if (!condOk(p.when, t)) return { stop: 'condition' };
@@ -574,22 +845,79 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
         const slowdown = Math.max(0, tp.cycleSlowdown) * this.cycleNo;
         const pickupT = Math.max(0, p.pickupTime);
         const scoreT = Math.max(0, p.scoreTime);
+        const allSpots = spotsOf(src);
+        const pinned = allSpots.filter((sp) => sp.id && sp.id === p.stationId);
+        const candidates = pinned.length ? pinned : allSpots;
+        // Plan the cycle via each candidate station; the one that finishes first wins.
+        let best: { stop: PatternStop } | { end: number; commit: () => void } | null = null;
+        for (const spot of candidates) {
+          const r = this.planAt(pl, spot, { t, until, deadline, slowdown, pickupT, scoreT });
+          if ('end' in r ? !best || !('end' in best) || r.end < best.end - EPS : !best) best = r;
+        }
+        return best ?? { stop: 'source-empty' };
+      },
+
+      /** Plan one cycle of a pattern picking up at a specific spot (station). */
+      planAt(
+        pl: Plan,
+        spot: Spot,
+        c: { t: number; until: number; deadline: number; slowdown: number; pickupT: number; scoreT: number },
+      ): { stop: PatternStop } | { end: number; commit: () => void } {
+        const { p, src, dest, prios, pick, sacc, carry } = pl;
+        const { t, until, deadline, slowdown, pickupT, scoreT } = c;
         // Thrown / rolled out of the station: meet the piece on the floor, up to throwDistance toward the robot.
-        const floor = p.pickupFromFloor && (src.throwDistance ?? 0) > 0 && src.pos;
-        const pickPos = floor && ms.pos ? floorPickup(src.pos!, ms.pos, src.throwDistance!) : src.pos;
-        const pickArrive: ArriveKind = p.pickupArrive ?? (floor ? 'through' : (src.arrive ?? 'stop'));
-        const toPickup = move(ms, pickPos, pickArrive, p.driveToPickup, src.label);
+        const floor = p.pickupFromFloor && spot.throwDistance > 0 && spot.pos;
+        const pickPos = floor && ms.pos ? floorPickup(spot.pos!, ms.pos, spot.throwDistance) : spot.pos;
+        const pickArrive: ArriveKind = p.pickupArrive ?? (floor ? 'through' : (spot.arrive ?? 'stop'));
+        const toPickup = move(ms, pickPos, pickArrive, p.driveToPickup, spot.name);
+        // Does this pickup tie up one of the station's lanes? (Grabbing a thrown-out piece off the floor may not.)
+        const occupies = !floor || spot.throwOccupies;
+        // Scoring right where it picked up (full-court shooter at the feeder) keeps the spot for the whole stay.
+        const staysAtStation = p.scoreFrom === 'pickup';
+        // Traffic: delay owed from robots met on earlier cycles, paid on the way to this pickup.
+        const d1 = fieldMode ? traffic.debt(key) : 0;
+        /** Record the cycle's path, and charge any robots it meets (both sides pay on their next cycle). */
+        const commitTraffic = (pickStart: number, pickEnd: number, holdEnd: number, leg2: { time: number; rec: LegRec | null; st: MoveState }, end: number) => {
+          if (!fieldMode) return;
+          const paidDefense = traffic.defenseDebt(key);
+          this.defenseTime += paidDefense;
+          this.trafficTime += d1 - paidDefense;
+          const met1 = toPickup.rec ? traffic.encounters(key, side, toPickup.rec.from, toPickup.rec.to, t, t + toPickup.time + d1) : [];
+          const met2 = leg2.rec ? traffic.encounters(key, side, leg2.rec.from, leg2.rec.to, pickEnd, pickEnd + leg2.time) : [];
+          const pieces: TrackPiece[] = [];
+          const from = ms.pos;
+          const leg1End = t + toPickup.time + d1;
+          if (from && pickPos) pieces.push({ t0: t, t1: leg1End, a: from, b: pickPos });
+          if (pickPos) pieces.push({ t0: leg1End, t1: Math.max(pickStart, holdEnd), a: pickPos, b: pickPos });
+          const sp = leg2.st.pos;
+          const leg2End = pickEnd + leg2.time;
+          if (pickPos && sp) pieces.push({ t0: pickEnd, t1: leg2End, a: pickPos, b: sp });
+          if (sp) pieces.push({ t0: leg2End, t1: end, a: sp, b: sp });
+          const legs: [FieldPoint, FieldPoint][] = [];
+          if (toPickup.rec) legs.push([toPickup.rec.from, toPickup.rec.to]);
+          if (leg2.rec) legs.push([leg2.rec.from, leg2.rec.to]);
+          traffic.commit(key, pieces, [...met1, ...met2], traffic.defenseCost(side, legs));
+        };
+        /** Wait for a free lane: returns [pickup start, wait]. */
+        const lane = (dur: number): [number, number] => {
+          const at = t + toPickup.time + slowdown + d1;
+          const s = occupies ? laneStart(spot, at, dur) : at;
+          return [s, s - at];
+        };
+        const reserveLane = (s: number, dur: number) => {
+          if (occupies && Number.isFinite(spot.lanes)) (busy[spot.key] ??= []).push([s, s + dur]);
+        };
         /** Drive from the pickup to where the robot scores/passes. */
         const toScore = (tgtPos: FieldPoint | null, tgtArrive: ArriveKind | undefined, tgtName: string) => {
           const sp = scoreSpot(pl, tgtPos, tgtArrive, pickPos);
           return move(toPickup.st, sp.pos, sp.arrive, p.driveToScore, sp.name || tgtName);
         };
-        const commitCycle = (end: number, pieces: number, points: number, leg2: ReturnType<typeof toScore>) => {
+        const commitCycle = (end: number, pieces: number, points: number, leg2: ReturnType<typeof toScore>, pickup: [number, number]) => {
           commitMove(toPickup, leg2);
           ms = leg2.st;
           const drive = toPickup.time + leg2.time;
           pl.stats.drive += drive;
-          this.cycles.push({ patternId: p.id, start: t, end, pieces, points });
+          this.cycles.push({ patternId: p.id, start: t, end, pieces, points, station: spot.id ? spot.name : undefined, pickup });
           if (pl.stats.start == null) pl.stats.start = t;
           pl.stats.end = end;
           pl.stats.cycles++;
@@ -609,18 +937,23 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
             const scale = p.partialLoads ? picked / (carry * pick) : 1;
             const varTime = (pickupT + scoreT) * scale;
             const leg2 = toScore(dest.pos ?? null, dest.arrive, dest.label);
-            const drives = toPickup.time + leg2.time + slowdown;
+            const pickDur = pickupT * scale;
+            const holdDur = pickDur + (staysAtStation ? scoreT * scale : 0);
+            const [pickStart, wait] = lane(holdDur);
+            const drives = toPickup.time + leg2.time + slowdown + wait + d1;
             const end = t + Math.max(0.1, drives + varTime);
             return {
               end,
               fixed: drives,
               varTime,
               commit: () => {
-                drawSupply(src.id, picked, t + toPickup.time + pickupT * scale);
+                commitTraffic(pickStart, pickStart + pickDur, pickStart + holdDur, leg2, end);
+                reserveLane(pickStart, holdDur);
+                drawSupply(src.id, picked, pickStart + pickDur);
                 const delivered = picked * sacc;
                 supplyLeft[dest.id] += delivered;
                 piecesPassed[dest.id] = (piecesPassed[dest.id] ?? 0) + delivered;
-                commitCycle(end, delivered, 0, leg2);
+                commitCycle(end, delivered, 0, leg2, [pickStart, pickStart + pickDur]);
               },
             };
           }
@@ -650,21 +983,38 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
           }
           const scoreDur = scoreT * scale + scoreExtra;
           const leg2 = toScore(alloc[0].tgt.pos ?? null, alloc[0].tgt.arrive, alloc[0].tgt.name);
-          const drives = toPickup.time + leg2.time + slowdown;
-          const arrive = t + Math.max(0.1, drives + travelExtra + pickupT * scale);
+          const pickDur = pickupT * scale;
+          const holdDur = pickDur + (staysAtStation ? scoreDur : 0);
+          const [pickStart, wait] = lane(holdDur);
+          const drives = toPickup.time + leg2.time + slowdown + wait + d1;
+          const arrive = t + Math.max(0.1, drives + travelExtra + pickDur);
           // If the target is inactive when the robot arrives (or would close mid-score), it holds its pieces and waits.
-          const scoreStart = nextActive(alloc[0].tgt, arrive, scoreDur);
+          let scoreStart = nextActive(alloc[0].tgt, arrive, scoreDur);
+          // Staged boost (2024 amplify): a "while boosted" robot lines up and holds until the window opens.
+          // Any robot that lines up for this boost also holds a note that arrives while it is banked or about to open.
+          const stagedBoost = boosts.find((b) => b.trigger === 'staged' && b.boostedTargetId === alloc[0].tgt.id && stagesFor.has(b.id));
+          let opens: BoostWindow | undefined;
+          if (stagedBoost && !boostActive(stagedBoost.id, scoreStart)) {
+            const st = boostState.get(stagedBoost.id)!;
+            if (st.start > scoreStart + EPS && st.left > EPS) scoreStart = nextActive(alloc[0].tgt, st.start, scoreDur); // a partner opens it while we wait
+            else if (st.armed) {
+              scoreStart = nextActive(alloc[0].tgt, Math.max(scoreStart, st.armedAt), scoreDur);
+              opens = stagedBoost;
+            }
+          }
           const end = scoreStart + scoreDur;
           return {
             end,
             fixed: drives + travelExtra + scoreExtra + (scoreStart - arrive),
             varTime: (pickupT + scoreT) * scale,
             commit: () => {
+              commitTraffic(pickStart, pickStart + pickDur, pickStart + holdDur, leg2, end);
               // Pieces picked up = scored / scoring accuracy: misses still use up supply.
-              drawSupply(src.id, allocated / sacc, t + toPickup.time + pickupT * scale);
+              reserveLane(pickStart, holdDur);
+              drawSupply(src.id, allocated / sacc, pickStart + pickDur);
               let pts = 0;
-              for (const { tgt, n } of alloc) pts += addPieces(tgt, n, end, 'teleop', `Teleop: ${tgt.name}`);
-              commitCycle(end, allocated, pts, leg2);
+              for (const { tgt, n } of alloc) pts += addPieces(tgt, n, end, 'teleop', `Teleop: ${tgt.name}`, tgt === alloc[0].tgt ? opens : undefined);
+              commitCycle(end, allocated, pts, leg2, [pickStart, pickStart + pickDur]);
             },
           };
         };
@@ -686,7 +1036,18 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
       planStep(): Step {
         let { idx, ranPass, ranCur } = this.cur;
         // Stop reasons are written as soon as they're seen (pl.stats.stop below); the latest check wins.
-        if (plans.length === 0) return { kind: 'done', apply: () => (this.finished = true) };
+        if (plans.length === 0)
+          return {
+            kind: 'done',
+            apply: () => {
+              if (defense) {
+                const d = move(ms, defense.pos, 'stop', 0, 'defense');
+                commitMove(d);
+                ms = d.st;
+              }
+              this.finished = true;
+            },
+          };
         for (let guard = 0; guard < plans.length * 2 + 3; guard++) {
           if (idx >= plans.length) {
             if (!tp.repeatPatterns) {
@@ -778,8 +1139,9 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
             carried = avail;
           }
           drawSupply(fetchSrc.id, carried, leaveTime);
-          if (fieldMode && fetchSrc.pos) {
-            const f = move(ms, fetchSrc.pos, fetchSrc.arrive ?? 'stop', 0, fetchSrc.label);
+          const spot = this.fetchSpot ?? spotsOf(fetchSrc)[0];
+          if (fieldMode && spot.pos) {
+            const f = move(ms, spot.pos, spot.arrive ?? 'stop', 0, spot.name);
             commitMove(f);
             ms = f.st;
           }
@@ -828,6 +1190,9 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
           piecesUsed,
           piecesPassed,
           idleTime: this.idleTime,
+          trafficTime: this.trafficTime,
+          defenseTime: this.defenseTime,
+          trafficMeets: traffic.meets(key),
           opponentPoints: opponentPts,
           cycles,
           patterns: patternStats,
@@ -846,31 +1211,7 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
     return agent;
   });
 
-  // ---------- Run the match ----------
-  for (const a of agents) a.runAuto();
-  for (const a of agents) a.planEndgame();
-
-  for (let guard = 0; guard < 20000; guard++) {
-    const live = agents.filter((a) => !a.finished);
-    if (live.length === 0) break;
-    const steps = live.map((a) => ({ a, s: a.planStep() }));
-    for (const { s } of steps) if (s.kind === 'done') s.apply();
-    // Commit whatever happens first: a cycle finishing, or a robot's wait ending.
-    let best: { a: (typeof agents)[number]; s: Step; at: number } | null = null;
-    for (const { a, s } of steps) {
-      const at = s.kind === 'cycle' ? s.end : s.kind === 'wait' ? s.until : Infinity;
-      if (Number.isFinite(at) && (!best || at < best.at - EPS)) best = { a, s, at };
-    }
-    if (!best) break; // everyone is done or waiting on something that will never happen
-    best.s.apply();
-    if (best.s.kind === 'cycle') {
-      // Partners waiting on "nothing to do" re-check now that shared state changed.
-      for (const { a, s } of steps) if (a !== best.a && s.kind === 'wait' && !Number.isFinite(s.until)) a.wake(best.at);
-    }
-  }
-  for (const a of agents) if (!a.finished) a.finalStops = a.plans.map((pl) => pl.stats.stop);
-  for (const a of [...agents].sort((x, y) => x.leaveTime - y.leaveTime)) a.runEndgame();
-
+  const finish = (): AllianceResult => {
   // ---------- Shared supply notes ----------
   const allPatterns = robots.flatMap((r) => r.teleop.patterns);
   for (const [id, at] of Object.entries(supplyOutAt)) {
@@ -906,6 +1247,8 @@ export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts
     rp: all.rp,
     warnings: [...new Set(allianceWarnings)],
   };
+  };
+  return { agents, finish };
 }
 
 /** Points an alliance's scoring hands the other alliance (e.g. 2025 processor → their net), as events on the receiving side. */

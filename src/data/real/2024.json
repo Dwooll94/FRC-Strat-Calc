@@ -1,0 +1,4545 @@
+{
+ "year": 2024,
+ "recipes": [
+  {
+   "team": 1678,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 5.82,
+    "foc": false
+   },
+   "extra": 0.25,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.117
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.931
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.9333333333333335,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 1
+    }
+   }
+  },
+  {
+   "team": 1678,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 5.82,
+    "foc": false
+   },
+   "extra": 12.81,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ],
+    "extra": -1.06
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.117
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 0.95,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.9333333333333335,
+    "executeTime": 5,
+    "leaveAt": 2.8,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 1
+    }
+   }
+  },
+  {
+   "team": 4206,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.24,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 0.898
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.941
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.4333333333333333,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4206,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0.76,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ],
+    "extra": 2.38
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 0.898
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.7,
+    "scoreTime": 1,
+    "accuracy": 0.941
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.4333333333333333,
+    "executeTime": 5,
+    "leaveAt": 14.2
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 4613,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.24,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.746
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.907
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.8333333333333335,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4613,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 1.3,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ],
+    "extra": 2.1
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.746
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.7,
+    "scoreTime": 0.55,
+    "accuracy": 0.907
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.8333333333333335,
+    "executeTime": 5,
+    "leaveAt": 13.3
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 2590,
+   "variant": "division",
+   "drive": {},
+   "extra": 6.22,
+   "role": {
+    "kind": "hybrid"
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.798
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.916
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.6999999999999998,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 1
+    }
+   }
+  },
+  {
+   "team": 2590,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 1.05,
+   "role": {
+    "kind": "hybrid"
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.798
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 2.8,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.6999999999999998,
+    "executeTime": 5,
+    "leaveAt": 7,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 1
+    }
+   }
+  },
+  {
+   "team": 4476,
+   "variant": "division",
+   "drive": {},
+   "extra": 3.96,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.104
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.965
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.7666666666666666,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4476,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 4.41,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ],
+    "extra": -0.54
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.104
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.3,
+    "scoreTime": 1.65,
+    "accuracy": 0.965
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.7666666666666666,
+    "executeTime": 5,
+    "leaveAt": 4.4
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 7028,
+   "variant": "division",
+   "drive": {},
+   "extra": 4.46,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.096
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.954
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Park",
+    "success": 0.9,
+    "executeTime": 0.5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 7028,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 3.88,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ],
+    "extra": 0.96
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.096
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.9,
+    "scoreTime": 1,
+    "accuracy": 0.954
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Park",
+    "success": 0.9,
+    "executeTime": 0.5,
+    "leaveAt": 9.3
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 321,
+   "variant": "division",
+   "drive": {},
+   "extra": 16.01,
+   "role": {
+    "kind": "defense",
+    "defense": {
+     "pos": {
+      "x": 4.1,
+      "y": 1.08
+     },
+     "radius": 1.5,
+     "delay": 2
+    }
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 0.732
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.998
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.5333333333333333,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 321,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 16.86,
+   "role": {
+    "kind": "defense",
+    "defense": {
+     "pos": {
+      "x": 4.1,
+      "y": 1.08
+     },
+     "radius": 1.5,
+     "delay": 2
+    }
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 0.732
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.7,
+    "scoreTime": 2,
+    "accuracy": 0.998
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.5333333333333333,
+    "executeTime": 5,
+    "leaveAt": 7.8
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 1690,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 5.760000000000001,
+    "foc": false,
+    "lowProfile": true
+   },
+   "extra": 2.19,
+   "role": {
+    "kind": "hybrid"
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.146
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.914
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.7999999999999998,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1690,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 5.760000000000001,
+    "foc": false,
+    "lowProfile": true
+   },
+   "extra": 0.42,
+   "role": {
+    "kind": "hybrid"
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.146
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 1,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.7999999999999998,
+    "executeTime": 5,
+    "leaveAt": 7.2
+   }
+  },
+  {
+   "team": 4522,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 6.12,
+    "foc": false
+   },
+   "extra": 0.25,
+   "role": {
+    "kind": "hybrid"
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.173
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.96
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.8666666666666668,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.6703846153846152
+    }
+   }
+  },
+  {
+   "team": 4522,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 6.12,
+    "foc": false
+   },
+   "extra": -20,
+   "role": {
+    "kind": "hybrid"
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.173
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 0.8,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.8666666666666668,
+    "executeTime": 5,
+    "leaveAt": 6.7,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.6703846153846152
+    }
+   },
+   "note": "tracked 8.5s cycle is faster than this preset allows"
+  },
+  {
+   "team": 987,
+   "variant": "division",
+   "drive": {},
+   "extra": 0.25,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.921
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.93
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 1,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.829
+    }
+   }
+  },
+  {
+   "team": 987,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0.16,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ],
+    "extra": 0.39
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.921
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.4,
+    "scoreTime": 1.5,
+    "accuracy": 0.93
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 1,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.829
+    }
+   },
+   "note": "tracked cycle 35.2s from too few cycles; division calibration used"
+  },
+  {
+   "team": 1577,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.24,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.0339999999999998
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.905
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.5666666666666667,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1577,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 1.64,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ],
+    "extra": 3.95
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.0339999999999998
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.75,
+    "scoreTime": 1,
+    "accuracy": 0.905
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.5666666666666667,
+    "executeTime": 5,
+    "leaveAt": 4.5
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 2056,
+   "variant": "division",
+   "drive": {},
+   "extra": 2.47,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.829
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.899
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.9333333333333335,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2056,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 2.32,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ],
+    "extra": 0.03
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.829
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 1.45,
+    "accuracy": 0.899
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.9333333333333335,
+    "executeTime": 5,
+    "leaveAt": null
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 7558,
+   "variant": "division",
+   "drive": {},
+   "extra": 8.22,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.8280000000000001
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.997
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.9333333333333335,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 7558,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 7.85,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ],
+    "extra": 1.84
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.8280000000000001
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.55,
+    "scoreTime": 1,
+    "accuracy": 0.997
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.9333333333333335,
+    "executeTime": 5,
+    "leaveAt": 15.6
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 4481,
+   "variant": "division",
+   "drive": {},
+   "extra": 3.96,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.9049999999999998
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.932
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.6000000000000001,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4481,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 4.08,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ],
+    "extra": -0.08
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.9049999999999998
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1.15,
+    "accuracy": 0.932
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.6000000000000001,
+    "executeTime": 5,
+    "leaveAt": 7.2
+   },
+   "note": "tracked cycle 41.8s from too few cycles; division calibration used"
+  },
+  {
+   "team": 6328,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 6.12,
+    "foc": true
+   },
+   "extra": 2.61,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.281
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.916
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.9333333333333335,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.887142857142857
+    }
+   }
+  },
+  {
+   "team": 6328,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 6.12,
+    "foc": true
+   },
+   "extra": 6.99,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ],
+    "extra": 2.32
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.281
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.6,
+    "scoreTime": 1.35,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.9333333333333335,
+    "executeTime": 5,
+    "leaveAt": 3.6,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.887142857142857
+    }
+   }
+  },
+  {
+   "team": 9072,
+   "variant": "division",
+   "drive": {},
+   "extra": 4.46,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.958
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.994
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Park",
+    "success": 0.5,
+    "executeTime": 0.5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 9072,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -20,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ],
+    "extra": 1.79
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.958
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.7,
+    "scoreTime": 1.8,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Park",
+    "success": 0.5,
+    "executeTime": 0.5,
+    "leaveAt": 2.8
+   },
+   "note": "tracked 8.0s cycle is faster than this preset allows"
+  },
+  {
+   "team": 1477,
+   "variant": "division",
+   "drive": {},
+   "extra": 5.82,
+   "role": {
+    "kind": "hybrid"
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.4620000000000002
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.894
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.7999999999999998,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1477,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 6.58,
+   "role": {
+    "kind": "hybrid"
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.4620000000000002
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.6,
+    "scoreTime": 1,
+    "accuracy": 0.894
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.7999999999999998,
+    "executeTime": 5,
+    "leaveAt": 6.2
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 3061,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 5.36,
+    "foc": false
+   },
+   "extra": 2.47,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.14300000000000002
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.921
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.6999999999999998,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 3061,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 5.36,
+    "foc": false
+   },
+   "extra": 2.53,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ],
+    "extra": 3.31
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.14300000000000002
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.65,
+    "scoreTime": 1,
+    "accuracy": 0.921
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.6999999999999998,
+    "executeTime": 5,
+    "leaveAt": 9.6
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 5813,
+   "variant": "division",
+   "drive": {},
+   "extra": 2.62,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.948
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.93
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.7999999999999998,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.6550000000000001
+    }
+   }
+  },
+  {
+   "team": 5813,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 2.53,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ],
+    "extra": 0.78
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.948
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.7,
+    "scoreTime": 1.2,
+    "accuracy": 0.93
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.7999999999999998,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.6550000000000001
+    }
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 78,
+   "variant": "division",
+   "drive": {},
+   "extra": 3.96,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.8180000000000001
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.935
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.8333333333333335,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 78,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 4.64,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ],
+    "extra": -1.37
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.8180000000000001
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 2.9,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.8333333333333335,
+    "executeTime": 5,
+    "leaveAt": 4.3
+   }
+  },
+  {
+   "team": 604,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.32,
+   "role": {
+    "kind": "hybrid"
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.364
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.936
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.8666666666666668,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.9034615384615383
+    }
+   }
+  },
+  {
+   "team": 604,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 2.75,
+   "role": {
+    "kind": "hybrid"
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.364
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1.9,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.8666666666666668,
+    "executeTime": 5,
+    "leaveAt": 2.7,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.9034615384615383
+    }
+   }
+  },
+  {
+   "team": 9483,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.24,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.1720000000000002
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.933
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.9333333333333335,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 9483,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 1.73,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ],
+    "extra": 0.51
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.1720000000000002
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.45,
+    "scoreTime": 0.85,
+    "accuracy": 0.933
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.9333333333333335,
+    "executeTime": 5,
+    "leaveAt": 8.2
+   },
+   "note": "tracked cycle 70.1s from too few cycles; division calibration used"
+  },
+  {
+   "team": 254,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 6.59,
+    "foc": false
+   },
+   "extra": 2.41,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.799
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.953
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.8333333333333335,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.8771999999999999
+    }
+   }
+  },
+  {
+   "team": 254,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 6.59,
+    "foc": false
+   },
+   "extra": 17.67,
+   "role": {
+    "kind": "wing",
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-active",
+      "dropIf": "partner-feeds"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 1,
+      "when": "boost-inactive",
+      "dropIf": "partner-feeds"
+     }
+    ],
+    "extra": 0.72
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 1.799
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.5,
+    "scoreTime": 0.65,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 0.8333333333333335,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 0.8771999999999999
+    }
+   }
+  },
+  {
+   "team": 294,
+   "variant": "division",
+   "drive": {},
+   "extra": 8.22,
+   "role": {
+    "kind": "defense",
+    "defense": {
+     "pos": {
+      "x": 4.06,
+      "y": 1.3
+     },
+     "radius": 1.5,
+     "delay": 2
+    }
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.45599999999999996
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.876
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.7666666666666666,
+    "executeTime": 5,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 294,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 9.09,
+   "role": {
+    "kind": "defense",
+    "defense": {
+     "pos": {
+      "x": 4.06,
+      "y": 1.3
+     },
+     "radius": 1.5,
+     "delay": 2
+    }
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 0.45599999999999996
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.6,
+    "scoreTime": 0.7,
+    "accuracy": 0.876
+   },
+   "endgame": {
+    "element": "Stage",
+    "level": "Onstage",
+    "success": 0.7666666666666666,
+    "executeTime": 5,
+    "leaveAt": 9.2
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 1323,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.32,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ]
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.613
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.8,
+    "scoreTime": 1,
+    "accuracy": 0.891
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 1,
+    "executeTime": 5,
+    "leaveAt": null,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 1
+    }
+   }
+  },
+  {
+   "team": 1323,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -20,
+   "role": {
+    "kind": "feeder",
+    "loop": [
+     {
+      "target": "pass",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "passTo": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "from": {
+       "x": 11.5,
+       "y": 1.5
+      }
+     }
+    ],
+    "extra": 4.09
+   },
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Speaker",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Wing (staged + passed)"
+      ],
+      "count": 2.613
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Speaker",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-active"
+     },
+     {
+      "target": "Amp",
+      "source": [
+       "Note",
+       "Source (human player)"
+      ],
+      "cycles": 999,
+      "when": "boost-inactive"
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.75,
+    "scoreTime": 0.3,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Stage + trap",
+    "level": "Onstage",
+    "success": 1,
+    "executeTime": 5,
+    "leaveAt": 6.9,
+    "piece": {
+     "source": [
+      "Note",
+      "Source (human player)"
+     ],
+     "accuracy": 1
+    }
+   },
+   "note": "tracked 7.2s cycle is faster than this preset allows"
+  }
+ ],
+ "matches": [
+  {
+   "key": "2024cmptx_f1m1",
+   "red": [
+    294,
+    1323,
+    254
+   ],
+   "blue": [
+    1690,
+    4522,
+    321
+   ],
+   "actual": {
+    "red": 94,
+    "blue": 109
+   }
+  },
+  {
+   "key": "2024cmptx_f1m2",
+   "red": [
+    294,
+    1323,
+    254
+   ],
+   "blue": [
+    1690,
+    4522,
+    321
+   ],
+   "actual": {
+    "red": 105,
+    "blue": 103
+   }
+  },
+  {
+   "key": "2024cmptx_sf10m1",
+   "red": [
+    78,
+    604,
+    9483
+   ],
+   "blue": [
+    1678,
+    4206,
+    4613
+   ],
+   "actual": {
+    "red": 153,
+    "blue": 182
+   }
+  },
+  {
+   "key": "2024cmptx_sf11m1",
+   "red": [
+    294,
+    1323,
+    254
+   ],
+   "blue": [
+    1690,
+    4522,
+    321
+   ],
+   "actual": {
+    "red": 87,
+    "blue": 91
+   }
+  },
+  {
+   "key": "2024cmptx_sf12m1",
+   "red": [
+    4613,
+    4206,
+    1678
+   ],
+   "blue": [
+    4481,
+    9072,
+    6328
+   ],
+   "actual": {
+    "red": 173,
+    "blue": 150
+   }
+  },
+  {
+   "key": "2024cmptx_sf13m1",
+   "red": [
+    321,
+    4522,
+    1690
+   ],
+   "blue": [
+    1678,
+    4206,
+    4613
+   ],
+   "actual": {
+    "red": 122,
+    "blue": 96
+   }
+  },
+  {
+   "key": "2024cmptx_sf1m1",
+   "red": [
+    4613,
+    4206,
+    1678
+   ],
+   "blue": [
+    254,
+    1323,
+    294
+   ],
+   "actual": {
+    "red": 108,
+    "blue": 144
+   }
+  },
+  {
+   "key": "2024cmptx_sf2m1",
+   "red": [
+    2056,
+    7558,
+    987
+   ],
+   "blue": [
+    4481,
+    9072,
+    6328
+   ],
+   "actual": {
+    "red": 147,
+    "blue": 161
+   }
+  },
+  {
+   "key": "2024cmptx_sf3m1",
+   "red": [
+    2590,
+    7028,
+    4476
+   ],
+   "blue": [
+    9483,
+    604,
+    78
+   ],
+   "actual": {
+    "red": 138,
+    "blue": 148
+   }
+  },
+  {
+   "key": "2024cmptx_sf4m1",
+   "red": [
+    321,
+    4522,
+    1690
+   ],
+   "blue": [
+    5813,
+    1477,
+    3061
+   ],
+   "actual": {
+    "red": 126,
+    "blue": 95
+   }
+  },
+  {
+   "key": "2024cmptx_sf5m1",
+   "red": [
+    4613,
+    4206,
+    1678
+   ],
+   "blue": [
+    987,
+    2056,
+    1577
+   ],
+   "actual": {
+    "red": 170,
+    "blue": 129
+   }
+  },
+  {
+   "key": "2024cmptx_sf6m1",
+   "red": [
+    2590,
+    7028,
+    4476
+   ],
+   "blue": [
+    5813,
+    1477,
+    3061
+   ],
+   "actual": {
+    "red": 136,
+    "blue": 140
+   }
+  },
+  {
+   "key": "2024cmptx_sf7m1",
+   "red": [
+    294,
+    1323,
+    254
+   ],
+   "blue": [
+    4481,
+    9072,
+    6328
+   ],
+   "actual": {
+    "red": 120,
+    "blue": 127
+   }
+  },
+  {
+   "key": "2024cmptx_sf8m1",
+   "red": [
+    78,
+    604,
+    9483
+   ],
+   "blue": [
+    1690,
+    4522,
+    321
+   ],
+   "actual": {
+    "red": 66,
+    "blue": 105
+   }
+  },
+  {
+   "key": "2024cmptx_sf9m1",
+   "red": [
+    6328,
+    9072,
+    4481
+   ],
+   "blue": [
+    4476,
+    7028,
+    2590
+   ],
+   "actual": {
+    "red": 125,
+    "blue": 109
+   }
+  }
+ ],
+ "opr": {
+  "78": 41.68,
+  "254": 50.02,
+  "294": 23.52,
+  "321": 13.73,
+  "604": 55.25,
+  "987": 50.3,
+  "1323": 56.78,
+  "1477": 35.39,
+  "1577": 42.03,
+  "1678": 56.04,
+  "1690": 54.06,
+  "2056": 41.71,
+  "2590": 45.19,
+  "3061": 40.99,
+  "4206": 35.61,
+  "4476": 37.92,
+  "4481": 40.74,
+  "4522": 49.91,
+  "4613": 43.05,
+  "5813": 42.85,
+  "6328": 52.35,
+  "7028": 37.75,
+  "7558": 32.35,
+  "9072": 34.07,
+  "9483": 49.04
+ }
+}

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { makeState as makeStateRaw, migrate, newPattern, newRobot as newRobotRaw } from './presets';
-import { floorPickup, opponentEvents, scoreAt, simulate, simulateAlliance } from './sim';
+import { floorPickup, opponentEvents, scoreAt, simulate, simulateAlliance, simulateMatch } from './sim';
 import type { AppState, CyclePattern, GameConfig, RobotStrategy, X2Set } from './types';
-import { DEFAULT_DRIVETRAIN, bestRatio, freeSpeedFps, motion, turnCarry, x2Ratio, type LegRec } from './physics';
+import { DEFAULT_DRIVETRAIN, DRIVE_CAPS, bestRatio, driveStats, freeSpeedFps, motion, turnCarry, x2Ratio, type LegRec } from './physics';
 
 // The mechanics tests below were written against typed-in drive seconds; field-mode tests use the raw helpers.
 const manualDrive = (r: RobotStrategy): RobotStrategy => ({ ...r, drive: { ...r.drive!, mode: 'manual' } });
@@ -287,6 +287,7 @@ describe('2024/2026 mechanics', () => {
 
   it('loops amp → speaker patterns and boosts speaker notes inside the window', () => {
     const { game } = makeState('2024');
+    game.boosts[0] = { ...game.boosts[0], trigger: 'charged' }; // opens the moment it is charged
     const [speaker, amp] = game.targets;
     const src = sourceId(game);
     const r = newRobot(game, 0);
@@ -302,6 +303,46 @@ describe('2024/2026 mechanics', () => {
     const firstLoopSpeaker = res.events.filter((e) => e.targetId === speaker.id && e.t <= 35 + 1e-9);
     expect(firstLoopSpeaker.map((e) => e.points)).toEqual([5, 5, 2]);
     expect(res.piecesByTarget[amp.id]).toBeGreaterThan(res.piecesByTarget[speaker.id] * 0.5);
+  });
+
+  it('staged amplify: banks until a robot lines up, then opens as it scores; partners join the window', () => {
+    const { game } = makeState('2024');
+    const [speaker, amp] = game.targets;
+    const boost = game.boosts[0];
+    expect(boost.trigger).toBe('staged');
+    const src = sourceId(game);
+    const quick = perfect({ piecesPerCycle: 1, driveToPickup: 2, pickupTime: 0, driveToScore: 2, scoreTime: 0 });
+    const bare = (slot: number) => {
+      const r = newRobot(game, slot);
+      r.auto = { actionIds: [], scores: [], accuracy: 100 };
+      r.endgame = { ...r.endgame, elementId: null };
+      r.teleop.repeatPatterns = true;
+      return r;
+    };
+    // An unconditioned speaker shooter never opens a banked window.
+    const plain = bare(0);
+    plain.teleop.patterns = [newPattern(src, { ...quick, targetId: amp.id, maxCycles: 2 }), newPattern(src, { ...quick, targetId: speaker.id, maxCycles: 3 })];
+    const p = simulate(game, plain);
+    expect(p.boostWindows).toHaveLength(0);
+    expect(p.piecesByTarget[amp.id]).toBeGreaterThan(2); // extra amp notes still score, they just don't charge
+    // Amp 2, then line up: the window opens as the robot's note scores.
+    const amper = bare(0);
+    amper.teleop.patterns = [
+      newPattern(src, { ...quick, targetId: amp.id, maxCycles: 2, when: { kind: 'boost-inactive', refId: boost.id } }),
+      newPattern(src, { ...quick, targetId: speaker.id, maxCycles: 4, when: { kind: 'boost-active', refId: boost.id } }),
+    ];
+    const a = simulate(game, amper);
+    const w0 = a.boostWindows[0];
+    expect(w0.start).toBeCloseTo(game.autoLength + 8 + 4);
+    expect(a.events.filter((e) => e.targetId === speaker.id && e.t <= w0.end + 1e-9).every((e) => e.label.includes('(boosted)'))).toBe(true);
+    // A partner that only shoots while amplified joins the window the amper opens (it never opens one itself).
+    const shooter = bare(1);
+    shooter.teleop.patterns = [newPattern(src, { ...quick, driveToPickup: 3, driveToScore: 3, targetId: speaker.id, when: { kind: 'boost-active', refId: boost.id } })];
+    const al = simulateAlliance(game, [amper, shooter], { traffic: false });
+    const boostedBy = (ri: number) => al.events.filter((e) => e.robot === ri && e.label.includes('(boosted)')).reduce((s, e) => s + (e.pieces ?? 0), 0);
+    expect(boostedBy(1)).toBeGreaterThan(0);
+    const all = al.events.filter((e) => e.targetId === speaker.id);
+    expect(all.every((e) => e.label.includes('(boosted)'))).toBe(true);
   });
 
   it('waits for an inactive target to reopen before scoring (2026 hub shifts)', () => {
@@ -357,7 +398,8 @@ describe('passing, conditions and partial loads', () => {
     expect(res.boostWindows.length).toBeGreaterThan(0);
     const dumps = res.cycles.filter((c) => c.patternId === dump.id);
     expect(dumps.length).toBeGreaterThan(0);
-    expect(dumps.every((c) => res.boostWindows.some((w) => c.start >= w.start - 1e-6 && c.end <= w.end + 1e-6))).toBe(true);
+    // Staged amplify: the first dump lines up and opens the window, so every dump scores inside one.
+    expect(dumps.every((c) => res.boostWindows.some((w) => c.end >= w.start - 1e-6 && c.end <= w.end + 1e-6))).toBe(true);
     expect(res.events.some((e) => e.label.includes('(boosted)'))).toBe(true);
     expect(res.total).toBeGreaterThan(simulate(game, robots[0]).total);
   });
@@ -467,6 +509,23 @@ describe('drivetrain physics', () => {
     expect(motion(d, 10, 0, 'stop').time).toBeGreaterThan(motion(d, 5, 0, 'stop').time);
     // Starting with speed (carried from a drive-through) is faster than from rest.
     expect(motion(d, 5, 3, 'stop').time).toBeLessThan(motion(d, 5, 0, 'stop').time);
+  });
+
+  it('caps speed and acceleration at measured driver levels; very low & compact robots get higher caps', () => {
+    const d = DEFAULT_DRIVETRAIN;
+    const low = { ...d, lowProfile: true };
+    const free = freeSpeedFps(d.gearRatio, true) * 0.3048;
+    const s = driveStats(d);
+    const sl = driveStats(low);
+    expect(s.topSpeed).toBeLessThanOrEqual(Math.min(DRIVE_CAPS.normal.maxSpeed, DRIVE_CAPS.normal.cruiseFraction * free) + 1e-6);
+    expect(s.maxAccel).toBeLessThanOrEqual(DRIVE_CAPS.normal.accelCap + 1e-9);
+    expect(s.brake).toBeLessThanOrEqual(DRIVE_CAPS.normal.accelCap + 1e-9);
+    expect(sl.topSpeed).toBeGreaterThan(s.topSpeed);
+    expect(sl.maxAccel).toBeGreaterThan(s.maxAccel);
+    // Low robots are faster on every leg, and the gap grows with distance.
+    const gap = (m: number) => motion(d, m, 0, 'stop').time - motion(low, m, 0, 'stop').time;
+    expect(gap(2)).toBeGreaterThan(0);
+    expect(gap(12)).toBeGreaterThan(gap(2));
   });
 
   it('speed only carries forward: a U-turn after a drive-through gets nothing', () => {
@@ -667,5 +726,223 @@ describe('alliance match simulation', () => {
     // It can't score fuel before the first pass lands.
     expect(scored[0].start).toBeGreaterThanOrEqual(a.robots[1].cycles[0].end - 1e-6);
     expect(a.total).toBeGreaterThan(0);
+  });
+});
+
+describe('grouped feeder stations', () => {
+  /** A 2013 feeder robot pinned to one station (by name), with no auto/endgame noise. */
+  const feederBot = (game: GameConfig, station: string | null, id: string): RobotStrategy => {
+    const white = game.pieceTypes[0].sources[0];
+    const r = newRobotRaw(game, 0);
+    return {
+      ...r,
+      id,
+      auto: { actionIds: [], scores: [], accuracy: 100 },
+      endgame: { ...r.endgame, elementId: null },
+      teleop: {
+        ...r.teleop,
+        patterns: [
+          newPattern(white.id, {
+            targetId: game.targets[0].id,
+            piecesPerCycle: 4,
+            pickupTime: 4,
+            scoreTime: 2,
+            pickupAccuracy: 100,
+            scoreAccuracy: 100,
+            stationId: white.stations!.find((s) => s.name === station)?.id ?? null,
+          }),
+        ],
+      },
+    };
+  };
+  const overlaps = (list: [number, number][]) => {
+    let n = 0;
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) if (list[i][0] < list[j][1] - 1e-6 && list[j][0] < list[i][1] - 1e-6) n++;
+    return n;
+  };
+
+  it('stations of one source share its supply', () => {
+    const { game } = makeStateRaw('2013');
+    const white = game.pieceTypes[0].sources[0];
+    expect(white.stations?.length).toBe(2);
+    const a = simulateAlliance(game, [feederBot(game, 'Double-wide', 'a'), feederBot(game, 'Single-wide', 'b')]);
+    expect(a.piecesUsed[white.id]).toBeLessThanOrEqual(white.supply! + 1e-6);
+    expect(a.piecesUsed[white.id]).toBeCloseTo(white.supply!, 1);
+    expect(a.warnings.some((w) => w.includes('ran out'))).toBe(true);
+  });
+
+  it('a single-wide station serves one robot at a time; a double-wide serves two', () => {
+    const { game } = makeStateRaw('2013');
+    game.pieceTypes[0].sources[0].supply = null; // isolate lane contention from supply
+    const single = simulateAlliance(game, [feederBot(game, 'Single-wide', 'a'), feederBot(game, 'Single-wide', 'b')]);
+    const singlePickups = single.robots.flatMap((r) => r.cycles.map((c) => c.pickup!));
+    expect(overlaps(singlePickups)).toBe(0);
+    const double = simulateAlliance(game, [feederBot(game, 'Double-wide', 'a'), feederBot(game, 'Double-wide', 'b')]);
+    const cycles = (x: typeof single) => x.robots.reduce((s, r) => s + r.cycles.length, 0);
+    expect(cycles(double)).toBeGreaterThanOrEqual(cycles(single));
+    expect(single.robots[1].idleTime + single.robots[1].cycles.reduce((s, c) => s + (c.end - c.start), 0)).toBeGreaterThan(0);
+  });
+
+  it('“fastest available” sends a robot to the other station when its usual one is full', () => {
+    const { game } = makeStateRaw('2013');
+    game.pieceTypes[0].sources[0].supply = null;
+    const a = simulateAlliance(game, [feederBot(game, 'Double-wide', 'a'), feederBot(game, 'Double-wide', 'b'), feederBot(game, null, 'c')]);
+    const used = new Set(a.robots[2].cycles.map((c) => c.station));
+    expect([...used].some((s) => s?.includes('Single-wide'))).toBe(true);
+  });
+
+  it('floor pickups of thrown-out pieces only tie up the station when set to', () => {
+    const { game, robots } = makeStateRaw('2025');
+    const station = game.pieceTypes[0].sources[0];
+    for (const st of station.stations!) st.lanes = 1;
+    const ground = robots.find((r) => r.name === 'Coral only, ground intake')!;
+    const pinned = (id: string): RobotStrategy => ({
+      ...ground,
+      id,
+      teleop: { ...ground.teleop, patterns: ground.teleop.patterns.map((p) => ({ ...p, stationId: station.stations![0].id })) },
+    });
+    const free = simulateAlliance(game, [pinned('a'), pinned('b')]);
+    expect(overlaps(free.robots.flatMap((r) => r.cycles.map((c) => c.pickup!)))).toBeGreaterThan(0);
+    for (const st of station.stations!) st.throwOccupies = true;
+    const tied = simulateAlliance(game, [pinned('a'), pinned('b')]);
+    expect(overlaps(tied.robots.flatMap((r) => r.cycles.map((c) => c.pickup!)))).toBe(0);
+    // Waiting for the station makes cycles longer on average.
+    const avg = (x: typeof free) => x.robots.flatMap((r) => r.cycles).reduce((t, c) => t + (c.end - c.start), 0) / x.robots.flatMap((r) => r.cycles).length;
+    expect(avg(tied)).toBeGreaterThan(avg(free));
+  });
+});
+
+describe('traffic', () => {
+  /** Blank game with one source at (sx, sy) and every target at (tx, ty); a field-mode robot cycling between them. */
+  const lane = (sx: number, sy: number, tx: number, ty: number, symmetry: 'mirror' | 'rotational' = 'mirror') => {
+    const { game } = makeStateRaw('blank');
+    game.field = { length: 16.5, width: 8, symmetry };
+    const src = game.pieceTypes[0].sources[0];
+    src.pos = { x: sx, y: sy };
+    src.supply = null;
+    for (const t of game.targets) {
+      t.pos = { x: tx, y: ty };
+      t.capacity = null;
+    }
+    const r = newRobotRaw(game, 0);
+    r.auto = { actionIds: [], scores: [], accuracy: 100 };
+    r.endgame = { ...r.endgame, elementId: null };
+    r.teleop.patterns = [newPattern(src.id, perfect({ targetId: game.targets[0].id, piecesPerCycle: 1, pickupTime: 0.5, scoreTime: 0.5 }))];
+    return { game, r };
+  };
+
+  it('a lone robot loses nothing to traffic', () => {
+    const { game, r } = lane(12, 1, 4, 1);
+    expect(simulate(game, r).trafficTime).toBe(0);
+  });
+
+  it('partners sharing a route slow each other down, and both pay', () => {
+    const { game, r } = lane(12, 1, 4, 1);
+    const on = simulateAlliance(game, [r, { ...r, id: 'b' }]);
+    const off = simulateAlliance(game, [r, { ...r, id: 'b' }], { traffic: false });
+    expect(on.robots[0].trafficTime).toBeGreaterThan(0);
+    expect(on.robots[1].trafficTime).toBeGreaterThan(0);
+    expect(off.robots.every((x) => x.trafficTime === 0)).toBe(true);
+    expect(on.total).toBeLessThan(off.total);
+  });
+
+  it('opponents are placed with the field symmetry', () => {
+    // Route along y = 1 across the centre line. Mirrored, the opponents' route is also at y = 1 (head-on);
+    // rotated 180°, it's at y = 7, far away.
+    const m = lane(12, 1, 4, 1, 'mirror');
+    const mirror = simulateMatch(m.game, [m.r], [m.r]);
+    expect(mirror.red.robots[0].trafficTime).toBeGreaterThan(0);
+    expect(mirror.blue.robots[0].trafficTime).toBeGreaterThan(0);
+    const rt = lane(12, 1, 4, 1, 'rotational');
+    const rotated = simulateMatch(rt.game, [rt.r], [rt.r]);
+    expect(rotated.red.robots[0].trafficTime).toBe(0);
+  });
+
+  it('traffic favours neither side: identical alliances score the same', () => {
+    for (const key of ['2023', '2024']) {
+      const { game, robots } = makeStateRaw(key);
+      const m = simulateMatch(game, robots.slice(0, 3), robots.slice(0, 3));
+      expect(m.red.total, key).toBeCloseTo(m.blue.total, 6);
+    }
+  });
+
+  it('with traffic off, a match is the two alliances simulated separately', () => {
+    const { game, robots } = makeStateRaw('2025');
+    const red = robots.slice(0, 3);
+    const blue = robots.slice(1, 4);
+    const m = simulateMatch(game, red, blue, { traffic: false });
+    expect(m.red.total).toBeCloseTo(simulateAlliance(game, red, { traffic: false }).total, 6);
+    expect(m.blue.total).toBeCloseTo(simulateAlliance(game, blue, { traffic: false }).total, 6);
+    const on = simulateMatch(game, red, blue);
+    expect(on.red.total).toBeLessThanOrEqual(m.red.total + 1e-6);
+  });
+});
+
+describe('real-robot Einstein presets', () => {
+  for (const year of ['2023', '2024', '2025', '2026']) {
+    it(`${year}: both versions of the six finalists, lined up for the final`, () => {
+      const s = makeStateRaw(`${year}-einstein`);
+      expect(s.robots).toHaveLength(12);
+      expect(s.robots.filter((r) => r.name.endsWith('Einstein tracking'))).toHaveLength(6);
+      const byId = (id: string | null) => s.robots.find((r) => r.id === id)!;
+      const red = s.match!.red.map(byId);
+      const blue = s.match!.blue.map(byId);
+      expect([...red, ...blue].every((r) => r && r.name.endsWith('division'))).toBe(true);
+      if (year === '2024') expect([...red, ...blue].filter((r) => r.defense).length).toBe(2); // 294 and 321 played defense
+      const m = simulateMatch(s.game, red, blue, { traffic: true });
+      for (const al of [m.red, m.blue]) {
+        expect(al.total).toBeGreaterThan(50);
+        // Supply notices are expected (2024: the wing's staged notes go in auto; feeders refill it).
+        expect((al.warnings ?? []).filter((w) => !w.startsWith('Supply:'))).toEqual([]);
+      }
+    });
+  }
+});
+
+describe('defense', () => {
+  const setup = () => {
+    const { game } = makeStateRaw('2024');
+    const [hp, wing] = game.pieceTypes[0].sources;
+    const [speaker] = game.targets;
+    const bot = (slot: number, name: string) => {
+      const r = newRobotRaw(game, slot, { name });
+      r.drive = { ...DEFAULT_DRIVETRAIN, mode: 'field' };
+      r.auto = { actionIds: [], scores: [], accuracy: 100 };
+      r.endgame = { ...r.endgame, elementId: null };
+      return r;
+    };
+    const fromSource = bot(0, 'source → speaker');
+    fromSource.teleop.patterns = [newPattern(hp.id, { targetId: speaker.id, pickupTime: 1, scoreTime: 1, pickupAccuracy: 100, scoreAccuracy: 100 })];
+    const fromWing = bot(1, 'wing → speaker');
+    fromWing.teleop.patterns = [newPattern(wing.id, { targetId: speaker.id, pickupTime: 0.5, scoreTime: 0.5, pickupAccuracy: 100, scoreAccuracy: 100 })];
+    const defender = bot(2, 'defender');
+    defender.teleop.patterns = fromSource.teleop.patterns.map((p) => ({ ...p, id: uidT() }));
+    // Between a stage leg and the opponents' source, in the defender's own frame.
+    defender.defense = { pos: { x: 4.1, y: 1.2 }, radius: 1.5, delay: 2 };
+    return { game, fromSource, fromWing, defender };
+  };
+  let n = 0;
+  const uidT = () => `t${n++}`;
+
+  it('slows opposing cycles routed through the choke point, not ones that avoid it', () => {
+    const { game, fromSource, fromWing, defender } = setup();
+    const free = simulateMatch(game, [fromSource, fromWing], [], { traffic: false });
+    const m = simulateMatch(game, [fromSource, fromWing], [defender], { traffic: false });
+    const [src, wing] = m.red.robots;
+    expect(src.defenseTime).toBeGreaterThan(10);
+    expect(src.cycles.length).toBeLessThan(free.red.robots[0].cycles.length);
+    expect(src.defenseTime).toBeCloseTo(2 * (src.cycles.length - 1), 5); // paid on the next cycle
+    expect(wing.defenseTime).toBe(0);
+  });
+
+  it('a defender does not cycle, does not slow partners, and does nothing without opponents', () => {
+    const { game, fromSource, defender } = setup();
+    const m = simulateMatch(game, [fromSource, defender], [fromSource], { traffic: false });
+    expect(m.red.robots[1].cycles).toHaveLength(0);
+    expect(m.red.robots[1].warnings).toEqual([]);
+    expect(m.red.robots[0].defenseTime).toBe(0);
+    expect(m.blue.robots[0].defenseTime).toBeGreaterThan(0);
+    const solo = simulateAlliance(game, [fromSource, defender]);
+    expect(solo.robots[0].defenseTime).toBe(0);
   });
 });

@@ -1,0 +1,4711 @@
+{
+ "year": 2025,
+ "recipes": [
+  {
+   "team": 2481,
+   "variant": "division",
+   "drive": {},
+   "extra": -1.17,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.488
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.698
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.979
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8333333333333335,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2481,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -2.77,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.488
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.698
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.9,
+    "scoreTime": 2.8,
+    "accuracy": 0.979
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8333333333333335,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 3940,
+   "variant": "division",
+   "drive": {},
+   "extra": -0.03,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.7989999999999999
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.076
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.956
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 3940,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -2.47,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.7989999999999999
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.076
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.6,
+    "scoreTime": 2.7,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 8044,
+   "variant": "division",
+   "drive": {},
+   "extra": 0.19,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.589
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.121
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.951
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.7333333333333333,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 8044,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0.4,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.589
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.121
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.6,
+    "accuracy": 0.951
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.7333333333333333,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 1771,
+   "variant": "division",
+   "drive": {},
+   "extra": 0.8,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 2.359
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.141
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.982
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.7499999999999999,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1771,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -1.88,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 2.359
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.141
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.9,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.7499999999999999,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 3276,
+   "variant": "division",
+   "drive": {},
+   "extra": 0.07,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.749
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.21
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.951
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8333333333333335,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 3276,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -1.04,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.749
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.21
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 2,
+    "scoreTime": 2.2,
+    "accuracy": 0.951
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8333333333333335,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "tracked cycle 60.4s from too few cycles; division calibration used"
+  },
+  {
+   "team": 3478,
+   "variant": "division",
+   "drive": {},
+   "extra": 2.32,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.4620000000000002
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.973
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.7499999999999999,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 3478,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -0.79,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.4620000000000002
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.45,
+    "scoreTime": 2.2,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.7499999999999999,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2056,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 6.75,
+    "foc": false
+   },
+   "extra": -2.35,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 3.2779999999999996
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.975
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8333333333333335,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2056,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 6.75,
+    "foc": false
+   },
+   "extra": -1.95,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 3.2779999999999996
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.4,
+    "accuracy": 0.975
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8333333333333335,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 4613,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.57,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.24
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.859
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.07
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.949
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.6666666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4613,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0.64,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.24
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.859
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.07
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 2.7,
+    "accuracy": 0.949
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.6666666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 6995,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.51,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.04
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.173
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.989
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.39999999999999997,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 6995,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 1.61,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.04
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.173
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.7,
+    "accuracy": 0.989
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.39999999999999997,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 16,
+   "variant": "division",
+   "drive": {},
+   "extra": 2.06,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.945
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.973
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8333333333333335,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 16,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 2.06,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.945
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.2,
+    "scoreTime": 1.9,
+    "accuracy": 0.973
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8333333333333335,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 180,
+   "variant": "division",
+   "drive": {},
+   "extra": 0.16,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.604
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.067
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.954
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.7499999999999999,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 180,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 5.04,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.604
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.067
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.55,
+    "scoreTime": 2.2,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.7499999999999999,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 498,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.5,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.382
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.18
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.976
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.6666666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 498,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -2.06,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.382
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.18
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 2.7,
+    "scoreTime": 1.8,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.6666666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4946,
+   "variant": "division",
+   "drive": {},
+   "extra": 0.64,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.38
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.092
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.974
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4946,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -1.25,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.38
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.092
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.9,
+    "scoreTime": 1.95,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1768,
+   "variant": "division",
+   "drive": {},
+   "extra": 0.22,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.521
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.261
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.992
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.5833333333333334,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1768,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 10.76,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.521
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.261
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.2,
+    "scoreTime": 2.2,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.5833333333333334,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2767,
+   "variant": "division",
+   "drive": {},
+   "extra": 0.24,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.2429999999999999
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.127
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.132
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.952
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.5666666666666667,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2767,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -0.76,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.2429999999999999
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.127
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.132
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 3
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.6,
+    "scoreTime": 2.55,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.5666666666666667,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2877,
+   "variant": "division",
+   "drive": {},
+   "extra": 2.4,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.0390000000000001
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.208
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.941
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2877,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -0.77,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.0390000000000001
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.208
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.4,
+    "scoreTime": 1.6,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4145,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.56,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.315
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.953
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.4833333333333334,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4145,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0.89,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.315
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 3.3,
+    "scoreTime": 1.5,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.4833333333333334,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1690,
+   "variant": "division",
+   "drive": {},
+   "extra": -1.24,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 3.2960000000000003
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.984
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 1,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1690,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -0.94,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 3.2960000000000003
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.5,
+    "accuracy": 0.984
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 1,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 2073,
+   "variant": "division",
+   "drive": {},
+   "extra": 4.11,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.939
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.989
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2073,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 6.5,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.939
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 2.25,
+    "scoreTime": 2.1,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4414,
+   "variant": "division",
+   "drive": {},
+   "extra": -1.65,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.1560000000000001
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.107
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.962
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.5833333333333334,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4414,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -0.1,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.1560000000000001
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.107
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.55,
+    "scoreTime": 1,
+    "accuracy": 0.962
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.5833333333333334,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "tracked cycle 102.2s from too few cycles; division calibration used"
+  },
+  {
+   "team": 118,
+   "variant": "division",
+   "drive": {},
+   "extra": -1.19,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.4890000000000001
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.079
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.338
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.975
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 118,
+   "variant": "tracking",
+   "drive": {},
+   "extra": -0.39,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.4890000000000001
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.079
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.338
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.9,
+    "scoreTime": 1.4,
+    "accuracy": 0.975
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 324,
+   "variant": "division",
+   "drive": {},
+   "extra": 1.3,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.829
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8333333333333335,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 324,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 0.88,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 0.829
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 2.2,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8333333333333335,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "no tracked cycles; division calibration used"
+  },
+  {
+   "team": 5895,
+   "variant": "division",
+   "drive": {},
+   "extra": 3.03,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.7469999999999999
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.983
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8166666666666668,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 5895,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 1.9,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.7469999999999999
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Algae – processor",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.4,
+    "scoreTime": 1.7,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.8166666666666668,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1323,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 6.48,
+    "foc": false
+   },
+   "extra": -1.89,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 2.027
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.232
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.178
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.96
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 1323,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 6.48,
+    "foc": false
+   },
+   "extra": 1.52,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 2.027
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.232
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.178
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.2,
+    "scoreTime": 1.8,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2910,
+   "variant": "division",
+   "drive": {
+    "gearRatio": 7.03,
+    "foc": false,
+    "lowProfile": true
+   },
+   "extra": -1.77,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.0910000000000002
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.128
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.062
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.411
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.989
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 1,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 2910,
+   "variant": "tracking",
+   "drive": {
+    "gearRatio": 7.03,
+    "foc": false,
+    "lowProfile": true
+   },
+   "extra": -0.42,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.0910000000000002
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.128
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.062
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.411
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 0.45,
+    "scoreTime": 1.3,
+    "accuracy": 0.989
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 1,
+    "executeTime": 7,
+    "leaveAt": null
+   },
+   "note": "tracked cycle 32.5s from too few cycles; division calibration used"
+  },
+  {
+   "team": 4272,
+   "variant": "division",
+   "drive": {},
+   "extra": 2.23,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.084
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.497
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.3,
+    "scoreTime": 1.8,
+    "accuracy": 0.99
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  },
+  {
+   "team": 4272,
+   "variant": "tracking",
+   "drive": {},
+   "extra": 3.03,
+   "auto": {
+    "actions": [
+     "Leave"
+    ],
+    "pieces": [
+     {
+      "target": "Coral L4",
+      "source": null,
+      "count": 1
+     },
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 1.084
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "count": 0.497
+     }
+    ]
+   },
+   "teleop": {
+    "loop": [
+     {
+      "target": "Coral L4",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L3",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 3
+     },
+     {
+      "target": "Coral L2",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 2
+     },
+     {
+      "target": "Coral L1 (trough)",
+      "source": [
+       "Coral",
+       "Coral station"
+      ],
+      "cycles": 1
+     },
+     {
+      "target": "Algae – net (barge)",
+      "source": [
+       "Algae",
+       "Reef"
+      ],
+      "cycles": 1
+     }
+    ],
+    "piecesPerCycle": 1,
+    "pickupTime": 1.6,
+    "scoreTime": 1.9,
+    "accuracy": 1
+   },
+   "endgame": {
+    "element": "Barge",
+    "level": "Deep cage",
+    "success": 0.9166666666666666,
+    "executeTime": 7,
+    "leaveAt": null
+   }
+  }
+ ],
+ "matches": [
+  {
+   "key": "2025cmptx_f1m1",
+   "red": [
+    2073,
+    4414,
+    1690
+   ],
+   "blue": [
+    2910,
+    1323,
+    4272
+   ],
+   "actual": {
+    "red": 289,
+    "blue": 281
+   }
+  },
+  {
+   "key": "2025cmptx_f1m2",
+   "red": [
+    2073,
+    4414,
+    1690
+   ],
+   "blue": [
+    2910,
+    1323,
+    4272
+   ],
+   "actual": {
+    "red": 274,
+    "blue": 285
+   }
+  },
+  {
+   "key": "2025cmptx_f1m3",
+   "red": [
+    2073,
+    4414,
+    1690
+   ],
+   "blue": [
+    2910,
+    1323,
+    4272
+   ],
+   "actual": {
+    "red": 276,
+    "blue": 293
+   }
+  },
+  {
+   "key": "2025cmptx_sf10m1",
+   "red": [
+    3478,
+    3276,
+    1771
+   ],
+   "blue": [
+    2767,
+    4145,
+    1768
+   ],
+   "actual": {
+    "red": 255,
+    "blue": 139
+   }
+  },
+  {
+   "key": "2025cmptx_sf11m1",
+   "red": [
+    2910,
+    1323,
+    4272
+   ],
+   "blue": [
+    2073,
+    4414,
+    1690
+   ],
+   "actual": {
+    "red": 271,
+    "blue": 288
+   }
+  },
+  {
+   "key": "2025cmptx_sf12m1",
+   "red": [
+    3478,
+    3276,
+    1771
+   ],
+   "blue": [
+    2056,
+    4613,
+    6995
+   ],
+   "actual": {
+    "red": 214,
+    "blue": 263
+   }
+  },
+  {
+   "key": "2025cmptx_sf13m1",
+   "red": [
+    2910,
+    1323,
+    4272
+   ],
+   "blue": [
+    2056,
+    4613,
+    6995
+   ],
+   "actual": {
+    "red": 299,
+    "blue": 260
+   }
+  },
+  {
+   "key": "2025cmptx_sf1m1",
+   "red": [
+    8044,
+    3940,
+    2481
+   ],
+   "blue": [
+    2910,
+    1323,
+    4272
+   ],
+   "actual": {
+    "red": 223,
+    "blue": 295
+   }
+  },
+  {
+   "key": "2025cmptx_sf2m1",
+   "red": [
+    180,
+    16,
+    4946
+   ],
+   "blue": [
+    2767,
+    2877,
+    1768
+   ],
+   "actual": {
+    "red": 231,
+    "blue": 221
+   }
+  },
+  {
+   "key": "2025cmptx_sf3m1",
+   "red": [
+    3478,
+    3276,
+    1771
+   ],
+   "blue": [
+    5895,
+    324,
+    118
+   ],
+   "actual": {
+    "red": 251,
+    "blue": 239
+   }
+  },
+  {
+   "key": "2025cmptx_sf4m1",
+   "red": [
+    2056,
+    4613,
+    6995
+   ],
+   "blue": [
+    2073,
+    4414,
+    1690
+   ],
+   "actual": {
+    "red": 265,
+    "blue": 269
+   }
+  },
+  {
+   "key": "2025cmptx_sf5m1",
+   "red": [
+    8044,
+    3940,
+    2481
+   ],
+   "blue": [
+    2767,
+    4145,
+    1768
+   ],
+   "actual": {
+    "red": 229,
+    "blue": 243
+   }
+  },
+  {
+   "key": "2025cmptx_sf6m1",
+   "red": [
+    5895,
+    324,
+    118
+   ],
+   "blue": [
+    2056,
+    4613,
+    6995
+   ],
+   "actual": {
+    "red": 226,
+    "blue": 257
+   }
+  },
+  {
+   "key": "2025cmptx_sf7m1",
+   "red": [
+    2910,
+    1323,
+    4272
+   ],
+   "blue": [
+    180,
+    16,
+    4946
+   ],
+   "actual": {
+    "red": 284,
+    "blue": 237
+   }
+  },
+  {
+   "key": "2025cmptx_sf8m1",
+   "red": [
+    3478,
+    3276,
+    1771
+   ],
+   "blue": [
+    2073,
+    4414,
+    1690
+   ],
+   "actual": {
+    "red": 279,
+    "blue": 287
+   }
+  },
+  {
+   "key": "2025cmptx_sf9m1",
+   "red": [
+    180,
+    498,
+    4946
+   ],
+   "blue": [
+    2056,
+    4613,
+    6995
+   ],
+   "actual": {
+    "red": 263,
+    "blue": 282
+   }
+  }
+ ],
+ "opr": {
+  "16": 73.48,
+  "118": 102.68,
+  "180": 88.9,
+  "324": 70.64,
+  "498": 74.81,
+  "1323": 115.99,
+  "1690": 105.87,
+  "1768": 90.66,
+  "1771": 91.25,
+  "2056": 136.71,
+  "2073": 62.41,
+  "2481": 105.09,
+  "2767": 86.3,
+  "2877": 74.22,
+  "2910": 126.71,
+  "3276": 79.75,
+  "3478": 75.39,
+  "3940": 88.04,
+  "4145": 78.67,
+  "4272": 77.19,
+  "4414": 99.97,
+  "4613": 68.21,
+  "4946": 86.42,
+  "5895": 76.17,
+  "6995": 77.59,
+  "8044": 90.35
+ }
+}
