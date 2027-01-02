@@ -1,4 +1,4 @@
-import type { ArriveKind, BoostWindow, Defense, FieldPoint, GameConfig, PatternWhen, PieceSource, RobotStrategy, ScoringTarget } from './types';
+import type { ArriveKind, BoostWindow, CyclePattern, Defense, FieldPoint, GameConfig, PatternDefense, PatternWhen, PieceSource, RobotStrategy, ScoringTarget } from './types';
 import { dist, legMotion, turnCarry, type LegRec } from './physics';
 
 /**
@@ -44,6 +44,8 @@ export interface CycleInfo {
   station?: string;
   /** When the robot occupied the pickup spot [start, end]. */
   pickup?: [number, number];
+  /** A defense stint (start = leaving for the spot, end = stint over). */
+  defense?: boolean;
 }
 
 export type PatternStop = 'source-empty' | 'targets-full' | 'max-cycles' | 'out-of-time' | 'condition' | 'invalid';
@@ -92,6 +94,8 @@ export interface SimResult {
   trafficTime: number;
   /** Teleop seconds lost to opposing defense (choke points on this robot's routes), included in cycle times. */
   defenseTime: number;
+  /** Teleop seconds this robot spent defending (defense patterns). */
+  defendingTime: number;
   /** Robots met on this robot's teleop legs (seen when planning, or charged later by the robot that met it). */
   trafficMeets: number;
   /** Expected points this robot's scoring hands to the other alliance (e.g. 2025 processor). */
@@ -159,7 +163,7 @@ type TrackPiece = { t0: number; t1: number; a: FieldPoint; b: FieldPoint };
 /** Shared record of where every robot is, for traffic between partners and (in simulateMatch) opponents. */
 class TrafficRegistry {
   private tracks = new Map<string, { side: number; pieces: TrackPiece[]; debt: number; defDebt: number; meets: number }>();
-  private defenders: { side: number; pos: FieldPoint; radius: number; delay: number }[] = [];
+  private defenders: { side: number; pos: FieldPoint; radius: number; delay: number; t0: number; t1: number }[] = [];
   constructor(
     private game: GameConfig,
     readonly enabled: boolean,
@@ -173,17 +177,17 @@ class TrafficRegistry {
   register(key: string, side: number) {
     this.tracks.set(key, { side, pieces: [], debt: 0, defDebt: 0, meets: 0 });
   }
-  /** A robot guarding a choke point all teleop (defense works whether or not traffic is on). */
-  addDefender(side: number, d: Defense) {
-    if (d.radius > 0 && d.delay > 0) this.defenders.push({ side, pos: d.pos, radius: d.radius, delay: d.delay });
+  /** A robot guarding a spot from t0 to t1 (defense works whether or not traffic is on). */
+  addDefender(side: number, d: Defense, t0: number, t1: number) {
+    if (d.radius > 0 && d.delay > 0 && t1 > t0 + EPS) this.defenders.push({ side, pos: d.pos, radius: d.radius, delay: d.delay, t0, t1 });
   }
-  /** Delay opposing defenders add to a cycle whose legs (a → b) pass through their choke points. */
-  defenseCost(side: number, legs: [FieldPoint, FieldPoint][]) {
+  /** Delay opposing defenders add to a cycle whose legs (a → b, driven from t0 to t1) pass their spot while they defend. */
+  defenseCost(side: number, legs: { a: FieldPoint; b: FieldPoint; t0: number; t1: number }[]) {
     let cost = 0;
     for (const d of this.defenders) {
       if (d.side === side) continue;
       const q = this.toSide(d.pos, d.side, side);
-      if (legs.some(([a, b]) => segDist(q, a, b) < d.radius)) cost += d.delay;
+      if (legs.some((l) => l.t1 > d.t0 - EPS && l.t0 < d.t1 + EPS && segDist(q, l.a, l.b) < d.radius)) cost += d.delay;
     }
     return cost;
   }
@@ -312,9 +316,18 @@ function summarize(game: GameConfig, list: ScoreEvent[]) {
   return { events, series, total: score, breakdown, rp, piecesByTarget: running, sets: runningSets };
 }
 
+/** The game as the opposing alliance sees it: each target's opponentActiveWindows swapped with its activeWindows. */
+export function opponentView(game: GameConfig): GameConfig {
+  if (!game.targets.some((t) => t.opponentActiveWindows != null)) return game;
+  return {
+    ...game,
+    targets: game.targets.map((t) => (t.opponentActiveWindows == null ? t : { ...t, activeWindows: t.opponentActiveWindows, opponentActiveWindows: t.activeWindows ?? null })),
+  };
+}
+
 export function simulateAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?: number; solo?: boolean; traffic?: boolean } = {}): AllianceResult {
   const traffic = new TrafficRegistry(game, opts.traffic !== false);
-  const al = setupAlliance(game, robots, opts, traffic, 0);
+  const al = setupAlliance(game, robots, { ...opts, oppGame: opponentView(game) }, traffic, 0);
   runMatch([al]);
   return al.finish();
 }
@@ -329,10 +342,13 @@ export function simulateMatch(
   blue: RobotStrategy[],
   opts: { traffic?: boolean; redGame?: GameConfig; blueGame?: GameConfig } = {},
 ): { red: AllianceResult; blue: AllianceResult } {
-  // Per-alliance games (same ids and field) let rules differ by side, e.g. 2026 hub shifts.
+  // Per-alliance games (same ids and field) let rules differ by side, e.g. 2026 hub shifts. The game as written is
+  // red's view; blue gets the opponents' windows where a target has them.
   const traffic = new TrafficRegistry(game, opts.traffic !== false);
-  const r = setupAlliance(opts.redGame ?? game, red, {}, traffic, 0);
-  const b = setupAlliance(opts.blueGame ?? game, blue, {}, traffic, 1);
+  const redGame = opts.redGame ?? game;
+  const blueGame = opts.blueGame ?? opponentView(game);
+  const r = setupAlliance(redGame, red, { oppGame: blueGame }, traffic, 0);
+  const b = setupAlliance(blueGame, blue, { oppGame: redGame }, traffic, 1);
   runMatch([r, b]);
   return { red: r.finish(), blue: b.finish() };
 }
@@ -366,8 +382,10 @@ function runMatch(alliances: AllianceRun[]) {
   for (const al of alliances) for (const a of [...al.agents].sort((x, y) => x.leaveTime - y.leaveTime)) a.runEndgame();
 }
 
-function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?: number; solo?: boolean }, traffic: TrafficRegistry, side: number) {
+function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?: number; solo?: boolean; oppGame?: GameConfig }, traffic: TrafficRegistry, side: number) {
   const T = matchLength(game);
+  /** The opponents' copy of each target (for "while the opponents' … is active" conditions). */
+  const oppTargets = new Map((opts.oppGame ?? opponentView(game)).targets.map((t) => [t.id, t]));
   const share = opts.share ?? 1;
   const solo = !!opts.solo;
   const targets = new Map(game.targets.map((t) => [t.id, t]));
@@ -458,17 +476,27 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
   };
 
   // ---------- Pattern conditions ("when") ----------
-  const condOk = (w: PatternWhen | undefined, at: number) => {
+  /** "While the opponents' target is (in)active" = the same check on the opponents' copy of the target. */
+  const oppCond = (w: PatternWhen): [PatternWhen, ScoringTarget | undefined] => [
+    { kind: w.kind === 'opp-target-active' ? 'target-active' : 'target-inactive', refId: w.refId },
+    w.refId ? oppTargets.get(w.refId) : undefined,
+  ];
+  const isOpp = (w: PatternWhen | undefined) => w?.kind === 'opp-target-active' || w?.kind === 'opp-target-inactive';
+  const condOk = (w: PatternWhen | undefined, at: number): boolean => {
     if (!w || w.kind === 'always') return true;
+    if (isOpp(w)) return targetCondOk(...oppCond(w), at);
     if (w.kind === 'boost-active') return boostActive(w.refId, at) || boostArmed(w.refId, at);
     if (w.kind === 'boost-inactive') return !boostActive(w.refId, at) && !boostState.get(w.refId ?? '')?.armed;
-    const tg = w.refId ? targets.get(w.refId) : undefined;
+    return targetCondOk(w, w.refId ? targets.get(w.refId) : undefined, at);
+  };
+  function targetCondOk(w: PatternWhen, tg: ScoringTarget | undefined, at: number) {
     if (!tg || windowsOf(tg).length === 0) return w.kind === 'target-active';
     return w.kind === 'target-active' ? !!windowAt(tg, at) : !windowAt(tg, at);
-  };
+  }
   /** While the condition holds at `at`, the time it stops holding (a cycle must finish by then). */
-  const condUntil = (w: PatternWhen | undefined, at: number) => {
+  const condUntil = (w: PatternWhen | undefined, at: number): number => {
     if (!w || w.kind === 'always') return Infinity;
+    if (isOpp(w)) return targetCondUntil(...oppCond(w), at);
     if (w.kind === 'boost-inactive') {
       // A window a partner already opened later on.
       const st = boostState.get(w.refId ?? '');
@@ -481,16 +509,23 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
       if (boosts.find((b) => b.id === w.refId)?.trigger === 'staged') return Infinity;
       return boostState.get(w.refId ?? '')?.end ?? Infinity;
     }
-    const tg = w.refId ? targets.get(w.refId) : undefined;
+    return targetCondUntil(w, w.refId ? targets.get(w.refId) : undefined, at);
+  };
+  function targetCondUntil(w: PatternWhen, tg: ScoringTarget | undefined, at: number) {
     if (!tg) return Infinity;
     const ws = windowsOf(tg);
     if (w.kind === 'target-active') return windowAt(tg, at)?.end ?? Infinity;
     const next = ws.filter((x) => x.start > at + EPS).sort((a, b) => a.start - b.start)[0];
     return next ? next.start : Infinity;
-  };
+  }
   /** While the condition fails at `at`, the next time it may start holding (Infinity if unknown). */
-  const condNext = (w: PatternWhen | undefined, at: number) => {
+  const condNext = (w: PatternWhen | undefined, at: number): number => {
     if (!w || w.kind === 'always') return at;
+    if (isOpp(w)) {
+      const [tw, tg] = oppCond(w);
+      if (!tg) return at;
+      return tw.kind === 'target-active' ? nextActive(tg, at) : (windowAt(tg, at)?.end ?? at);
+    }
     const st = boostState.get(w.refId ?? '');
     if (w.kind === 'boost-inactive') return st?.armed ? Infinity : st ? st.end : Infinity; // banked: a partner will open it
     if (w.kind === 'boost-active') return st && st.start > at + EPS ? st.start : Infinity; // a window someone already opened
@@ -505,7 +540,10 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
   type Plan = {
     p: RobotStrategy['teleop']['patterns'][number];
     stats: PatternStats;
+    /** Defense patterns have no source (a placeholder: never used for them). */
     src: SourceInfo;
+    /** Defense pattern: where and how it defends. */
+    def: PatternDefense | null;
     /** Pass mode destination; otherwise null and prios are used. */
     dest: SourceInfo | null;
     prios: { targetId: string; maxCount: number | null }[];
@@ -638,14 +676,25 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
     const priorities = tp.priorities.filter((p) => targets.has(p.targetId));
     const patternStats: PatternStats[] = [];
     const plans: Plan[] = [];
-    // A defender guards its choke point all teleop instead of cycling (field drive mode only: it needs positions).
-    const defense: Defense | null = fieldMode && robot.defense ? robot.defense : null;
-    if (defense) traffic.addDefender(side, defense);
-    if (!defense && tp.patterns.length === 0) warnings.push('Teleop: no cycle patterns defined.');
-    if (!defense && priorities.length === 0 && tp.patterns.some((p) => !p.targetId && !p.passToSourceId)) warnings.push('Teleop: no scoring targets selected.');
-    for (const p of defense ? [] : tp.patterns) {
+    // Old saves: "plays defense instead" = one defense pattern for all of teleop (the cycle patterns are ignored).
+    const patternsIn: CyclePattern[] = robot.defense
+      ? [{ id: `${robot.id}-defense`, name: 'Defense', sourceId: '', piecesPerCycle: 0, driveToPickup: 0, pickupTime: 0, driveToScore: 0, scoreTime: 0, pickupAccuracy: 100, scoreAccuracy: 100, maxCycles: null, defense: { ...robot.defense, duration: null } }]
+      : tp.patterns;
+    const cycling = patternsIn.filter((p) => !p.defense);
+    if (patternsIn.length === 0) warnings.push('Teleop: no cycle patterns defined.');
+    if (priorities.length === 0 && cycling.some((p) => !p.targetId && !p.passToSourceId)) warnings.push('Teleop: no scoring targets selected.');
+    for (const p of patternsIn) {
       const stats: PatternStats = { patternId: p.id, name: p.name, cycles: 0, avgCycleTime: 0, start: null, end: null, stop: 'invalid', drive: 0 };
       patternStats.push(stats);
+      if (p.defense) {
+        // Defense needs positions (field drive mode). Without a match opponent it just holds the spot.
+        if (!fieldMode) {
+          warnings.push(`Teleop: defense pattern “${p.name}” needs field drive mode.`);
+          continue;
+        }
+        plans.push({ p, stats, src: undefined as unknown as SourceInfo, def: p.defense, dest: null, prios: [], pick: 1, sacc: 1, carry: 0, total: 0 });
+        continue;
+      }
       const src = sources.get(p.sourceId);
       if (!src) {
         warnings.push(`Teleop: pattern “${p.name}” has no valid source.`);
@@ -691,7 +740,7 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
         warnings.push(`Teleop: pattern “${p.name}” has zero expected pieces or zero cycle time.`);
         continue;
       }
-      plans.push({ p, stats, src, dest, prios, pick, sacc, carry, total: 0 });
+      plans.push({ p, stats, src, def: null, dest, prios, pick, sacc, carry, total: 0 });
     }
     /** Where a pattern scores/passes (field mode) and how it arrives there. */
     const scoreSpot = (pl: Plan, tgtPos: FieldPoint | null, tgtArrive: ArriveKind | undefined, pickPos?: FieldPoint | null) => {
@@ -709,6 +758,8 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
       side,
       trafficTime: 0,
       defenseTime: 0,
+      /** Teleop seconds this robot spent defending (at its spot). */
+      defendingTime: 0,
       t: game.autoLength,
       events,
       warnings,
@@ -772,6 +823,10 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
         const endSpots: FieldPoint[] = [];
         if (ms.pos) endSpots.push(ms.pos);
         for (const pl of plans) {
+          if (pl.def) {
+            endSpots.push(pl.def.pos);
+            continue;
+          }
           if (pl.p.scoreFrom === 'pickup') {
             for (const sp of spotsOf(pl.src)) if (sp.pos) endSpots.push(sp.pos);
             continue;
@@ -816,7 +871,7 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
         }
         this.reserve = fetchTime; // time held back for the final endgame pickup
         this.endgameDrive = egDrive;
-        if (!ms.pos && plans.length) ms = { pos: spotsOf(plans[0].src)[0].pos, vel: 0, prev: null };
+        if (!ms.pos && plans.length) ms = { pos: plans[0].def ? plans[0].def.pos : spotsOf(plans[0].src)[0].pos, vel: 0, prev: null };
       },
 
       bringInfo() {
@@ -836,8 +891,11 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
       tryCycle(pl: Plan, ranCur: number): { stop: PatternStop } | { end: number; commit: () => void } {
         const { p, src, pick, carry } = pl;
         const t = this.t;
-        if (p.maxCycles != null && ranCur >= p.maxCycles) return { stop: 'max-cycles' };
+        // A defense pattern runs one stint per pass through the list unless given more.
+        const cap = pl.def ? (p.maxCycles ?? 1) : p.maxCycles;
+        if (cap != null && ranCur >= cap) return { stop: 'max-cycles' };
         if (!condOk(p.when, t)) return { stop: 'condition' };
+        if (pl.def) return this.tryDefense(pl, pl.def);
         // Less than half a piece left (an expected-value crumb after missed pickups): not worth a full cycle.
         if (!p.partialLoads && supplyLeft[src.id] < 0.5 && supplyLeft[src.id] < carry * pick - 1e-6) return { stop: 'source-empty' };
         const until = condUntil(p.when, t);
@@ -855,6 +913,47 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
           if ('end' in r ? !best || !('end' in best) || r.end < best.end - EPS : !best) best = r;
         }
         return best ?? { stop: 'source-empty' };
+      },
+
+      /**
+       * One stint of defense: drive to the spot, then defend until the duration is up, the condition ends, or it's time
+       * to leave for endgame. The step commits on arrival (so opponents' later cycles see the defender), then the robot
+       * is busy until the stint ends.
+       */
+      tryDefense(pl: Plan, def: PatternDefense): { stop: PatternStop } | { end: number; commit: () => void } {
+        const t = this.t;
+        const until = condUntil(pl.p.when, t);
+        const deadline = Math.min(until, this.leaveTime - this.reserve, T);
+        const d1 = traffic.debt(key);
+        const there = move(ms, def.pos, 'stop', 0, `${pl.p.name} spot`);
+        const arrive = t + d1 + there.time;
+        const stintEnd = Math.min(deadline, def.duration != null ? arrive + Math.max(0, def.duration) : Infinity);
+        if (stintEnd < arrive + 1) return { stop: stintEnd >= until - EPS ? 'condition' : 'out-of-time' };
+        return {
+          end: arrive,
+          commit: () => {
+            const paidDefense = traffic.defenseDebt(key);
+            this.defenseTime += paidDefense;
+            this.trafficTime += d1 - paidDefense;
+            // Drive there (traffic with others on the way); parked, it slows opponents through the defense delay only.
+            const from = ms.pos;
+            const pieces: TrackPiece[] = from && there.rec ? [{ t0: t, t1: arrive, a: from, b: def.pos }] : [];
+            const met = there.rec ? traffic.encounters(key, side, there.rec.from, there.rec.to, t, arrive) : [];
+            const legs = there.rec ? [{ a: there.rec.from, b: there.rec.to, t0: t, t1: arrive }] : [];
+            traffic.commit(key, pieces, met, traffic.defenseCost(side, legs));
+            traffic.addDefender(side, def, arrive, stintEnd);
+            commitMove(there);
+            ms = there.st;
+            pl.stats.drive += there.time;
+            this.cycles.push({ patternId: pl.p.id, start: t, end: stintEnd, pieces: 0, points: 0, defense: true });
+            if (pl.stats.start == null) pl.stats.start = t;
+            pl.stats.end = stintEnd;
+            pl.stats.cycles++;
+            pl.total += stintEnd - t;
+            this.defendingTime += stintEnd - arrive;
+            this.t = stintEnd;
+          },
+        };
       },
 
       /** Plan one cycle of a pattern picking up at a specific spot (station). */
@@ -893,9 +992,9 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
           const leg2End = pickEnd + leg2.time;
           if (pickPos && sp) pieces.push({ t0: pickEnd, t1: leg2End, a: pickPos, b: sp });
           if (sp) pieces.push({ t0: leg2End, t1: end, a: sp, b: sp });
-          const legs: [FieldPoint, FieldPoint][] = [];
-          if (toPickup.rec) legs.push([toPickup.rec.from, toPickup.rec.to]);
-          if (leg2.rec) legs.push([leg2.rec.from, leg2.rec.to]);
+          const legs: { a: FieldPoint; b: FieldPoint; t0: number; t1: number }[] = [];
+          if (toPickup.rec) legs.push({ a: toPickup.rec.from, b: toPickup.rec.to, t0: t, t1: leg1End });
+          if (leg2.rec) legs.push({ a: leg2.rec.from, b: leg2.rec.to, t0: pickEnd, t1: leg2End });
           traffic.commit(key, pieces, [...met1, ...met2], traffic.defenseCost(side, legs));
         };
         /** Wait for a free lane: returns [pickup start, wait]. */
@@ -1036,18 +1135,7 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
       planStep(): Step {
         let { idx, ranPass, ranCur } = this.cur;
         // Stop reasons are written as soon as they're seen (pl.stats.stop below); the latest check wins.
-        if (plans.length === 0)
-          return {
-            kind: 'done',
-            apply: () => {
-              if (defense) {
-                const d = move(ms, defense.pos, 'stop', 0, 'defense');
-                commitMove(d);
-                ms = d.st;
-              }
-              this.finished = true;
-            },
-          };
+        if (plans.length === 0) return { kind: 'done', apply: () => (this.finished = true) };
         for (let guard = 0; guard < plans.length * 2 + 3; guard++) {
           if (idx >= plans.length) {
             if (!tp.repeatPatterns) {
@@ -1192,6 +1280,7 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
           idleTime: this.idleTime,
           trafficTime: this.trafficTime,
           defenseTime: this.defenseTime,
+          defendingTime: this.defendingTime,
           trafficMeets: traffic.meets(key),
           opponentPoints: opponentPts,
           cycles,

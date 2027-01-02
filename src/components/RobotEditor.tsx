@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ArriveKind, CyclePattern, FeederStation, GameConfig, PatternWhen, PatternWhenKind, RobotStrategy } from '../types';
+import type { ArriveKind, CyclePattern, FeederStation, GameConfig, PatternDefense, PatternWhen, PatternWhenKind, RobotStrategy } from '../types';
 import { allSources, type PatternStats, type SimResult } from '../sim';
 import { newPattern, uid } from '../presets';
 import { Check, IconButton, NumField, SelectField, TextField, arr } from './fields';
@@ -40,6 +40,8 @@ export function RobotEditor({ robot, game, result, onChange, onDuplicate, onRemo
       .flatMap((t) => [
         { value: `target-active:${t.id}`, label: `While ${t.name} active` },
         { value: `target-inactive:${t.id}`, label: `While ${t.name} inactive` },
+        { value: `opp-target-active:${t.id}`, label: `While opponents’ ${t.name} active` },
+        { value: `opp-target-inactive:${t.id}`, label: `While opponents’ ${t.name} inactive` },
       ]),
     ...game.boosts.flatMap((b) => [
       { value: `boost-active:${b.id}`, label: `While ${b.name} on` },
@@ -137,31 +139,12 @@ export function RobotEditor({ robot, game, result, onChange, onDuplicate, onRemo
           {/* ---------- TELEOP ---------- */}
           <section>
             <h4>Teleop cycles</h4>
-            <div className="row gap wrap">
-              <Check
-                label="Plays defense instead"
-                checked={!!robot.defense}
-                onChange={(v) => onChange({ ...robot, defense: v ? { pos: { x: 4.1, y: 1.2 }, radius: 1.5, delay: 2 } : null })}
-                hint="Guards a choke point where the opponents already have traffic (2024: between a stage leg and their source; 2026: a trench or bump). Opposing cycles whose route passes within the radius take the delay. Needs field drive mode and the Match tab (an opponent)."
-              />
-              {robot.defense && (
-                <>
-                  <NumField label="at x" unit="m" step={0.1} value={robot.defense.pos.x} onChange={(v) => onChange({ ...robot, defense: { ...robot.defense!, pos: { ...robot.defense!.pos, x: v } } })} width={52} />
-                  <NumField label="y" unit="m" step={0.1} value={robot.defense.pos.y} onChange={(v) => onChange({ ...robot, defense: { ...robot.defense!, pos: { ...robot.defense!.pos, y: v } } })} width={52} />
-                  <NumField label="radius" unit="m" min={0} step={0.1} value={robot.defense.radius} onChange={(v) => onChange({ ...robot, defense: { ...robot.defense!, radius: v } })} width={48} />
-                  <NumField label="delay" unit="s / opposing cycle" min={0} step={0.1} value={robot.defense.delay} onChange={(v) => onChange({ ...robot, defense: { ...robot.defense!, delay: v } })} width={48} />
-                </>
-              )}
-            </div>
-            {robot.defense && (
-              <div className="muted small">
-                Position is in this alliance's own frame (as on the field map). {fieldMode ? 'The cycle patterns below are ignored while defending.' : 'Defense needs field drive mode.'}
-              </div>
-            )}
             <div className="muted small">
               Cycle patterns run top to bottom. The robot moves to the next one when the current source runs out, its targets are full, it hits its
               cycle cap, or its “When” condition ends. With <strong>Repeat patterns in a loop</strong> on, it goes back to the top after the last one and
-              keeps checking the list (waiting for a condition to change if nothing can run); otherwise it stops after the last pattern.
+              keeps checking the list (waiting for a condition to change if nothing can run); otherwise it stops after the last pattern. A{' '}
+              <strong>defense pattern</strong> drives to a spot and defends there for a set time, until its condition ends, or until it leaves for
+              endgame; put one last to defend once the robot runs out of pieces or places to score.
             </div>
             {tp.patterns.map((p, i) => (
               <PatternCard
@@ -188,7 +171,7 @@ export function RobotEditor({ robot, game, result, onChange, onDuplicate, onRemo
                 className="small-btn"
                 disabled={!sources.length}
                 onClick={() => {
-                  const lastP = tp.patterns[tp.patterns.length - 1];
+                  const lastP = [...tp.patterns].reverse().find((x) => !x.defense);
                   const used = new Set(tp.patterns.map((x) => x.sourceId));
                   const src = sources.find((x) => !used.has(x.id)) ?? sources[0];
                   const base = lastP ? { ...lastP, maxCycles: null } : {};
@@ -196,6 +179,22 @@ export function RobotEditor({ robot, game, result, onChange, onDuplicate, onRemo
                 }}
               >
                 + Cycle pattern
+              </button>
+              <button
+                type="button"
+                className="small-btn"
+                disabled={!fieldMode}
+                title={fieldMode ? 'Drive to a spot and defend there (slows opponents in the Match tab).' : 'Defense needs field drive mode.'}
+                onClick={() =>
+                  setTp({
+                    patterns: [
+                      ...tp.patterns,
+                      newPattern(sources[0]?.id ?? '', { name: 'Defense', defense: { pos: { x: 4.1, y: 1.2 }, radius: 1.5, delay: 2, duration: null } }),
+                    ],
+                  })
+                }
+              >
+                + Defense pattern
               </button>
               {tp.patterns.length > 1 && (
                 <Check
@@ -227,7 +226,8 @@ export function RobotEditor({ robot, game, result, onChange, onDuplicate, onRemo
               />
             </div>
             <p className="muted small stat-line">
-              Simulated {result.cycles.length} cycles, avg {result.avgCycleTime.toFixed(1)}s
+              Simulated {result.cycles.filter((c) => !c.defense).length} cycles, avg {result.avgCycleTime.toFixed(1)}s
+              {result.defendingTime > 0.5 && ` · defending ${result.defendingTime.toFixed(0)}s`}
               {result.idleTime > 0.5 && ` · waiting ${result.idleTime.toFixed(0)}s for conditions`}
               {game.boosts.length > 0 && (
                 <>
@@ -456,8 +456,7 @@ function PatternCard({
   const arriveOpts: { value: '' | ArriveKind; label: string }[] = [{ value: '', label: 'Location default' }, ...ARRIVE_OPTIONS];
   const scoreWord = p.passToSourceId ? 'pass' : 'score';
   const exp = (p.piecesPerCycle * p.pickupAccuracy * p.scoreAccuracy) / 10000;
-  return (
-    <div className="pattern-card">
+  const header = (
       <div className="row gap">
         <span className="prio-num">{index + 1}</span>
         <TextField value={p.name} onChange={(v) => set({ name: v })} className="grow" />
@@ -471,6 +470,92 @@ function PatternCard({
           ✕
         </IconButton>
       </div>
+  );
+  const whenField = whens.length > 1 && (
+    <SelectField
+      label="When"
+      value={p.when && p.when.kind !== 'always' ? `${p.when.kind}:${p.when.refId}` : 'always'}
+      options={whens}
+      onChange={(v) => {
+        const [kind, refId] = v.split(':') as [PatternWhenKind, string | undefined];
+        set({ when: (kind === 'always' ? { kind } : { kind, refId }) as PatternWhen });
+      }}
+      hint="Only run this pattern while the condition holds. A cycle only starts if it can finish before the condition changes; a defense stint ends when it changes."
+    />
+  );
+  if (p.defense) {
+    const d = p.defense;
+    const setD = (patch: Partial<PatternDefense>) => set({ defense: { ...d, ...patch } });
+    return (
+      <div className="pattern-card">
+        {header}
+        <div className="row gap wrap">
+          <NumField label="Defend at x" unit="m" step={0.1} value={d.pos.x} onChange={(v) => setD({ pos: { ...d.pos, x: v } })} width={56} />
+          <NumField label="y" unit="m" step={0.1} value={d.pos.y} onChange={(v) => setD({ pos: { ...d.pos, y: v } })} width={56} />
+          <NumField
+            label="Radius"
+            unit="m"
+            min={0}
+            step={0.1}
+            value={d.radius}
+            onChange={(v) => setD({ radius: v })}
+            hint="Opposing legs that pass within this distance of the spot while it defends are slowed."
+            width={52}
+          />
+          <NumField
+            label="Delay"
+            unit="s / opposing cycle"
+            min={0}
+            step={0.1}
+            value={d.delay}
+            onChange={(v) => setD({ delay: v })}
+            hint="Added to each opposing cycle routed through the spot. Measured on Einstein: 2 s at a 2024 stage-leg choke point; 7 s per trip (the time equivalent of ~22% less fuel) in the 2026 shooting area."
+            width={52}
+          />
+          <NumField
+            label="For"
+            unit="s"
+            min={0}
+            step={5}
+            placeholder="until condition / endgame"
+            value={d.duration}
+            onChange={(v) => setD({ duration: v })}
+            onClear={() => setD({ duration: null })}
+            hint="Seconds to defend after arriving. Blank = until the “When” condition ends or the robot leaves for endgame."
+            width={150}
+          />
+          {whenField}
+          <NumField
+            label="Stints"
+            min={1}
+            placeholder="1 per pass"
+            value={p.maxCycles}
+            onChange={(v) => set({ maxCycles: Math.max(1, Math.floor(v)) })}
+            onClear={() => set({ maxCycles: null })}
+            hint="Defense stints before moving to the next pattern. Blank = one per pass through the list (with Repeat patterns on, it defends again next pass)."
+            width={90}
+          />
+        </div>
+        <p className="muted small stat-line">
+          {fieldMode ? (
+            <>Position is in this alliance’s own frame, as on the field map (the opponents’ side is the far end).</>
+          ) : (
+            <span className="bad">Defense needs field drive mode.</span>
+          )}
+          {stats && stats.cycles > 0 && (
+            <>
+              {' '}
+              · <strong>{stats.cycles}</strong> stint{stats.cycles === 1 ? '' : 's'}
+              {stats.start != null && stats.end != null && ` (${stats.start.toFixed(0)}–${stats.end.toFixed(0)}s)`}, then {STOP_TEXT[stats.stop]}
+            </>
+          )}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="pattern-card">
+      {header}
       <div className="row gap wrap">
         <SelectField label="Pick up from" value={p.sourceId} options={sources} onChange={(v) => set({ sourceId: v })} />
         <SelectField
@@ -482,18 +567,7 @@ function PatternCard({
           }
           hint="Score via the priority list, score into one target (e.g. amp-only), or pass the pieces into another source to stockpile them closer (2026 alliance zone, 2024 wing)."
         />
-        {whens.length > 1 && (
-          <SelectField
-            label="When"
-            value={p.when && p.when.kind !== 'always' ? `${p.when.kind}:${p.when.refId}` : 'always'}
-            options={whens}
-            onChange={(v) => {
-              const [kind, refId] = v.split(':') as [PatternWhenKind, string | undefined];
-              set({ when: (kind === 'always' ? { kind } : { kind, refId }) as PatternWhen });
-            }}
-            hint="Only run this pattern while the condition holds. A cycle only starts if it can finish before the condition changes."
-          />
-        )}
+        {whenField}
         <Check
           label="Partial loads OK"
           checked={!!p.partialLoads}

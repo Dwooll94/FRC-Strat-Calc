@@ -18,7 +18,7 @@ it('breakdown', () => {
         n++;
         for (const [k, x] of Object.entries(al.breakdown)) cat[k] = (cat[k] ?? 0) + x;
         for (const e of al.events) { const k = `${e.category}:${e.label}:${(e.points / (e.pieces || 1)).toFixed(2)}`; ev[k] = (ev[k] ?? 0) + (e.pieces ?? 1); }
-        for (const r of al.robots) { wait += r.idleTime; cyc += r.cycles.length; dfn += r.defenseTime; }
+        for (const r of al.robots) { wait += r.idleTime; cyc += r.cycles.filter((c) => !c.defense).length; dfn += r.defenseTime; }
       }
     }
     out.push(`${year} ${v}: ${Object.entries(cat).map(([k, x]) => `${k} ${(x / n).toFixed(1)}`).join(' ')} wait/robot ${(wait / n / 3).toFixed(1)} cycles/robot ${(cyc / n / 3).toFixed(1)} defended/alliance ${(dfn / n).toFixed(1)}s`);

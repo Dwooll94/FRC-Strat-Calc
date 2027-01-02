@@ -181,7 +181,8 @@ function AllianceDetail({
                   <th>Cycles</th>
                   <th>Idle</th>
                   <th title="Teleop seconds lost to robots passing close by (partners and opponents)">Traffic</th>
-                  <th title="Teleop seconds lost to opposing defenders guarding choke points on this robot's routes">Defended</th>
+                  <th title="Teleop seconds lost to opposing defenders guarding spots on this robot's routes">Defended</th>
+                  <th title="Teleop seconds this robot spent defending (defense patterns)">Defending</th>
                 </tr>
               </thead>
               <tbody>
@@ -200,12 +201,13 @@ function AllianceDetail({
                     <td>
                       <strong>{f1(r.total)}</strong>
                     </td>
-                    <td>{r.cycles.length}</td>
+                    <td>{r.cycles.filter((c) => !c.defense).length}</td>
                     <td className={r.idleTime > 5 || r.warnings.some((w) => w.includes('idles')) ? 'bad' : ''}>
                       {r.warnings.some((w) => w.includes('idles')) ? 'yes' : r.idleTime > 0.5 ? `${r.idleTime.toFixed(0)}s` : '—'}
                     </td>
                     <td>{r.trafficTime > 0.05 ? `${r.trafficTime.toFixed(1)}s` : '—'}</td>
-                    <td>{lineup[i].defense ? 'defending' : r.defenseTime > 0.05 ? `${r.defenseTime.toFixed(1)}s` : '—'}</td>
+                    <td>{r.defenseTime > 0.05 ? `${r.defenseTime.toFixed(1)}s` : '—'}</td>
+                    <td>{r.defendingTime > 0.05 ? `${r.defendingTime.toFixed(0)}s` : '—'}</td>
                   </tr>
                 ))}
                 {fromOpp > 0.05 && (

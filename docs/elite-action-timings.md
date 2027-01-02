@@ -2,7 +2,7 @@
 
 Reference for building a new game preset (2027 onward) from the game manual. Every number here was **measured** from match tracking data or taken from a team's published technical binder, unless marked *assumed*. Use it to fill in pattern timings, endgame timings and drivetrain settings for an "elite" robot. Then scale down for typical robots (see [Scaling](#scaling-to-non-elite-robots)).
 
-Status: **2026 (REBUILT) measured. 2023 (CHARGED UP) measured from Zebra RF tracking at the PNW District Championship. Einstein 2023–2026 tracked** with a local Parallax run (see [Gaps](#gaps-and-planned-data)).
+Status: **2026 (REBUILT) measured. 2023 (CHARGED UP) measured from Zebra RF tracking at the PNW District Championship. Einstein 2023–2026 tracked** with a local Parallax run (see [Gaps](#gaps-and-planned-data)). The 2024 and 2026 Einstein numbers use a separate calibration for each of Einstein's two alternating fields (see *Two Einstein fields* under [Real robots on Einstein](#real-robots-on-einstein-20232026-check)).
 
 ## How to use this when building a preset
 
@@ -19,9 +19,11 @@ Percentiles below are over individual events (actions or moves), pooled across e
 | --- | --- | --- |
 | [Parallax](https://parallax.team2102.org/) public data (Team 2102, AGPL-3.0, [repo](https://github.com/Paradox2102/frc-vision-scorer)) | Per-robot field positions at 10 Hz (≈0.25 m median error, ≈86% of visible time tracked) and shot/pass volley events with frame times | 2026 Curie, California Southern State Championship and Beach Blitz: 350 matches (one, `2026cabl_qm29`, failed to download) |
 | [254 2026 technical binder](https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf) | Drivetrain specs and design targets | 2026 |
-| [254 2025 binder](https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf), [254 2024 binder](https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf) | Drivetrain specs | For the pending 2023–2025 validation |
+| [254 2025 binder](https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf), [254 2024 binder](https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf) | Drivetrain specs | 2024–2025 Einstein drive validation |
 | 2910 2023 technical binder ("Phantom", PDF provided by the user) | MK4i, L3 gears with a custom 18T pinion: **4.76:1, 23 ft/s**, Falcon 500. Design targets: arm stowed to any level in under 1 s (0.5 s goal), extension under 0.2 s, wrist 0.2 s, solo balance under 3 s, about 5 s auto cycles | 2023 |
 | [4414 2026 binder](https://2026.team4414.com/) | 7.67:1, low current draw while shooting | Legal and included. Only 4414's **2023** drive is excluded from drive statistics: it used more than 4 thrust motors, which has been illegal since the 2024 rule change |
+| Local Parallax run on the Einstein broadcast video | Per-robot positions, match clock from the scoreboard or inferred from motion | Einstein 2023–2026 (14, 14, 16 and 16 usable matches). 2024 and 2026 with a separate calibration for each of Einstein's two fields |
+| The Blue Alliance API | OPR, component OPRs and score breakdowns (2026: hub fuel per shift) | Einstein teams' divisions and Einstein matches, 2023–2026; 2026 division quals (1,994 alliances) for the fuel-scarcity check |
 | Zebra MotionWorks RF tracking via The Blue Alliance (`/match/<key>/zebra_motionworks`) | Per-robot positions at 10 Hz from tags on the robots: known identity, no vision gaps (median coverage 100%) | 2023 Pacific Northwest District Championship (`2023pncmp`): 107 of 115 matches (qm1–3 and qm32–36 have no data), 49 teams, 623 robot-matches |
 
 **Elite set (2026):** the top 15% of each event by Parallax's hub points per match (at least 5 per event), plus 254. That's 26 robots, 4414 included. At Curie: 1987, 7028, 870, 6800, 254, 5907, 5193, 1498, 8613, 571, 6615. At California State: 1388, 1538, 294, 3476, 4322, 4414, 5474, 7415, 9408. At Beach Blitz: 2122, 3128, 359, 3647, 6995, 9408.
@@ -94,8 +96,8 @@ Implemented in `src/physics.ts` (`DRIVE_CAPS`). On top of the motor, current-lim
 
 | Drivetrain setting | Cruise cap | Accel / brake cap | Evidence |
 | --- | --- | --- | --- |
-| Normal | min(90% of free speed, **4.5 m/s**) | **6 m/s²** | Einstein held speeds: 2023 median 4.10, 2024 4.09 (p90 4.6–4.7). 16 ft/s robots held 87–91% of free speed; taller-geared ones no more in absolute terms (2910 2023 62–70%, 3061 2024 67%). Launches p95 3.8–6 m/s² |
-| **Very low & compact** (checkbox) | min(92%, **5.5 m/s**) | **8 m/s²** | 1690 2024 held 5.03 m/s median (91%), 5.65 max. 2910 2023 held 5.55 m/s for 1 s and launched at up to 8 m/s² |
+| Normal | min(90% of free speed, **4.5 m/s**) | **6 m/s²** | Einstein held speeds: 2023 median 4.10, 2024 4.13 (p90 4.6–4.7). 16 ft/s robots held 88–92% of free speed; taller-geared ones no more in absolute terms (2910 2023 62–70%, 3061 2024 64% in its one tracked match). Launches p95 3.8–6 m/s² |
+| **Very low & compact** (checkbox) | min(92%, **5.5 m/s**) | **8 m/s²** | 1690 2024 held 5.04 m/s median (91%), 5.65 max. 2910 2023 held 5.55 m/s for 1 s and launched at up to 8 m/s² |
 
 - The caps were chosen from these direct measurements and checked against leg times ([capcheck.ts](../tools/action-timings/capcheck.ts): `node capcheck.ts src/physics.ts full.json zebra2023_stops.json`). With `legOverhead` 0.1 s, the 2026 short-leg RMS error is 0.17 s. The default overhead dropped from 0.4 s to 0.1 s, because the old overhead partly stood in for gentle acceleration. Saved robots keep their stored overhead.
 - A cap on a fraction of free speed alone made `bestRatio` reward ever-taller gearing (4.05:1, 25 ft/s, on 2023 legs). The absolute cap fixes that. Among ratios within 0.25% of the fastest, `bestRatio` now picks the one with the most torque.
@@ -111,27 +113,27 @@ Implemented in `src/physics.ts` (`DRIVE_CAPS`). On top of the motor, current-lim
 | Parallax's own "max held for 1.5 s" (per team, elite) | median 2.36 m/s (254: 2.39) |
 | Elite share of time moving (per team) | 64% (254: 72%) |
 | Elite average speed including stops (per team) | 0.97 m/s (254: 1.21) |
-| **Einstein 2026 (local Parallax run, 16 matches, 24 teams):** max speed held for 1 s, per robot-match (n=96) | median **3.66 m/s** (p25 3.38, p90 4.24). 254: median 3.50, max 3.77, which is **92–99% of its 3.81 m/s free speed**. Fastest per-team medians: 3506 4.25, 6324 4.10, 4065 4.00 |
+| **Einstein 2026 (local Parallax run, 16 matches, 24 teams, field-B matches on their own calibration):** max speed held for 1 s, per robot-match (n=96) | median **3.57 m/s** (p25 3.36, p90 4.08). 254: median 3.37, which is **88% of its 3.81 m/s free speed** (its best match reads 4.16, above free speed, so it's probably a tracking jump). Fastest per-team medians: 2056 4.29, 1690 3.93, 4065 3.88, 6324 3.85 |
 | **Einstein 2025 (local Parallax run, 16 matches, 26 teams):** max speed held for 1 s, per robot-match (n=96) | median **2.99 m/s** (p25 2.75, p90 3.48). 1323: median 3.28, max 4.11, which is **67% (max 83%) of its 4.93 m/s (16.2 ft/s) free speed**. 2910: 2.97, max 3.47 (65%, max 76% of ≈4.54 m/s) |
-| **Einstein 2024 (local Parallax run, 15 matches, 25 teams, clock from the scoreboard):** max speed held for 1 s, per robot-match (n=90) | median **4.09 m/s** (p25 3.63, p90 4.66). 4522: median 4.44, max 4.67, which is **91% (max 95%) of its measured 4.9 m/s**. 254: 4.20 (87% of ≈4.85 m/s). 1678: 4.23 (77% of ≈5.49 m/s). 6328: 4.05 (89% of its 15 ft/s software cap). 3061: 4.00 (67% of ≈5.94 m/s). Fastest: **1690** median **5.03**, max 5.65, which is **91% (max 102%) of its ≈5.54 m/s (18.2 ft/s) free speed**; then 4613 4.61, 9072 4.50 |
+| **Einstein 2024 (local Parallax run, 14 matches, 25 teams, clock from the scoreboard, field-B matches on their own calibration):** max speed held for 1 s, per robot-match (n=84) | median **4.13 m/s** (p25 3.70, p90 4.70). 4522: median 4.52, max 4.67, which is **92% (max 95%) of its measured 4.9 m/s**. 254: 4.27 (88% of ≈4.85 m/s). 1678: 4.23 (77% of ≈5.49 m/s). 6328: 4.04 (88% of its 15 ft/s software cap). 3061: 3.79 in its one tracked match (64% of ≈5.94 m/s). Fastest: **1690** median **5.04**, max 5.65, which is **91% (max 102%) of its ≈5.54 m/s (18.2 ft/s) free speed**; then 4613 4.64, 4522 4.52 |
 | Check of the local pipeline against public data (same match, `2026cur_qm8`) | Per-robot held speed differs by −0.53 to +0.56 m/s, mean +0.04: noisy but not biased. The local run tracks about 100% of the match against 73% in the public data, which gives slightly more chances to catch a fast window. Treat per-robot numbers as ±0.5 m/s and pooled medians as good to about ±0.1 |
 | **2023pncmp (Zebra):** elite max speed held for 1 s, per robot-match (n=143) | median **3.59 m/s** (p25 3.34, p90 4.32). All robots: median 3.55 (n=623) |
 | 2023pncmp: best per-team median | 2910: **4.42 m/s** (p90 4.65), 1983: 4.15, 3218 and 2471: about 4.2–4.5 peak per leg |
 | **2910 across 2023 PNW events (Zebra):** 1 s held speed per match, median (max) | Sammamish **4.96 (5.55)**, Glacier Peak 4.65 (5.41), Yakima 4.98 (5.42), PNW Championship 4.42 (5.10) m/s. Peak samples reach 5.6–5.9 m/s. Across all robot-matches at these four events, a robot held at least 4.9 m/s for 1 s 25 times: 2910 did it 24 times, and 1983 once (5.01) |
 | 2023pncmp: peak speed on a substation ↔ grid leg (elite) | median 3.7–3.9 m/s, p90 4.2–4.5, best individual legs about 5.0–5.4 |
 
-**Model gap?** The app's top speed for the 254 drivetrain is 3.71 m/s (97% of free speed), while 2026 robots peaked around 80% of free speed in qualification matches. On Einstein, 254 held 3.5 m/s (92%) and peaked at 3.77 m/s (99%), so the gap narrows when it matters most and tracking covers the whole match. Two pieces of evidence say the gap is about how matches are played, not motor physics:
+**Model gap?** The app's top speed for the 254 drivetrain is 3.71 m/s (97% of free speed), while 2026 robots peaked around 80% of free speed in qualification matches. On Einstein, 254 held a median of 3.37 m/s (88%), so the gap narrows when it matters most and tracking covers the whole match. Two pieces of evidence say the gap is about how matches are played, not motor physics:
 
 - **Motor physics checks out.** For 4522's 2024 drivetrain (L3 6.12:1, Kraken X60 without FOC, 4" wheels, 80 A stator / 40 A supply), the model gives a 5.08 m/s top speed. 4522 measured **4.9 m/s** per module on the ground ([build thread #57](https://www.chiefdelphi.com/t/team-scream-open-alliance-team-4522-and-4766-build-thread-2024/442547/57)), so the model is 3.7% high.
 - **A similar simulator matched real acceleration.** 4481's simulator, the same kind of current- and traction-limited model, was 4.6% off slow-motion video of a robot accelerating ([build thread #261](https://www.chiefdelphi.com/t/frc-4481-team-rembrandts-2024-build-thread-open-alliance/441907/261)).
 
 So 2026 robots probably fall short of free speed because the legs are short and broken up by obstacles, not because the motors can't get there. The model now applies driver caps instead of changing the motor physics (see [Drive model caps](#drive-model-caps)).
 
-**Hypotheses** (first results from 2023 Zebra data; Einstein 2023–2026 tracking will extend them):
+**Hypotheses** (tested on 2023 Zebra data and Einstein 2023–2026 tracking):
 
 1. **Long, open legs reach free speed.** In 2023 (substation to grid, about 13 m) and 2024 (source to subwoofer, about 15 m), drivers spend more time at full throttle. So the speed robots hold in matches should come much closer to each robot's measured or modelled top speed than in 2026. The check is per binder robot: held speed ÷ model top speed, by year.
-   - **2023 result: not supported for tall gearing.** Absolute speeds are higher than in 2026: elite 1 s held speed at 2023pncmp is 3.59 m/s, against 2.81 m/s in 2026. But robots don't approach free speed. The clearest case is 2910, the fastest robot measured. Its 2023 binder gives MK4i L3 gearing with an 18T pinion: 4.76:1, quoted at 23 ft/s, which is ≈7.1 m/s with Falcon 500s. The Zebra data shows this gearing was already in use at its March district events, not added for Champs: 2910 held up to 5.55 m/s and peaked at 5.6–5.9 m/s, above a stock L3's ≈5.0 m/s free speed, while no other robot at those events held 5 m/s more than once. Galileo has no Zebra data, so Champs itself can't be checked. Even so, 2910 held a median of 4.4–5.0 m/s per match (**62–70% of free speed**), and its best 1 s was 5.55 m/s (78%). Other elite robots peak at 3.7–3.9 m/s on the same legs, about 75–80% of a stock L3's free speed, the same fraction 254 held in 2026 qualification matches. So on 13 m legs, a taller ratio does raise the speeds actually reached: 2910's medians are about 1–1.5 m/s above the field's. But it only uses about two-thirds of the free speed it adds. 2910 was also slower at the PNW Championship (median 4.42) than at its district events (4.65–4.98), possibly because of busier fields (see [Long legs](#long-legs-615-m-elite-2023-zebra)).
-   - **Across Einstein years (Parallax, 1 s held speed per robot-match, median):** 2023 **4.10 m/s** (long substation legs), 2024 **4.09** (source ↔ wing legs of about 10 m), 2026 **3.66**, 2025 **2.99** (2.3–3 m reef ↔ station legs). As a share of free speed: 1678 2023 84%, 4522 2024 91% (of measured), 254 2024 87%, 1678 2024 77%, 3061 2024 67%, 1323 2025 67%, 2910 2025 65%, 254 2026 92% (geared to 12.5 ft/s). **The speed reached is set mostly by the game's leg lengths, not by gearing.** In 2024, 254 and 4522 (about 16 ft/s) held 87–91%, and 3061's L3+ (≈19.5 ft/s) held no more speed than they did. **1690 is the exception:** geared at about 18 ft/s, it held a median of 5.03 m/s, 91% of free speed and about 0.9 m/s above the Einstein median, in every match. It was also the busiest source cycler (33 round trips, median 11.9 s). So on 10 m legs, tall gearing pays off for a robot and driver built to use it, but most elite robots didn't. A robot geared low for a short-leg game simply reaches a larger share of its free speed. That supports gearing to the game's typical leg length, as 254 did in 2026.
+   - **2023 result: not supported for tall gearing.** Absolute speeds are higher than in 2026: elite 1 s held speed at 2023pncmp is 3.59 m/s, against 2.80 m/s in 2026 qualification matches. But robots don't approach free speed. The clearest case is 2910, the fastest robot measured. Its 2023 binder gives MK4i L3 gearing with an 18T pinion: 4.76:1, quoted at 23 ft/s, which is ≈7.1 m/s with Falcon 500s. The Zebra data shows this gearing was already in use at its March district events, not added for Champs: 2910 held up to 5.55 m/s and peaked at 5.6–5.9 m/s, above a stock L3's ≈5.0 m/s free speed, while no other robot at those events held 5 m/s more than once. Galileo has no Zebra data, so Champs itself can't be checked. Even so, 2910 held a median of 4.4–5.0 m/s per match (**62–70% of free speed**), and its best 1 s was 5.55 m/s (78%). Other elite robots peak at 3.7–3.9 m/s on the same legs, about 75–80% of a stock L3's free speed, the same fraction 254 held in 2026 qualification matches. So on 13 m legs, a taller ratio does raise the speeds actually reached: 2910's medians are about 1–1.5 m/s above the field's. But it only uses about two-thirds of the free speed it adds. 2910 was also slower at the PNW Championship (median 4.42) than at its district events (4.65–4.98), possibly because of busier fields (see [Long legs](#long-legs-615-m-elite-2023-zebra)).
+   - **Across Einstein years (Parallax, 1 s held speed per robot-match, median):** 2023 **4.10 m/s** (long substation legs), 2024 **4.13** (source ↔ wing legs of about 10 m), 2026 **3.57**, 2025 **2.99** (2.3–3 m reef ↔ station legs). As a share of free speed: 1678 2023 84%, 4522 2024 92% (of measured), 254 2024 88%, 1678 2024 77%, 3061 2024 64%, 1323 2025 67%, 2910 2025 65%, 254 2026 88% (geared to 12.5 ft/s). **The speed reached is set mostly by the game's leg lengths, not by gearing.** In 2024, 254 and 4522 (about 16 ft/s) held 88–92%, and 3061's L3+ (≈19.5 ft/s) held no more speed than they did. **1690 is the exception:** geared at about 18 ft/s, it held a median of 5.04 m/s, 91% of free speed and about 0.9 m/s above the Einstein median, in every match. It also made the most source round trips (24, median 14.1 s). So on 10 m legs, tall gearing pays off for a robot and driver built to use it, but most elite robots didn't. A robot geared low for a short-leg game simply reaches a larger share of its free speed. That supports gearing to the game's typical leg length, as 254 did in 2026.
 2. **Short, obstacle-broken cycles leave gearing traction-limited.** With 2026's short cycles and bump and trench crossings, a robot rarely reaches top speed. Lower gearing then buys nothing once acceleration is already at the traction limit (μ·m·g), so the time-optimal ratio sits where extra torque can't be used. If this holds, `bestRatio` should be flat across a wide band of ratios on 2026 legs, and sharply peaked on 2023 and 2024 legs. Gear choice by elite teams should follow suit: 254 chose ≈8.1:1 and 2056 chose L2 for 2025–2026's "short cycle distances", while 2024 Einstein robots ran about 16–19.5 ft/s (254 6.59:1, 1678 5.82:1, 3061 L3+ ≈5.36:1).
    - **Result in the model: supported.** Without caps, the model's drive time was flat on 2026 legs but steep on 2023 legs, favouring the tallest gearing. With the driver caps, it's flat on 2026 legs and flat down to about 17 ft/s on 2023 legs (see the table under [Gear ratio](#gear-ratio)). In matches, 2910's 23 ft/s substation ↔ grid legs (p25 5.5 s, median 6.45 s, n=26) weren't faster than other elite robots': 3218 had a median of 5.7 s. Elite 2023 gear choices were split: 2910 ran about 23 ft/s, and 1678 ran about 18 ft/s. Tall gearing didn't hurt on long open legs, but it didn't measurably help either, except for a very low robot that can use the speed (1690 in 2024).
 
@@ -142,7 +144,7 @@ So 2026 robots probably fall short of free speed because the legs are short and 
 | Year | Modules and gearing | Ratio | Free speed (4" wheel) | Measured |
 | --- | --- | --- | --- | --- |
 | 2023 | MK4i, L3 gears with a custom 18T pinion (binder) | 4.76:1 | ≈7.1 m/s, 23 ft/s (Falcon 500) | 1 s held speed 4.4–5.0 m/s median, 5.55 best |
-| 2024 | MK4i and MK4n, L2+ (16T pinion), Kraken X60 | 5.90:1 | 5.41 m/s, 17.7 ft/s (5.23 m/s, 17.1 ft/s, if FOC was used) | Not tracked. Einstein 2024 robots held a median of 4.09 m/s (p90 4.66) |
+| 2024 | MK4i and MK4n, L2+ (16T pinion), Kraken X60 | 5.90:1 | 5.41 m/s, 17.7 ft/s (5.23 m/s, 17.1 ft/s, if FOC was used) | Not tracked. Einstein 2024 robots held a median of 4.13 m/s (p90 4.70) |
 
 The 2024 free speed (5.2–5.4 m/s) lands close to the most 2910 actually held in 2023 (5.4–5.55 m/s for 1 s). A team that had tried very tall gearing and measured itself chose to gear down to about the speed it really reached. That backs the [long-leg](#long-legs-615-m-elite-2023-zebra) finding: on full-field legs, gearing much past about 5.5 m/s of free speed buys almost nothing. For 2027 presets with long open legs, a free speed of about 17–19 ft/s (5.2–5.8 m/s) is the elite norm. Don't follow the model's push towards 20+ ft/s.
 
@@ -157,7 +159,7 @@ The 2024 free speed (5.2–5.4 m/s) lands close to the most 2910 actually held i
 | 6328 / 2024 | L3, Kraken FOC | 6.12 | software max 15 ft/s, 75 ft/s² | Code |
 | 4522 / 2024 | L3, Kraken, no FOC | 6.12 | 16.1 ft/s; **4.9 m/s measured** | Build thread |
 | 3061 / 2024 | L3+, Kraken | ≈5.36 | ≈19.5 ft/s | Open Alliance |
-| 1690 / 2024 | Custom swerve, 1 Kraken X60 per module, **≈3.75" wheels** (CAD) | 5.4 | 5.54 m/s, 18.2 ft/s at 3.75" (17.6 ft/s with FOC). Model top speed 5.40 m/s. Held a median of **5.03 m/s** on Einstein | Behind the Bumpers video and CAD (from the user) |
+| 1690 / 2024 | Custom swerve, 1 Kraken X60 per module, **≈3.75" wheels** (CAD) | 5.4 | 5.54 m/s, 18.2 ft/s at 3.75" (17.6 ft/s with FOC). Model top speed 5.40 m/s. Held a median of **5.04 m/s** on Einstein | Behind the Bumpers video and CAD (from the user) |
 | 2910 / 2024 | MK4i and MK4n L2+ (16T), Kraken X60 | 5.90 | 17.7 ft/s (17.1 FOC) | User |
 | **1323 / 2025** | **WCP X2, X3 set with 10T pinion, Kraken X60** | **6.48** | **16.1 ft/s** | Binder (provided by user) |
 | 2910 / 2025 | (code: 3.9") | 7.03 | ≈14.9 ft/s | Code. 100 A stator, 50 A supply |
@@ -165,7 +167,7 @@ The 2024 free speed (5.2–5.4 m/s) lands close to the most 2910 actually held i
 | 254 / 2026 | MK5n R1 11T, Kraken | ≈8.1 | 12.5 ft/s ("low speed, high acceleration") | Binder |
 | 4414 / 2026 | Legal (4 thrust motors) | 7.67 | — | Binder |
 
-The app's X2 table reproduces 1323's ratio exactly: X3 with 10T is 6.480:1, which is 16.16 ft/s, and the model's practical top speed is 4.80 m/s. Elite free speed in 2025 is about 15–16 ft/s, down from about 16–19.5 ft/s in 2024. The 2025 Einstein tracking will give per-robot held speed ÷ free speed for 1323 and 2910.
+The app's X2 table reproduces 1323's ratio exactly: X3 with 10T is 6.480:1, which is 16.16 ft/s, and the model's practical top speed is 4.80 m/s. Elite free speed in 2025 is about 15–16 ft/s, down from about 16–19.5 ft/s in 2024. On Einstein, 1323 held 67% of its free speed and 2910 65% (see [Top speed](#top-speed)).
 
 254 chose about 8.1:1 for "low speed, high acceleration... to minimize driving time for our average cycle length". 4414 chose 7.67:1. With the driver caps, the app's `bestRatio` on the 2026 elite legs picks **7.6:1 (13.3 ft/s)**, close to 254's choice. On 2023 substation ↔ grid legs it picks **5.95:1 (17.0 ft/s)**, where 2910 landed for 2024 (17.7 ft/s), or 4.95:1 (20.5 ft/s) with **Very low & compact**. Before the caps it picked 6.35:1 and 4.7:1 (21.5 ft/s).
 
@@ -214,6 +216,8 @@ Zebra tracks all six robots, so we can measure how much nearby robots slow a leg
 
 For a 2027 obstacle crossing, model it as a leg with about +1 s over a flat leg of the same length. Add about 2 s more when it's defended.
 
+Einstein 2026 defenders didn't guard the barrier: they worked the opponents' shooting area (see [Real robots on Einstein](#real-robots-on-einstein-20232026-check)), and crossing times on Einstein were the same with or without a defender on the field (median 0.9 s from leaving the neutral zone to entering the alliance zone).
+
 ## Action archetypes
 
 ### Shooting game pieces (2026 fuel, 15 cm balls)
@@ -239,10 +243,15 @@ Preset guidance for a high-volume shooter: `scoreTime` ≈ 0.6 s + pieces / 15 p
 | Own-zone visit (scoring), teleop | median 6.5 s (p25 5.3, p75 8.6) |
 | Neutral → home → neutral trip | median **10.15 s** (p25 7.9, p75 14.2), n=44 |
 | Zone cycles per teleop minute (per team, Parallax) | median 1.94 (p25 1.66, p75 2.28). 254: 1.94 |
+| **Einstein 2026** (local run, all robots but defenders, teleop): neutral-zone visit / alliance-zone visit | median 4.05 s (p25 1.7, p75 8.1) / 5.2 s (p25 2.6, p75 9.1) |
+| Einstein 2026: neutral → home → neutral cycle | median 15.3 s (p25 10.8, p75 22.6), n=300. About 4 complete cycles per robot-match (qualification rate: 1.94 a minute ≈ 4.5) |
+| Einstein 2026: fuel per trip (Parallax attribution ÷ tracked trips, per team) | median **50** (p25 44, p75 67; 23–100). A typical load, not capacity: 4414 quotes 85+ and averaged 47 |
+
+Einstein trips are about 50% longer than qualification trips with the same collecting time, and tracking shows no extra time when a defender is on the field. The Einstein shortfall in 2026 is in fuel per cycle and in robots that stopped scoring to defend, not in fuel running out (see [Real robots on Einstein](#real-robots-on-einstein-20232026-check)).
 
 ### Feeder-station pickup, placement at a node, branch or reef, and floor pickup of a single piece
 
-**2023 measured (Zebra, 2023pncmp elite top 10 by OPR, teleop).** 2024 and 2025 (coral station, reef levels) come from the Einstein run. Until then, use the existing 2025 preset's values, which are *assumed*.
+**2023 measured (Zebra, 2023pncmp elite top 10 by OPR, teleop).** 2024 and 2025 (coral station, reef levels) come from the Einstein run, below.
 
 A "stop" is speed under 0.5 m/s for at least 0.3 s. A "visit" merges stops in the same place less than 2 s apart, so it includes small re-alignments. Position tracking can't see the mechanism, so these are times the robot is stationary or slow at the station, not confirmed intake or score events.
 
@@ -291,20 +300,20 @@ A "stop" is speed under 0.5 m/s for at least 0.3 s. A "visit" merges stops in th
 | Cycle, coral station → reef → coral station | 5.1–6.0 / **7.9–8.2** / 10.6–13.3 | n=239. Legs are only about 2.3–3 m between region edges |
 | Leg, reef ↔ coral station (region edge to edge) | about 1.0–1.4 s for 2.3–3.0 m, peak speed 3.1–3.4 m/s | Not rest-to-rest, so don't compare these directly with the model's leg times |
 
-**2024 measured (Einstein, Parallax, 15 matches, 25 teams, teleop).** The match clock was read from the scoreboard by Parallax's OCR. Regions are in the alliance frame: the source is x > 14.6 m, y < 1.8 m; the subwoofer is within 1.7 m of the speaker; the amp is a 1.4 × 1.2 m box in front of it; the stage is within 1.9 m of its centre. Most Einstein robots shot from range in the wing, not at the subwoofer, so a source cycle is measured as a round trip: leave the source, enter the wing (x < 5.9 m), return to the source ([cyc2024.py](../tools/action-timings/cyc2024.py)).
+**2024 measured (Einstein, Parallax, 14 matches, 25 teams, teleop).** The match clock was read from the scoreboard by Parallax's OCR. Field-B matches use their own calibration plus a y correction (see *Two Einstein fields*); near the field-B source corner positions are still somewhat off, so source visits there are undercounted. Regions are in the alliance frame: the source is x > 14.6 m, y < 1.8 m; the subwoofer is within 1.7 m of the speaker; the amp is a 1.4 × 1.2 m box in front of it; the stage is within 1.9 m of its centre. Most Einstein robots shot from range in the wing, not at the subwoofer, so a source cycle is measured as a round trip: leave the source, enter the wing (x < 5.9 m), return to the source ([cyc2024.py](../tools/action-timings/cyc2024.py)).
 
 | Action (2024) | p25 / median / p75 (s) | Notes |
 | --- | --- | --- |
-| Source pickup (dwell) | 0.5 / **0.8** / 1.3 (n=403) | Slow part median 0 s: robots take the note while still moving. Human-player chute feed |
-| Centre-line note pickup (dwell) | 0.3 / **0.5** / 0.8 (n=548) | Floor pickup on the move |
-| Subwoofer shot (dwell) | 0.7 / **1.4** / 2.7 (n=277) | Includes waiting and defence near the speaker |
-| Amp placement (dwell) | 0.5 / **0.9** / 1.5 (n=179) | |
-| Time in the wing per visit on a source cycle | 2.6 / **4.2** / 7.7 (n=294) | Shooting from range, lining up and traffic |
-| Round trip, source → wing → source | 10.4 / **13.4** / 18.4 (p10 8.7, n=118) | Per team: 7028 11.0, 1690 11.9 (33 trips), 4522 12.4, 254 14.6, 6328 17.7 |
-| Leg, source ↔ stage edge (8.9–9.9 m, region edge to edge) | 2.2 / **2.7–2.85** / 3.0–4.1 | Peak speed median 5.1–5.25 m/s. Not rest-to-rest |
-| Leg, centre line ↔ source (about 6.2 m) | 1.8 / **2.1–2.3** / 3.6–4.3 | Peak speed median 4.5 m/s |
+| Source pickup (dwell) | 0.5 / **0.8** / 1.1 (n=296) | Slow part median 0 s: robots take the note while still moving. Human-player chute feed |
+| Centre-line note pickup (dwell) | 0.3 / **0.4** / 0.7 (n=525) | Floor pickup on the move |
+| Subwoofer shot (dwell) | 0.6 / **1.0** / 1.8 (n=191) | Includes waiting and defence near the speaker |
+| Amp placement (dwell) | 0.5 / **1.0** / 1.8 (n=280) | |
+| Time in the wing per visit on a source cycle | 2.4 / **4.2** / 7.8 (n=288) | Shooting from range, lining up and traffic |
+| Round trip, source → wing → source | 11.9 / **14.7** / 20.7 (p10 9.3, n=106) | Per team: 7028 11.0, 4613 13.4, 4522 13.7 (18 trips), 1690 14.1 (24 trips), 254 14.7, 6328 18.1 |
+| Leg, source ↔ stage edge (8.7–10.3 m, region edge to edge) | stage → source 2.2 / **2.5** / 3.4 (n=12); source → stage 2.3 / **3.9** / 6.8 (n=17) | Peak speed median 4.7–5.05 m/s. Not rest-to-rest |
+| Leg, centre line ↔ source (about 6.2 m) | 1.8 / **2.4–2.6** / 4.1–5.2 | Peak speed median 4.45–4.5 m/s |
 
-Preset guidance for a long-leg shooting game (2024-like): `pickupTime` ≈ 0.8 s at a chute while moving, `scoreTime` ≈ 1.4 s at a fixed shooting spot or about 1 s for a shot on the move, and legs of about 10 m each way. Elite Einstein robots complete a source round trip in about 13 s median, and the best quartile in about 10 s.
+Preset guidance for a long-leg shooting game (2024-like): `pickupTime` ≈ 0.8 s at a chute while moving, `scoreTime` ≈ 1 s at a fixed shooting spot or for a shot on the move, and legs of about 10 m each way. Elite Einstein robots complete a source round trip in about 15 s median, and the best quartile in about 12 s.
 
 Preset guidance for a short-cycle feeder-to-node game (2025-like): `pickupTime` ≈ 1.3 s at a chute, `scoreTime` ≈ 1.8 s at a multi-level node, and the drive model's short legs (accurate below 6 m). Elite Einstein robots cycle in about 8 s median, and the best quartile in 5–6 s.
 
@@ -319,7 +328,7 @@ Preset guidance for a feeder-to-node game: for an elite robot, use `pickupTime` 
 | 254 design targets (2026) | Level 1 auto climb under 2 s; Level 3 endgame climb under 6 s |
 | Elite: time before match end that robots settle at the tower (arrive and stay within 0.6 m) | median **5.3 s** (p25 3.9, p75 8.2), n=17 |
 | All robots, same measure | median 5.1 s (p90 14.8), n=119 |
-| Einstein 2024 (Parallax), all robots: time before match end that robots settle on the stage (within 1.9 m of its centre) | median **5.2 s** (p25 4.3, p75 9.5), n=27. Robots elsewhere at the end: median 4.3 s, n=8 |
+| Einstein 2024 (Parallax), all robots: time before match end that robots settle on the stage (within 1.9 m of its centre) | median **5.2 s** (p25 4.3, p75 9.5), n=27. Robots elsewhere at the end: median 3.9 s, n=5 |
 | 2023pncmp (Zebra), all robots: time before match end that robots settle on the charge station | median **10.9 s** (p25 7.4, p75 14.5), n=304 |
 | 2023pncmp: grid → charge station mount, elite | median 1.6 s for about 1.1 m (p25 1.0). Robots stop and re-stop on the station: median 2 stops, stop median 1.4 s |
 
@@ -351,40 +360,55 @@ Scores are compared with the actual alliance score less fouls, and with the usua
 | 2023 | Sim, division | 0.16 | 45 | −45 | 9/15 |
 | 2023 | Sim, tracking | 0.34 | 27 | −23 | 8/15 |
 | 2024 | OPR sum | 0.18 | 22 | +3 | 6/15 |
-| 2024 | Sim, division | 0.50 | 41 | −40 | 8/15 |
-| 2024 | Sim, tracking | **0.70** | 27 | −24 | 10/15 |
+| 2024 | Sim, division | 0.48 | 40 | −39 | 7/15 |
+| 2024 | Sim, tracking | **0.62** | 30 | −24 | 9/15 |
 | 2025 | OPR sum | 0.54 | 26 | +17 | 9/16 |
 | 2025 | Sim, division | 0.60 | 26 | −16 | 12/16 |
 | 2025 | Sim, division, no traffic | 0.63 | 21 | −9 | 12/16 |
 | 2025 | Sim, tracking | 0.52 | 28 | −17 | 10/16 |
 | 2026 | OPR sum | 0.17 | 169 | +153 | 13/16 |
-| 2026 | Sim, division | 0.16 | 159 | +144 | 10/16 |
-| 2026 | Sim, tracking | 0.09 | 233 | +224 | 10/16 |
+| 2026 | Sim, division | 0.51 | 83 | −36 | 13/16 |
+| 2026 | Sim, tracking | **0.59** | 73 | −7 | 10/16 |
 
-Einstein alliances are all elite, so the spread between them is small and r is low for every model, including OPR. The biases are the useful signal:
+Einstein alliances are all elite, so the spread between them is small and r is low for the OPR sum in every year (0.17–0.54). Across all four years (per-year z-scores) the OPR sum gets r 0.32, the division sim 0.44 and the tracking sim 0.52. Within a year, treat r differences under about 0.2 as noise (15–16 matches). The biases are the useful signal:
 
 - **2025 works.** The sim beats the OPR sum on r and on winners (12/16 against 9/16). The remaining bias is about one missed cycle per robot.
-- **2024: roles, amplification and defense.** With each robot playing its Einstein role, the tracking robots correlate at r 0.70. With the bias removed, their average error is 14 points against 22 for the OPR sum. Three model changes got there:
+- **2024: roles, amplification and defense.** With each robot playing its Einstein role, the tracking robots correlate at r 0.62. With the bias removed, their average error is 18 points against 22 for the OPR sum, and they pick 9 of 15 winners against 6 for the baseline. Three model changes got there:
   - **Roles from tracking** (`tools/real-robots/roles2024.py`). Every Einstein robot is classified from its teleop positions:
 
     | Role | How it's detected | Teams | How the sim plays it |
     |---|---|---|---|
     | Defense | ≥ 85% of teleop in its own wing, < 4 scoring visits a match | 294, 321 | defends its median spot |
-    | Wing cycler | ≥ 60% in its own wing, ≥ 5 scoring visits | 1678, 254, 4481, 987, 5813, 4476, 9483 | a score every 3.4–5.8 s |
-    | Feeder | ≥ 5 source visits, < 3 scoring visits | 1323, 4206, 4613, 7028, 9072, 6328, 78 and others | lobs source → wing every 5.4–9.2 s |
-    | Hybrid | the rest | 1690, 4522, 604, 2590, 1477 | source → speaker/amp |
+    | Wing cycler | ≥ 60% in its own wing, ≥ 5 scoring visits | 1678, 254, 4481, 987, 5813, 4476, 9483 | a score every 3.3–5.1 s |
+    | Feeder | ≥ 5 source visits, < 3 scoring visits | 1323, 4206, 4613, 7028, 9072, 6328, 78 and others | lobs source → wing every 5.0–10.3 s |
+    | Hybrid | the rest | 1690, 4522, 604, 2590, 1477, 3061 | source → speaker/amp |
 
     The tracking version fits each feeder's and wing cycler's speed to its measured loop time. The division version keeps its qualification-fitted speed, which is why it sits 40 low: feeders and defenders produce no points of their own, and qualification speeds make the passing loop slow. The original "tracking" cycle times came from source and centre-line visits only, because the 2024 regions had no wing, so they missed wing cycles entirely.
   - **Staged amplify** (game rule). A charged amplification stays banked until a robot that lines up for it reaches the speaker with a note, and opens as that note scores. Before, it opened on the second amp note and only about one note landed per window. Robots play by state: shoot amplified when a bank is waiting or a window is open; otherwise amp.
-  - **Defense at a choke point** (new robot option). A defender guards a spot where the opponents already have traffic, and every opposing cycle whose route passes within the radius pays a delay. 294 and 321 sat at (4.1, 1.2) m in their own frame: between a stage leg and the wall, on the opponents' route to and from their source. Opposing feeders' source loops against them were a median of about +2 s, so the delay is 2 s with a 1.5 m radius. Defended alliances lose about 25 s of cycling a match. Turning the delay off drops the tracking robots' r from 0.70 to 0.41.
-  - Sim per alliance (tracking robots): 8.5 amp, 10.7 amplified, 2.7 plain notes, against 9, 13.2 and 1.4 real. The rest of the bias is auto (5 notes against 6.6, the same playoff uplift as 2023) and about 2.5 amplified notes a match.
+  - **Defense at a choke point** (a defense pattern in the app). A defender guards a spot where the opponents already have traffic, and every opposing cycle whose route passes within the radius pays a delay. 294 and 321 sat at about (3.9–4.2, 1.3–1.4) m in their own frame: between a stage leg and the wall, on the opponents' route to and from their source. Opposing feeders' source loops against them were a median of +1.6–2 s, so the delay is 2 s with a 1.5 m radius. Each of the 11 defended alliances loses about 35 s of cycling a match. Turning the delay off drops the tracking robots' r from 0.62 to 0.44.
+  - **Two Einstein fields.** Einstein alternates between two fields. The broadcast framing differs, so one camera calibration doesn't fit both. Field A covers sf1, 3, 5, 7, 9, 11, 13, f1m2 (and f1m3 in 2026); field B covers sf2, 4, 6, 8, 10, 12 and f1m1. 2024 and 2026 show it (2023 and 2025 don't). The 2026 fix is covered under the 2026 bullet below.
+    - **Before the fix:** every match used the field-A calibration. Field-B positions were shifted 1–1.5 m toward the red wall, with the red amp opening reading as the wall.
+    - **Calibration:** field B now has its own manual calibration, saved as Parallax epochs at each field-B match, with field-A copies at each field-A match. AprilTag auto-solves were tried for field B and rejected: they drop the blue end.
+    - **Near-side squeeze:** field B's calibration compresses the side nearest the camera (robots top out at y ≈ 7.1 m instead of 8.2 m) and reads about 0.25 m high at the far wall. `tools/real-robots/fieldb_ystretch.py` maps field-B y linearly (scale 1.17–1.22 plus an offset) so its 1st and 99th percentiles match field A's. A first version scaled y from y = 0, which kept the far-wall offset and pushed the far-side source out of its region (1690: 13 source round trips instead of 24). Field B still shows fewer source visits than the uncorrected data did (14 against 23 on 1690's field-B matches), so the distortion near that corner isn't fully linear.
+    - **sf6m1** fails Parallax's drift gate on either calibration and is left out, leaving 14 matches.
+    - **Effect on the results:** held speed is about the same (4.13 m/s median, was 4.09). Roles are unchanged except 3061 (one match left, now hybrid). Wing cyclers got faster, at 3.3–5.1 s between scores against 3.4–5.8 s. The correlation moved from r 0.70 to 0.62, and winners from 10/15 to 9/15.
+  - Sim per alliance (tracking robots): 8.7 amp, 10.9 amplified, 2.5 plain notes, against 9, 13.2 and 1.4 real. The rest of the bias is auto (5 notes against 6.6, the same playoff uplift as 2023) and about 2.3 amplified notes a match.
   - Tried and rejected before roles were added: a human-player wait after the first robot lines up; holding a late note for the next bank; one dedicated amp robot per alliance. All scored worse.
 
 - **2023: Einstein teams outperform their qualification pieces.** Division component OPRs give an alliance about 3 auto and 18 teleop pieces; Einstein alliances scored 4.9 and 25.7. The OPR total still lands because links and charge points are folded into each team's number. The sim builds links from pieces, so it is low by 20 links points as well. The tracking version (23.5 teleop pieces) gets closer. The preset also lacks the midfield floor source many teams fed from.
-- **2026: everything overpredicts.** Einstein scored 30% below the quals OPR of the same teams (defense, fuel supply, hub shifts). The sim tracks the OPR sum, so it is not a sim-specific error. The tracking version overpredicts more because its cycle times come from the least-defended stretches.
-- **Traffic** costs 4–10 points per alliance and doesn't change r. In 2025 it moves the bias the wrong way. The 2023 Zebra traffic rates may be too high for a game with less crossing.
+- **2026: defenders, not fuel.** Einstein alliances scored 16% below their teams' division fuel OPR, all of it in teleop. Before roles, every model overpredicted by 150–235 points. Most of that is robots that scored in qualification matches but defended on Einstein.
+  - **Two fields.** Field B got its own manual calibration (drawn on sf2m1), saved as epochs like 2024's. It fits well: robots now top out at y 7.5–7.7 m, like field A, against 8.8–8.9 m on an 8.07 m field before. No y correction is needed, and all 16 matches kept their clock. Held speed dropped from a median of 3.66 to 3.57 m/s, and the measured alliance-zone dwell rose (median 4.0 → 5.3 s); cycle times stayed at about 16 s.
+  - **Defenders from tracking** (`tools/real-robots/roles2026.py`): a robot that spends at least half of teleop in the opponents' alliance zone and completes under 2 cycles a match. Six did: **4065, 868, 5181, 3506, 4915, 7407** (65–89% of teleop there, 0–0.3 cycles). Everyone else spent at most 22% there. Every Einstein match had a defender, and 9 of 16 had one on each side (25 of 32 alliances fielded one). They worked the opponents' shooting area, 2.6–2.8 m (median) from the opponents' wall, roaming 3–4 m across it; 4915 also sat by the opponents' outpost for 19% of its time. So 2026 defense was a zone in front of the hub, not the bump or trench.
+  - **Where the fuel went** (TBA hub counts, Einstein ÷ the sum of division component OPRs): auto 1.02, transition 0.72, first active shift 0.76, second 0.79, endgame 0.88. Teleop fuel per alliance was 478 against an OPR sum of 595 (0.80). Leaving out each alliance's defender, whose qualification scoring doesn't happen on Einstein, the ratio is **0.94**. Alliances facing a defender scored 0.90 ± 0.04 of their scorers' OPR (n=25); the 7 with no opposing defender scored 1.15 ± 0.06. So a defender costs about 22% of an alliance's teleop fuel, and undefended Einstein scorers beat their qualification rate, as in 2023 and 2024.
+  - **Not fuel scarcity.** If fuel ran short, strong opponents would lower an alliance's count. In 1,994 division qualification alliances they barely do: fuel = −27 + 1.10 × own OPR − 0.027 × opponent OPR, and a strong alliance against strong opponents is only about 16 fuel (3%) below its OPR. There's no ceiling up to about 1,350 fuel per match for both alliances together. Auto, when fuel is pre-placed, lands exactly on OPR, and endgame, when both hubs are live and the most fuel is moving, has the smallest shortfall. One caveat: Einstein matches total a median of 1,260 fuel (max 1,402) for both alliances, above the range the quals check covers (the best qualification match was 1,451).
+  - **Defense costs fuel per cycle, not time.** On tracking, defended and undefended robots have the same cycle (median 21.7 against 21.5 s between alliance-zone visits), alliance-zone dwell (5.8 against 6.0 s) and crossing time (0.9 s). Defended robots complete slightly fewer cycles (4.0 against 4.5 a match). The cost shows up as fuel per cycle: blocked and rushed shots.
+  - **Fuel per trip, measured.** Each Einstein replay carries Parallax's per-robot fuel attribution (reconciled to the scoreboard; it matches TBA's alliance teleop counts to about 18 fuel, 490 against 478 on average). A robot's attributed teleop fuel per match ÷ its tracked trips per match gives its typical load: median **50 fuel per trip** (p25 44, p75 67), ranging from 23 (2337) and 28 (6329) to 80 (1323, 4946) and 100 (254, probably high: only about 2 tracked trips a match, and it was fed by partners). That's a typical load, not capacity: 4414 quotes 85+ balls and averaged 47 per trip, since robots shoot when their hub opens, not when they're full. Volleys alone can't give loads: they carry only 31% of the attributed fuel (most is credited by fire rate over time). Both versions use the measured load (`load` in `roles2026.py`; previously a flat 40).
+  - **In the sim:** each defender plays a defense pattern (all teleop, then its endgame) at the centre of the opponents' shooting area, (2.7, 4.03) m in the opponents' frame, with a 2 m radius (`DEFENSE_2026` in `tools/real-robots/recipes.ts`). The sim charges defense as time, so the delay is the time equivalent of the measured fuel loss: fitted with `tools/real-robots/defense2026.run.ts`, **7 s per opposing trip** brings defended alliances' teleop to 0.76 (division robots) and 0.77 (tracking robots) of the same matches with no delay, against 0.78 measured (6 s gives 0.80 and 0.82; the response is stepwise because hub shifts quantize trips). With real loads a lost trip costs more fuel, but robots make fewer trips, so the delay per trip is longer than the 4 s fitted with a flat 40-fuel load. Defended alliances lose about 37 s of cycling a match.
+  - **Versions.** The division version fits its cycle time (and, for the fraction of a trip, accuracy: 0.81–0.99) to division fuel OPR with the measured load. The tracking version reproduces each robot's Einstein fuel as measured load × measured trips, with trips scaled up to the undefended rate (÷ 0.78 in matches facing a defender), because the sim applies defense itself. Its median complete-cycle time (16 s) assumed nonstop cycling and gave about 7 trips a match against about 4 real. Scoring robots now make about 4.2 trips each in the sim.
+  - **Result:** the division sim goes from r 0.16 and +144 bias to **r 0.51 and −36**, with 13/16 winners (as many as the OPR sum); the tracking sim from r 0.12 and +235 to **r 0.59 and −7**, with 10/16. The OPR sum stays at r 0.17 and +153. The tracking version is fitted to these matches' fuel, so its small bias is expected; its r is the useful part.
+- **Traffic** costs 0–10 points per alliance and doesn't change r: 10 in 2023, about 1 in 2024, 7 in 2025, and none in 2026, where defense and the hub shifts set the pace. In 2025 it moves the bias the wrong way. The 2023 Zebra traffic rates may be too high for a game with less crossing.
 
-Design implication: build presets from cycle times and piece counts, but expect elite playoff alliances to beat qualification-derived rates in games with strong alliance-level synergy (2023 links, 2024 amplification) and to fall short in games where defense is effective (2026).
+Design implication: build presets from cycle times and piece counts, and give each robot its playoff role. Elite playoff alliances beat qualification-derived rates in games with strong alliance-level synergy (2023 links, 2024 amplification), and when undefended (2026 scorers: 1.15 of their qualification fuel). They fall short mostly because robots switch to defense: a defender's own qualification points disappear, and it costs the opponents time (2024: 2 s at a choke point) or shots (2026: about 22% of teleop fuel).
 
 ## Gaps and planned data
 
@@ -394,13 +418,14 @@ Design implication: build presets from cycle times and piece counts, but expect 
 | Placement at a fixed node: 2023 grid, 2025 reef levels 1–4 | 2023: Zebra and Einstein. 2025: Einstein | Done. Reef level isn't separable from position, so the reef time is pooled over levels |
 | Speaker or amp scoring (2024) | Einstein 2024 | Done: dwell times and source round trips. Shots from range aren't separated from other wing time |
 | Long legs, 6–15 m: top-speed cap validation | 2023: Zebra (done). Einstein 2023–2025 | Done: driver caps added to the model (normal 4.5 m/s / 6 m/s², very low & compact 5.5 m/s / 8 m/s²). Full-field legs still run about +1 s (p25) to +1.85 s (median) over the model, from lining up and traffic |
-| Drive validation against binder ratios | 254 (2024 MK4i L3 18 ft/s; 2025 X2i X1 10T 13.2 ft/s), 1678 and 2910 binders | 2910 2023 done (62% of free speed held). Einstein 2024: 1690 91%, 4522 91%, 254 87%, 1678 77%, 3061 67%. 2025: 1323 67%, 2910 65%. 2026: 254 92% |
+| Drive validation against binder ratios | 254 (2024 MK4i L3 18 ft/s; 2025 X2i X1 10T 13.2 ft/s), 1678 and 2910 binders | 2910 2023 done (62% of free speed held). Einstein 2024: 1690 91%, 4522 92%, 254 88%, 1678 77%, 3061 64%. 2025: 1323 67%, 2910 65%. 2026: 254 88% |
 | Charge-station balance (2023), stage climb (2024), cage/barge (2025) | 2023: Zebra settle time (done). Einstein 2023–2025 | 2024 stage settle done (5.2 s before end). 2025 pending |
 | Parallax accuracy against Zebra ground truth | A Parallax run on a 2023pncmp match video, compared with its Zebra track | Possible: needs a calibration for the PNW venue |
 | Einstein 2025 | Same run | Done: 16/16 matches, periods detected |
 | Einstein 2023 | Same run | Done: 14 of 15 matches usable (clock inferred from motion) |
-| Einstein 2024 | Same run | Done: 15/15 matches. The main camera was recalibrated with masks and a full-frame crop so Parallax could read the scoreboard clock (the corner cameras were unusable) |
-| Einstein 2026 (not on the Parallax site) | Same run | Done: 16/16 matches tracked. Held speed added; zone and cycle analysis to follow |
+| Einstein 2024 | Same run | Done: 14 of 15 matches usable (sf6m1 fails Parallax's drift gate). The main camera was recalibrated with masks and a full-frame crop so Parallax could read the scoreboard clock (the corner cameras were unusable). Field-B matches have their own calibration and a linear y correction; source visits near the field-B source corner are still undercounted |
+| Einstein 2026 (not on the Parallax site) | Same run | Done: 16/16 matches tracked. Field-B matches have their own calibration (no stretch needed). Held speed, zone dwell, cycles and defender roles feed the real-robot presets |
+| Einstein defense | 2024 and 2026 tracking, TBA score breakdowns | Done: 2024 choke-point delay (2 s), 2026 shooting-area defense (7 s per trip, the time equivalent of 22% fuel lost). Bump- or trench-route choice for 2026 robots isn't modelled |
 
 ## Reproducing
 
@@ -441,10 +466,16 @@ npx vitest run --config tools/real-robots/vitest.config.ts correlate            
 Y=2024 npx vitest run --config tools/real-robots/vitest.config.ts breakdown                   # per-category sim scores for one year
 ```
 
-`roles2024.py` writes `roles2024.json` into the spec directory before calibration:
+For 2024 and 2026, the compact directories are exported after the field-B reruns. Only 2024 needs the y correction. `roles2024.py` and `roles2026.py` write `roles<year>.json` into the spec directory before calibration:
 
 ```bash
-python3 -I tools/real-robots/roles2024.py <2024_compact_dir> <spec_dir>/roles2024.json
+python3 -I tools/real-robots/fieldb_ystretch.py <2024_compact_dir> <fixed_dir> <earlier_2024_compact_dir>   # field-B y correction; borrow periods
+python3 -I tools/real-robots/roles2024.py <fixed_dir> <spec_dir>/roles2024.json
+python3 tools/real-robots/volleys_export.py <replays_dir> <manifest-2026.tsv> volleys2026.json   # on the scorer host
+python3 -I tools/real-robots/roles2026.py <2026_compact_dir> <spec_dir>/roles2026.json volleys2026.json <spec_dir>/2026.json   # defenders, load, trips
+npx vitest run --config tools/real-robots/vitest.config.ts defense2026   # after calibrating: 2026 delay fit → /tmp/realdata/defense2026.txt
 ```
 
-Recipes (which preset sources, targets and endgames each year maps onto, the known drivetrains, and the 2024 roles) are in `tools/real-robots/recipes.ts`. The app loads the results as the "Einstein final — real robots" presets.
+The 2026 delay is read from `DEF2026_DELAY` (default 7) when the recipes are calibrated.
+
+Recipes (which preset sources, targets and endgames each year maps onto, the known drivetrains, and the 2024 and 2026 roles and defense settings) are in `tools/real-robots/recipes.ts`. The app loads the results as the "Einstein final — real robots" presets.

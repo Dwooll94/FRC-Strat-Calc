@@ -91,6 +91,10 @@ export interface ScoringTarget {
   opponentPoints?: number;
   /** Match-time windows when scoring here counts (2026 hub shifts). null/empty = always active. */
   activeWindows?: { start: number; end: number }[] | null;
+  /** The opposing alliance's active windows for the same target, when they differ (2026: the hub is active in
+   *  alternate shifts). Used for "while the opponents' … is active" conditions and for the blue side of a match.
+   *  null/undefined = the same as activeWindows. */
+  opponentActiveWindows?: { start: number; end: number }[] | null;
   /** Where the robot goes to score (for shooters: the usual shooting spot). */
   pos?: FieldPoint | null;
   /** How robots usually arrive here. Default 'stop'. */
@@ -210,9 +214,16 @@ export interface AutoScore {
   sourceId: string | null;
 }
 
-export type PatternWhenKind = 'always' | 'target-active' | 'target-inactive' | 'boost-active' | 'boost-inactive';
+export type PatternWhenKind =
+  | 'always'
+  | 'target-active'
+  | 'target-inactive'
+  | 'opp-target-active'
+  | 'opp-target-inactive'
+  | 'boost-active'
+  | 'boost-inactive';
 
-/** When a pattern may run. refId = target id (target-*) or boost id (boost-*). */
+/** When a pattern may run. refId = target id (target-*, opp-target-*: the opponents' copy of it) or boost id (boost-*). */
 export interface PatternWhen {
   kind: PatternWhenKind;
   refId?: string;
@@ -255,6 +266,15 @@ export interface CyclePattern {
   /** Override how the robot arrives at the pickup / scoring spot. null/undefined = the location's default. */
   pickupArrive?: ArriveKind | null;
   scoreArrive?: ArriveKind | null;
+  /** Defense pattern: instead of cycling, drive to a spot and defend there (field drive mode; slows opponents only
+   *  in a Match). Source, target and timing fields are ignored. Each "cycle" is one stint. */
+  defense?: PatternDefense | null;
+}
+
+/** A stint of defense from a cycle pattern. */
+export interface PatternDefense extends Defense {
+  /** Seconds to defend after arriving. null = until the pattern's condition ends or the robot leaves for endgame. */
+  duration: number | null;
 }
 
 export interface TargetPriority {
@@ -296,8 +316,8 @@ export interface Drivetrain {
 }
 
 /**
- * Teleop defense: instead of cycling, the robot guards a choke point where the opponents already have traffic
- * (2024: between a stage leg and their source; 2026: a trench or bump). Only acts in a full match (field drive mode).
+ * Defense: the robot guards a spot where the opponents already have traffic (2024: between a stage leg and their
+ * source; 2026: their shooting area, or a trench or bump). Only acts in a full match (field drive mode).
  */
 export interface Defense {
   /** Where it plays, in its own alliance's field frame. */
@@ -315,7 +335,7 @@ export interface RobotStrategy {
   visible: boolean;
   /** Missing on old saves = manual drive times. */
   drive?: Drivetrain;
-  /** Plays defense in teleop instead of cycling (auto and endgame as normal). */
+  /** Old saves: plays defense all teleop. Migrated to a defense pattern (CyclePattern.defense); the sim still accepts it. */
   defense?: Defense | null;
   auto: {
     actionIds: string[];

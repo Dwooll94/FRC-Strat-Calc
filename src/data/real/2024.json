@@ -120,7 +120,7 @@
     "gearRatio": 5.82,
     "foc": false
    },
-   "extra": 12.81,
+   "extra": 12.76,
    "role": {
     "kind": "wing",
     "loop": [
@@ -163,7 +163,7 @@
       "dropIf": "partner-feeds"
      }
     ],
-    "extra": -1.06
+    "extra": -1.19
    },
    "auto": {
     "actions": [
@@ -208,7 +208,7 @@
     ],
     "piecesPerCycle": 1,
     "pickupTime": 0.5,
-    "scoreTime": 0.95,
+    "scoreTime": 1,
     "accuracy": 1
    },
    "endgame": {
@@ -302,7 +302,7 @@
    "team": 4206,
    "variant": "tracking",
    "drive": {},
-   "extra": 0.76,
+   "extra": 1.39,
    "role": {
     "kind": "feeder",
     "loop": [
@@ -323,7 +323,7 @@
       }
      }
     ],
-    "extra": 2.38
+    "extra": 0.92
    },
    "auto": {
     "actions": [
@@ -368,7 +368,7 @@
     "level": "Onstage",
     "success": 0.4333333333333333,
     "executeTime": 5,
-    "leaveAt": 14.2
+    "leaveAt": 7.6
    },
    "note": "no tracked cycles; division calibration used"
   },
@@ -456,7 +456,7 @@
    "team": 4613,
    "variant": "tracking",
    "drive": {},
-   "extra": 1.3,
+   "extra": 1.8,
    "role": {
     "kind": "feeder",
     "loop": [
@@ -477,7 +477,7 @@
       }
      }
     ],
-    "extra": 2.1
+    "extra": 2.88
    },
    "auto": {
     "actions": [
@@ -522,7 +522,7 @@
     ],
     "piecesPerCycle": 1,
     "pickupTime": 0.7,
-    "scoreTime": 0.55,
+    "scoreTime": 0.4,
     "accuracy": 0.907
    },
    "endgame": {
@@ -530,7 +530,7 @@
     "level": "Onstage",
     "success": 0.8333333333333335,
     "executeTime": 5,
-    "leaveAt": 13.3
+    "leaveAt": 9.6
    },
    "note": "no tracked cycles; division calibration used"
   },
@@ -778,7 +778,7 @@
    "team": 4476,
    "variant": "tracking",
    "drive": {},
-   "extra": 4.41,
+   "extra": 4.56,
    "role": {
     "kind": "wing",
     "loop": [
@@ -821,7 +821,7 @@
       "dropIf": "partner-feeds"
      }
     ],
-    "extra": -0.54
+    "extra": -0.61
    },
    "auto": {
     "actions": [
@@ -865,8 +865,8 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.3,
-    "scoreTime": 1.65,
+    "pickupTime": 0.35,
+    "scoreTime": 1.45,
     "accuracy": 0.965
    },
    "endgame": {
@@ -962,7 +962,7 @@
    "team": 7028,
    "variant": "tracking",
    "drive": {},
-   "extra": 3.88,
+   "extra": 3.98,
    "role": {
     "kind": "feeder",
     "loop": [
@@ -983,7 +983,7 @@
       }
      }
     ],
-    "extra": 0.96
+    "extra": 3.65
    },
    "auto": {
     "actions": [
@@ -1027,7 +1027,7 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.9,
+    "pickupTime": 0.8,
     "scoreTime": 1,
     "accuracy": 0.954
    },
@@ -1049,8 +1049,8 @@
     "kind": "defense",
     "defense": {
      "pos": {
-      "x": 4.1,
-      "y": 1.08
+      "x": 3.9,
+      "y": 1.33
      },
      "radius": 1.5,
      "delay": 2
@@ -1106,13 +1106,13 @@
    "team": 321,
    "variant": "tracking",
    "drive": {},
-   "extra": 16.86,
+   "extra": 16.66,
    "role": {
     "kind": "defense",
     "defense": {
      "pos": {
-      "x": 4.1,
-      "y": 1.08
+      "x": 3.9,
+      "y": 1.33
      },
      "radius": 1.5,
      "delay": 2
@@ -1152,7 +1152,7 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.7,
+    "pickupTime": 0.9,
     "scoreTime": 2,
     "accuracy": 0.998
    },
@@ -1163,7 +1163,7 @@
     "executeTime": 5,
     "leaveAt": 7.8
    },
-   "note": "no tracked cycles; division calibration used"
+   "note": "tracked cycle 111.8s from too few cycles; division calibration used"
   },
   {
    "team": 1690,
@@ -1239,7 +1239,7 @@
     "foc": false,
     "lowProfile": true
    },
-   "extra": 0.42,
+   "extra": 1.01,
    "role": {
     "kind": "hybrid"
    },
@@ -1286,7 +1286,7 @@
     ],
     "piecesPerCycle": 1,
     "pickupTime": 0.4,
-    "scoreTime": 1,
+    "scoreTime": 0.8,
     "accuracy": 1
    },
    "endgame": {
@@ -1294,7 +1294,7 @@
     "level": "Onstage",
     "success": 0.7999999999999998,
     "executeTime": 5,
-    "leaveAt": 7.2
+    "leaveAt": 5.5
    }
   },
   {
@@ -1376,7 +1376,7 @@
     "gearRatio": 6.12,
     "foc": false
    },
-   "extra": -20,
+   "extra": 0.68,
    "role": {
     "kind": "hybrid"
    },
@@ -1422,7 +1422,7 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.5,
+    "pickupTime": 0.4,
     "scoreTime": 0.8,
     "accuracy": 1
    },
@@ -1431,7 +1431,7 @@
     "level": "Onstage",
     "success": 0.8666666666666668,
     "executeTime": 5,
-    "leaveAt": 6.7,
+    "leaveAt": 6.5,
     "piece": {
      "source": [
       "Note",
@@ -1439,8 +1439,7 @@
      ],
      "accuracy": 0.6703846153846152
     }
-   },
-   "note": "tracked 8.5s cycle is faster than this preset allows"
+   }
   },
   {
    "team": 987,
@@ -1555,7 +1554,7 @@
    "team": 987,
    "variant": "tracking",
    "drive": {},
-   "extra": 0.16,
+   "extra": 15.88,
    "role": {
     "kind": "wing",
     "loop": [
@@ -1598,7 +1597,7 @@
       "dropIf": "partner-feeds"
      }
     ],
-    "extra": 0.39
+    "extra": -0.34
    },
    "auto": {
     "actions": [
@@ -1643,8 +1642,8 @@
     ],
     "piecesPerCycle": 1,
     "pickupTime": 0.4,
-    "scoreTime": 1.5,
-    "accuracy": 0.93
+    "scoreTime": 1.1,
+    "accuracy": 1
    },
    "endgame": {
     "element": "Stage + trap",
@@ -1659,8 +1658,7 @@
      ],
      "accuracy": 0.829
     }
-   },
-   "note": "tracked cycle 35.2s from too few cycles; division calibration used"
+   }
   },
   {
    "team": 1577,
@@ -1908,7 +1906,7 @@
    "team": 2056,
    "variant": "tracking",
    "drive": {},
-   "extra": 2.32,
+   "extra": 2.57,
    "role": {
     "kind": "feeder",
     "loop": [
@@ -1929,7 +1927,7 @@
       }
      }
     ],
-    "extra": 0.03
+    "extra": -0.32
    },
    "auto": {
     "actions": [
@@ -1982,7 +1980,7 @@
     "level": "Onstage",
     "success": 0.9333333333333335,
     "executeTime": 5,
-    "leaveAt": null
+    "leaveAt": 6.3
    },
    "note": "no tracked cycles; division calibration used"
   },
@@ -2070,7 +2068,7 @@
    "team": 7558,
    "variant": "tracking",
    "drive": {},
-   "extra": 7.85,
+   "extra": 7.9,
    "role": {
     "kind": "feeder",
     "loop": [
@@ -2091,7 +2089,7 @@
       }
      }
     ],
-    "extra": 1.84
+    "extra": 1.79
    },
    "auto": {
     "actions": [
@@ -2135,7 +2133,7 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.55,
+    "pickupTime": 0.5,
     "scoreTime": 1,
     "accuracy": 0.997
    },
@@ -2254,7 +2252,7 @@
    "team": 4481,
    "variant": "tracking",
    "drive": {},
-   "extra": 4.08,
+   "extra": 4.31,
    "role": {
     "kind": "wing",
     "loop": [
@@ -2297,7 +2295,7 @@
       "dropIf": "partner-feeds"
      }
     ],
-    "extra": -0.08
+    "extra": -0.41
    },
    "auto": {
     "actions": [
@@ -2341,8 +2339,8 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.8,
-    "scoreTime": 1.15,
+    "pickupTime": 0.5,
+    "scoreTime": 1.35,
     "accuracy": 0.932
    },
    "endgame": {
@@ -2350,9 +2348,9 @@
     "level": "Onstage",
     "success": 0.6000000000000001,
     "executeTime": 5,
-    "leaveAt": 7.2
+    "leaveAt": 6.1
    },
-   "note": "tracked cycle 41.8s from too few cycles; division calibration used"
+   "note": "tracked cycle 43.8s from too few cycles; division calibration used"
   },
   {
    "team": 6328,
@@ -2451,7 +2449,7 @@
     "gearRatio": 6.12,
     "foc": true
    },
-   "extra": 6.99,
+   "extra": 7.09,
    "role": {
     "kind": "feeder",
     "loop": [
@@ -2472,7 +2470,7 @@
       }
      }
     ],
-    "extra": 2.32
+    "extra": 2.41
    },
    "auto": {
     "actions": [
@@ -2516,7 +2514,7 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.6,
+    "pickupTime": 0.5,
     "scoreTime": 1.35,
     "accuracy": 1
    },
@@ -2525,7 +2523,7 @@
     "level": "Onstage",
     "success": 0.9333333333333335,
     "executeTime": 5,
-    "leaveAt": 3.6,
+    "leaveAt": 5,
     "piece": {
      "source": [
       "Note",
@@ -2640,7 +2638,7 @@
       }
      }
     ],
-    "extra": 1.79
+    "extra": 3.94
    },
    "auto": {
     "actions": [
@@ -2684,8 +2682,8 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.7,
-    "scoreTime": 1.8,
+    "pickupTime": 1,
+    "scoreTime": 1.4,
     "accuracy": 1
    },
    "endgame": {
@@ -2693,9 +2691,9 @@
     "level": "Park",
     "success": 0.5,
     "executeTime": 0.5,
-    "leaveAt": 2.8
+    "leaveAt": 2.5
    },
-   "note": "tracked 8.0s cycle is faster than this preset allows"
+   "note": "tracked 7.4s cycle is faster than this preset allows"
   },
   {
    "team": 1477,
@@ -2763,7 +2761,7 @@
    "team": 1477,
    "variant": "tracking",
    "drive": {},
-   "extra": 6.58,
+   "extra": 0.49,
    "role": {
     "kind": "hybrid"
    },
@@ -2809,18 +2807,17 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.6,
-    "scoreTime": 1,
-    "accuracy": 0.894
+    "pickupTime": 0.4,
+    "scoreTime": 0.8,
+    "accuracy": 1
    },
    "endgame": {
     "element": "Stage",
     "level": "Onstage",
     "success": 0.7999999999999998,
     "executeTime": 5,
-    "leaveAt": 6.2
-   },
-   "note": "no tracked cycles; division calibration used"
+    "leaveAt": 9.9
+   }
   },
   {
    "team": 3061,
@@ -2831,25 +2828,7 @@
    },
    "extra": 2.47,
    "role": {
-    "kind": "feeder",
-    "loop": [
-     {
-      "target": "pass",
-      "source": [
-       "Note",
-       "Source (human player)"
-      ],
-      "cycles": 999,
-      "passTo": [
-       "Note",
-       "Wing (staged + passed)"
-      ],
-      "from": {
-       "x": 11.5,
-       "y": 1.5
-      }
-     }
-    ]
+    "kind": "hybrid"
    },
    "auto": {
     "actions": [
@@ -2912,28 +2891,9 @@
     "gearRatio": 5.36,
     "foc": false
    },
-   "extra": 2.53,
+   "extra": 2.81,
    "role": {
-    "kind": "feeder",
-    "loop": [
-     {
-      "target": "pass",
-      "source": [
-       "Note",
-       "Source (human player)"
-      ],
-      "cycles": 999,
-      "passTo": [
-       "Note",
-       "Wing (staged + passed)"
-      ],
-      "from": {
-       "x": 11.5,
-       "y": 1.5
-      }
-     }
-    ],
-    "extra": 3.31
+    "kind": "hybrid"
    },
    "auto": {
     "actions": [
@@ -2977,7 +2937,7 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.65,
+    "pickupTime": 0.9,
     "scoreTime": 1,
     "accuracy": 0.921
    },
@@ -2986,7 +2946,7 @@
     "level": "Onstage",
     "success": 0.6999999999999998,
     "executeTime": 5,
-    "leaveAt": 9.6
+    "leaveAt": 4.6
    },
    "note": "no tracked cycles; division calibration used"
   },
@@ -3103,7 +3063,7 @@
    "team": 5813,
    "variant": "tracking",
    "drive": {},
-   "extra": 2.53,
+   "extra": 2.71,
    "role": {
     "kind": "wing",
     "loop": [
@@ -3146,7 +3106,7 @@
       "dropIf": "partner-feeds"
      }
     ],
-    "extra": 0.78
+    "extra": -0.39
    },
    "auto": {
     "actions": [
@@ -3190,8 +3150,8 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.7,
-    "scoreTime": 1.2,
+    "pickupTime": 0.8,
+    "scoreTime": 0.9,
     "accuracy": 0.93
    },
    "endgame": {
@@ -3294,7 +3254,7 @@
    "team": 78,
    "variant": "tracking",
    "drive": {},
-   "extra": 4.64,
+   "extra": 13.97,
    "role": {
     "kind": "feeder",
     "loop": [
@@ -3315,7 +3275,7 @@
       }
      }
     ],
-    "extra": -1.37
+    "extra": -0.26
    },
    "auto": {
     "actions": [
@@ -3359,8 +3319,8 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.5,
-    "scoreTime": 2.9,
+    "pickupTime": 0.7,
+    "scoreTime": 1.3,
     "accuracy": 1
    },
    "endgame": {
@@ -3368,7 +3328,7 @@
     "level": "Onstage",
     "success": 0.8333333333333335,
     "executeTime": 5,
-    "leaveAt": 4.3
+    "leaveAt": 4.8
    }
   },
   {
@@ -3444,7 +3404,7 @@
    "team": 604,
    "variant": "tracking",
    "drive": {},
-   "extra": 2.75,
+   "extra": 4.15,
    "role": {
     "kind": "hybrid"
    },
@@ -3490,8 +3450,8 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.8,
-    "scoreTime": 1.9,
+    "pickupTime": 0.5,
+    "scoreTime": 1.1,
     "accuracy": 1
    },
    "endgame": {
@@ -3499,7 +3459,7 @@
     "level": "Onstage",
     "success": 0.8666666666666668,
     "executeTime": 5,
-    "leaveAt": 2.7,
+    "leaveAt": 4.6,
     "piece": {
      "source": [
       "Note",
@@ -3615,7 +3575,7 @@
    "team": 9483,
    "variant": "tracking",
    "drive": {},
-   "extra": 1.73,
+   "extra": 1.63,
    "role": {
     "kind": "wing",
     "loop": [
@@ -3658,7 +3618,7 @@
       "dropIf": "partner-feeds"
      }
     ],
-    "extra": 0.51
+    "extra": -0.06
    },
    "auto": {
     "actions": [
@@ -3702,8 +3662,8 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.45,
-    "scoreTime": 0.85,
+    "pickupTime": 0.5,
+    "scoreTime": 0.9,
     "accuracy": 0.933
    },
    "endgame": {
@@ -3713,7 +3673,7 @@
     "executeTime": 5,
     "leaveAt": 8.2
    },
-   "note": "tracked cycle 70.1s from too few cycles; division calibration used"
+   "note": "tracked cycle 65.9s from too few cycles; division calibration used"
   },
   {
    "team": 254,
@@ -3834,7 +3794,7 @@
     "gearRatio": 6.59,
     "foc": false
    },
-   "extra": 17.67,
+   "extra": 5.13,
    "role": {
     "kind": "wing",
     "loop": [
@@ -3877,7 +3837,7 @@
       "dropIf": "partner-feeds"
      }
     ],
-    "extra": 0.72
+    "extra": 0.67
    },
    "auto": {
     "actions": [
@@ -3922,7 +3882,7 @@
     ],
     "piecesPerCycle": 1,
     "pickupTime": 0.5,
-    "scoreTime": 0.65,
+    "scoreTime": 0.6,
     "accuracy": 1
    },
    "endgame": {
@@ -3949,8 +3909,8 @@
     "kind": "defense",
     "defense": {
      "pos": {
-      "x": 4.06,
-      "y": 1.3
+      "x": 4.19,
+      "y": 1.43
      },
      "radius": 1.5,
      "delay": 2
@@ -4014,13 +3974,13 @@
    "team": 294,
    "variant": "tracking",
    "drive": {},
-   "extra": 9.09,
+   "extra": 8.79,
    "role": {
     "kind": "defense",
     "defense": {
      "pos": {
-      "x": 4.06,
-      "y": 1.3
+      "x": 4.19,
+      "y": 1.43
      },
      "radius": 1.5,
      "delay": 2
@@ -4069,7 +4029,7 @@
     ],
     "piecesPerCycle": 1,
     "pickupTime": 0.6,
-    "scoreTime": 0.7,
+    "scoreTime": 1,
     "accuracy": 0.876
    },
    "endgame": {
@@ -4193,7 +4153,7 @@
       }
      }
     ],
-    "extra": 4.09
+    "extra": 5.9
    },
    "auto": {
     "actions": [
@@ -4237,7 +4197,7 @@
      }
     ],
     "piecesPerCycle": 1,
-    "pickupTime": 0.75,
+    "pickupTime": 0.6,
     "scoreTime": 0.3,
     "accuracy": 1
    },

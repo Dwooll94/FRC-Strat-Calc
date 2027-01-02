@@ -696,9 +696,21 @@ function TargetCard({
           />
         </div>
         <WindowsField value={t.activeWindows ?? null} onChange={(w) => set('activeWindows', w)} />
+        {(t.activeWindows?.length ?? 0) > 0 && (
+          <WindowsField
+            label="Opponents’ active windows (match s) — blank = same as ours"
+            placeholder="same as ours"
+            hint="When the other alliance's copy of this target is active, if different (2026: the hub alternates shifts). Used by “while opponents’ … active” conditions and by the blue side in the Match tab."
+            value={t.opponentActiveWindows ?? null}
+            onChange={(w) => set('opponentActiveWindows', w)}
+          />
+        )}
       </details>
       {(t.activeWindows?.length ?? 0) > 0 && (
-        <p className="muted small">Only active during {fmtWindows(t.activeWindows!)} s of the match. Robots holding pieces wait for it to reopen.</p>
+        <p className="muted small">
+          Only active during {fmtWindows(t.activeWindows!)} s of the match
+          {(t.opponentActiveWindows?.length ?? 0) > 0 && ` (opponents: ${fmtWindows(t.opponentActiveWindows!)} s)`}. Robots holding pieces wait for it to reopen.
+        </p>
       )}
     </div>
   );
@@ -786,16 +798,31 @@ function parseWindows(text: string): { start: number; end: number }[] | null {
 }
 
 /** Text entry for active windows, e.g. "0-30, 55-80, 105-160". Blank = always active. */
-function WindowsField({ value, onChange }: { value: { start: number; end: number }[] | null; onChange: (w: { start: number; end: number }[] | null) => void }) {
+function WindowsField({
+  value,
+  onChange,
+  label = 'Active windows (match s) — blank = always',
+  placeholder = 'always active',
+  hint = 'Match-time windows (seconds from match start) when scoring here counts. Blank = always active. Example: 0-30, 55-80, 105-160',
+}: {
+  value: { start: number; end: number }[] | null;
+  onChange: (w: { start: number; end: number }[] | null) => void;
+  label?: string;
+  placeholder?: string;
+  hint?: string;
+}) {
   const [text, setText] = useState(value?.length ? fmtWindows(value).replace(/–/g, '-') : '');
   const parsed = parseWindows(text);
   return (
-    <label className="field" title="Match-time windows (seconds from match start) when scoring here counts. Blank = always active. Example: 0-30, 55-80, 105-160">
-      <span className="field-label">Active windows (match s) — blank = always{parsed == null && <span className="bad"> · format: 0-30, 55-80</span>}</span>
+    <label className="field" title={hint}>
+      <span className="field-label">
+        {label}
+        {parsed == null && <span className="bad"> · format: 0-30, 55-80</span>}
+      </span>
       <input
         type="text"
         value={text}
-        placeholder="always active"
+        placeholder={placeholder}
         onChange={(e) => {
           setText(e.target.value);
           const w = parseWindows(e.target.value);

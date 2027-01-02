@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeState as makeStateRaw, migrate, newPattern, newRobot as newRobotRaw } from './presets';
-import { floorPickup, opponentEvents, scoreAt, simulate, simulateAlliance, simulateMatch } from './sim';
+import { floorPickup, opponentEvents, opponentView, scoreAt, simulate, simulateAlliance, simulateMatch } from './sim';
 import type { AppState, CyclePattern, GameConfig, RobotStrategy, X2Set } from './types';
 import { DEFAULT_DRIVETRAIN, DRIVE_CAPS, bestRatio, driveStats, freeSpeedFps, motion, turnCarry, x2Ratio, type LegRec } from './physics';
 
@@ -888,7 +888,8 @@ describe('real-robot Einstein presets', () => {
       const red = s.match!.red.map(byId);
       const blue = s.match!.blue.map(byId);
       expect([...red, ...blue].every((r) => r && r.name.endsWith('division'))).toBe(true);
-      if (year === '2024') expect([...red, ...blue].filter((r) => r.defense).length).toBe(2); // 294 and 321 played defense
+      if (year === '2024') expect([...red, ...blue].filter((r) => r.teleop.patterns.some((p) => p.defense)).length).toBe(2); // 294 and 321 played defense
+      if (year === '2026') expect([...red, ...blue].filter((r) => r.teleop.patterns.some((p) => p.defense)).length).toBe(2); // 4065 and 868 played defense in the final
       const m = simulateMatch(s.game, red, blue, { traffic: true });
       for (const al of [m.red, m.blue]) {
         expect(al.total).toBeGreaterThan(50);
@@ -938,11 +939,129 @@ describe('defense', () => {
   it('a defender does not cycle, does not slow partners, and does nothing without opponents', () => {
     const { game, fromSource, defender } = setup();
     const m = simulateMatch(game, [fromSource, defender], [fromSource], { traffic: false });
-    expect(m.red.robots[1].cycles).toHaveLength(0);
+    expect(m.red.robots[1].cycles.filter((c) => !c.defense)).toHaveLength(0);
+    expect(m.red.robots[1].defendingTime).toBeGreaterThan(100);
     expect(m.red.robots[1].warnings).toEqual([]);
     expect(m.red.robots[0].defenseTime).toBe(0);
     expect(m.blue.robots[0].defenseTime).toBeGreaterThan(0);
     const solo = simulateAlliance(game, [fromSource, defender]);
     expect(solo.robots[0].defenseTime).toBe(0);
+  });
+});
+
+describe('defense patterns', () => {
+  const setup2024 = () => {
+    const { game } = makeStateRaw('2024');
+    const [hp] = game.pieceTypes[0].sources;
+    const [speaker] = game.targets;
+    const bot = (slot: number, name: string) => {
+      const r = newRobotRaw(game, slot, { name });
+      r.drive = { ...DEFAULT_DRIVETRAIN, mode: 'field' };
+      r.auto = { actionIds: [], scores: [], accuracy: 100 };
+      r.endgame = { ...r.endgame, elementId: null };
+      return r;
+    };
+    const cycle = (partial = {}) => newPattern(hp.id, { targetId: speaker.id, pickupTime: 1, scoreTime: 1, pickupAccuracy: 100, scoreAccuracy: 100, ...partial });
+    const defend = (duration: number | null, partial = {}) =>
+      newPattern(hp.id, { name: 'Defense', defense: { pos: { x: 4.1, y: 1.2 }, radius: 1.5, delay: 2, duration }, ...partial });
+    const opponent = bot(0, 'source → speaker');
+    opponent.teleop.patterns = [cycle()];
+    return { game, bot, cycle, defend, opponent };
+  };
+
+  it('defends for a set time, then moves on to its next pattern', () => {
+    const { game, bot, cycle, defend, opponent } = setup2024();
+    const d = bot(1, 'defend 60 s, then cycle');
+    d.teleop.patterns = [defend(60), cycle()];
+    const full = bot(2, 'defend all teleop');
+    full.teleop.patterns = [defend(null)];
+    const m = simulateMatch(game, [d], [opponent], { traffic: false });
+    const r = m.red.robots[0];
+    const stint = r.cycles[0];
+    expect(stint.defense).toBe(true);
+    expect(r.defendingTime).toBeCloseTo(60, 5);
+    const next = r.cycles.find((c) => !c.defense)!;
+    expect(next.start).toBeCloseTo(stint.end, 5);
+    // Opponents are only slowed while it defends.
+    const blue = m.blue.robots[0];
+    const vsFull = simulateMatch(game, [full], [opponent], { traffic: false }).blue.robots[0];
+    expect(blue.defenseTime).toBeGreaterThan(0);
+    expect(blue.defenseTime).toBeLessThan(vsFull.defenseTime);
+    const lastPaid = blue.cycles.filter((c) => c.start <= stint.end + 5);
+    expect(blue.defenseTime).toBeLessThanOrEqual(2 * lastPaid.length + 1e-6);
+  });
+
+  it('falls back to defense when its cycles run out, and leaves on time to climb', () => {
+    const { game, bot, cycle, defend, opponent } = setup2024();
+    const d = bot(1, '3 cycles, then defend, then climb');
+    d.teleop.patterns = [cycle({ maxCycles: 3 }), defend(null)];
+    const stage = game.endgameElements[0];
+    d.endgame = { ...d.endgame, elementId: stage.id, levelId: stage.levels[stage.levels.length - 1].id, executeTime: 5, successRate: 100, leaveAt: null };
+    const r = simulateMatch(game, [d], [opponent], { traffic: false }).red.robots[0];
+    const scored = r.cycles.filter((c) => !c.defense);
+    const stints = r.cycles.filter((c) => c.defense);
+    expect(scored).toHaveLength(3);
+    expect(stints).toHaveLength(1);
+    expect(stints[0].start).toBeCloseTo(scored[2].end, 5);
+    expect(r.endgame?.completed).toBe(true);
+    expect(stints[0].end).toBeCloseTo(r.endgame!.start, 5);
+  });
+
+  it('2026: passes while the opponents’ hub is off and defends while it is on; blue sees the other hub schedule', () => {
+    const { game } = makeStateRaw('2026');
+    const [neutral, zone] = game.pieceTypes[0].sources;
+    const hub = game.targets[0];
+    const bot = (slot: number) => {
+      const r = newRobotRaw(game, slot, {});
+      r.drive = { ...DEFAULT_DRIVETRAIN, mode: 'field' };
+      r.auto = { actionIds: [], scores: [], accuracy: 100 };
+      r.endgame = { ...r.endgame, elementId: null };
+      return r;
+    };
+    const red = bot(0);
+    red.teleop.repeatPatterns = true;
+    red.teleop.patterns = [
+      newPattern(neutral.id, { name: 'Pass', passToSourceId: zone.id, piecesPerCycle: 8, pickupTime: 2, scoreTime: 1, partialLoads: true, when: { kind: 'opp-target-inactive', refId: hub.id } }),
+      newPattern(neutral.id, { name: 'Defend', defense: { pos: { x: 16.541 - 2.7, y: 8.069 - 4.03 }, radius: 2, delay: 4, duration: null }, when: { kind: 'opp-target-active', refId: hub.id } }),
+    ];
+    const blue = bot(3);
+    blue.teleop.patterns = [newPattern(neutral.id, { targetId: hub.id, piecesPerCycle: 10, pickupTime: 3, scoreTime: 2, pickupAccuracy: 100, scoreAccuracy: 100, partialLoads: true })];
+    const m = simulateMatch(game, [red], [blue], { traffic: false });
+    const oppWins = hub.opponentActiveWindows!;
+    const inWin = (a: number, b: number) => oppWins.some((w) => a >= w.start - 1e-6 && b <= w.end + 1e-6);
+    const stints = m.red.robots[0].cycles.filter((c) => c.defense);
+    const passes = m.red.robots[0].cycles.filter((c) => !c.defense);
+    expect(stints.length).toBeGreaterThanOrEqual(2);
+    expect(passes.length).toBeGreaterThan(0);
+    for (const c of stints) expect(inWin(c.start, c.end)).toBe(true);
+    for (const c of passes) expect(oppWins.some((w) => c.start < w.end - 1e-6 && c.end > w.start + 1e-6)).toBe(false);
+    // Blue scores on the opponents' schedule (red's "opponent" windows) and is slowed by red's defense.
+    const bl = m.blue.robots[0];
+    for (const e of bl.events.filter((e) => e.category === 'teleop' && e.points > 0)) expect(oppWins.some((w) => e.t >= w.start - 1e-6 && e.t <= w.end + 1e-6)).toBe(true);
+    expect(bl.defenseTime).toBeGreaterThan(0);
+  });
+
+  it('migrates the old robot-level “plays defense instead” to a defense pattern that scores the same', () => {
+    const { game, bot, cycle, opponent } = setup2024();
+    const old = bot(1, 'old defender');
+    old.teleop.patterns = [cycle()];
+    old.defense = { pos: { x: 4.1, y: 1.2 }, radius: 1.5, delay: 2 };
+    const before = simulateMatch(game, [old], [opponent], { traffic: false });
+    const m = migrate({ game, robots: [old, opponent] });
+    const r = m.robots[0];
+    expect(r.defense).toBeNull();
+    expect(r.teleop.patterns[0].defense).toEqual({ pos: { x: 4.1, y: 1.2 }, radius: 1.5, delay: 2, duration: null });
+    const after = simulateMatch(m.game, [r], [m.robots[1]], { traffic: false });
+    expect(after.blue.total).toBeCloseTo(before.blue.total, 6);
+    expect(after.red.robots[0].defendingTime).toBeCloseTo(before.red.robots[0].defendingTime, 6);
+  });
+
+  it('opponentView swaps a target’s windows and leaves other games alone', () => {
+    const g26 = makeStateRaw('2026').game;
+    const v = opponentView(g26);
+    expect(v.targets[0].activeWindows).toEqual(g26.targets[0].opponentActiveWindows);
+    expect(v.targets[0].opponentActiveWindows).toEqual(g26.targets[0].activeWindows);
+    const g24 = makeStateRaw('2024').game;
+    expect(opponentView(g24)).toBe(g24);
   });
 });

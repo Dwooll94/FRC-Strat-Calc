@@ -504,6 +504,12 @@ function rebuilt2026(): GameConfig {
       { start: 55, end: 80 },
       { start: 105, end: 160 },
     ],
+    // The other alliance (lost auto): active in shifts 1 and 3. The blue side of a match uses these.
+    opponentActiveWindows: [
+      { start: 0, end: 55 },
+      { start: 80, end: 105 },
+      { start: 130, end: 160 },
+    ],
   }), 2.8, 4.03);
   return {
     name: '2026-style (fuel, hub shifts, tower)',
@@ -963,6 +969,8 @@ export function migrate(state: AppState): AppState {
       ];
     }
     patterns = patterns.map((p) => (sourceIds.has(p.sourceId) ? p : { ...p, sourceId: pieceTypes[0].sources[0].id }));
+    // "Plays defense instead" (robot-level) became a defense pattern: first in the list, defending until endgame.
+    if (r.defense) patterns = [newPattern(pieceTypes[0].sources[0].id, { name: 'Defense', defense: { ...r.defense, duration: null } }), ...patterns];
 
     const { holdPiece, ...egRest } = eg;
     const endgame: RobotStrategy['endgame'] = {
@@ -976,6 +984,7 @@ export function migrate(state: AppState): AppState {
 
     return {
       ...r,
+      ...(r.defense ? { defense: null } : {}),
       drive: r.drive ? { ...DEFAULT_DRIVETRAIN, ...r.drive } : { ...DEFAULT_DRIVETRAIN, mode: 'manual' as const },
       auto: {
         ...r.auto,

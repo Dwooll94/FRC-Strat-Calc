@@ -147,8 +147,11 @@ export function buildRealRobot(game: GameConfig, r: RealRecipe, slot: number, pa
   robot.teleop.repeatPatterns = true;
   robot.teleop.priorities = [];
   const dropped = (l: RealLoopEntry) => (l.dropIf === 'partner-charges' && partnerCharges) || (l.dropIf === 'partner-feeds' && partnerFeeds);
-  robot.defense = role?.defense ?? null;
-  robot.teleop.patterns = loopOf(r, useRole).filter((l) => !dropped(l)).map(
+  // A defender defends all teleop (one stint, until it leaves for endgame) instead of cycling.
+  const defense = role?.defense;
+  robot.teleop.patterns = defense
+    ? [newPattern(game.pieceTypes[0]?.sources[0]?.id ?? '', { name: 'Defense', defense: { ...defense, duration: null } })]
+    : loopOf(r, useRole).filter((l) => !dropped(l)).map(
     (l): CyclePattern =>
       newPattern(sourceId(game, l.source), {
         name: l.passTo ? `Pass to ${l.passTo[1]}` : `${l.target} ×${l.cycles}`,

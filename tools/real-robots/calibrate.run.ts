@@ -43,12 +43,15 @@ it('calibrate', () => {
         const sim = (extra: number) => simulate(game, buildRealRobot(game, { ...r, extra }, 0));
         const pieces = (e: number) => sim(e).cycles.reduce((x, c) => x + c.pieces, 0);
         const cycleTime = (e: number) => sim(e).avgCycleTime || Infinity;
-        let tracked = variant === 'tracking' ? s.tracking?.cycle ?? null : null;
+        // 2026 tracking version: measured fuel per trip × measured trips per match (roles2026.py), i.e. its Einstein
+        // fuel. The median complete-cycle time alone assumes nonstop cycling (real robots manage ~4 trips a match).
+        const trkGoal = year === 2026 && variant === 'tracking' && s.role?.load && s.role?.trips ? s.role.load * s.role.trips : null;
+        let tracked = variant === 'tracking' && trkGoal == null ? s.tracking?.cycle ?? null : null;
         if (tracked != null && tracked > MAX_TRACKED_CYCLE[year]) {
           r.note = `tracked cycle ${tracked.toFixed(1)}s from too few cycles; division calibration used`;
           tracked = null;
         }
-        if (variant === 'tracking' && tracked == null && !r.note) r.note = 'no tracked cycles; division calibration used';
+        if (variant === 'tracking' && tracked == null && trkGoal == null && !r.note) r.note = 'no tracked cycles; division calibration used';
         let result = '';
         if (!r.teleop.loop.length) {
           result = 'no teleop scoring';
@@ -61,7 +64,7 @@ it('calibrate', () => {
         } else {
           // Division version: the step of the (stepwise) piece count that first reaches the goal, in the middle of its
           // timing band, with accuracy making up the fraction.
-          const goal = teleopTarget(year, s);
+          const goal = trkGoal ?? teleopTarget(year, s);
           const e1 = edge((x) => pieces(x) >= goal - 1e-6);
           if (e1 === -Infinity) {
             r.extra = LO;
@@ -75,7 +78,7 @@ it('calibrate', () => {
             r.extra = Math.round(e * 100) / 100;
             r.teleop.accuracy = Math.round((goal / pieces(r.extra)) * 1000) / 1000;
           }
-          const got = pieces(r.extra) * r.teleop.accuracy;
+          const got = pieces(r.extra); // already includes the fitted accuracy
           result = `pieces ${goal.toFixed(2)} -> ${got.toFixed(2)}`;
         }
         // Tracking version of a feeder / wing robot: fit its role's loop time (source-visit / scoring-visit gap).

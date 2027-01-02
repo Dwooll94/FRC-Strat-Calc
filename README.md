@@ -27,9 +27,12 @@ npm test        # simulation unit tests
   opponent (2025 processor) count for the other side. Both alliances run in one event loop with **traffic** (field drive
   mode, toggle on the page): robots whose paths pass within 1.5 m at the same time, partners or opponents, each lose
   ~0.3 s (measured from 2023 Zebra tracking, weighted by a 60% meet chance). Opponents are placed on your map using the
-  game's field symmetry (mirrored or rotated, set on the field map). A robot can **play defense** instead of cycling: it
-  guards a choke point where the opponents already have traffic, and each opposing cycle routed within its radius pays
-  a delay (2024 Einstein: 2 s, 1.5 m). Shows score, winner, RP (win + bonus), per-robot contribution, time lost to
+  game's field symmetry (mirrored or rotated, set on the field map). A robot can **play defense** with a defense pattern: it
+  drives to a spot where the opponents already have traffic and guards it for a set time, until the pattern's condition
+  ends, or until it leaves for endgame, and each opposing cycle routed within its radius meanwhile pays a delay (2024
+  Einstein: 2 s, 1.5 m at a stage-leg choke point; 2026 Einstein: 7 s, 2 m in the opponents' shooting area). Defense
+  patterns mix with cycle patterns: defend once out of pieces, or (2026) pass while the opponents' hub is off and defend
+  while it's on. Targets can carry the opponents' active windows (2026 hub shifts); the blue side of a match uses them. Shows score, winner, RP (win + bonus), per-robot contribution, time lost to
   traffic and defense, shared-resource usage and routes.
 - **Drivetrain** — every robot is a swerve with 4 × Kraken X60 (FOC optional) and 4" wheels on WCP Swerve X2 modules
   (X1–X4 ratio sets, any pinion) or a custom ratio. In field mode, each drive leg is timed from map distance with a motor

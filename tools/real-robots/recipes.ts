@@ -18,13 +18,24 @@ export interface TeamSpec {
     pickup_share: Record<string, number>;
     endgame_settle: number | null;
   };
-  /** Einstein role from roles<year>.json (tools/real-robots/roles2024.py). */
-  role?: { role: RealRole['kind']; source_gap: number | null; score_gap: number | null; pos: [number, number] };
+  /** Einstein role from roles<year>.json (tools/real-robots/roles2024.py, roles2026.py). */
+  role?: { role: RealRole['kind']; source_gap: number | null; score_gap: number | null; pos: [number, number]; load?: number | null; trips?: number | null };
 }
 
 /** 2024 defense: radius around the defender's median spot, and the delay per opposing cycle through it
  * (opposing feeders' source loops: median +2 s against 294 / 321 on Einstein). */
 export const DEFENSE_2024 = { radius: 1.5, delay: 2 };
+
+/** 2026 defense: defenders roam the opponents' shooting area (median 2.6–2.8 m from the opponents' wall, y spread over
+ * 3–4 m), so every 2026 defender guards its centre rather than its own median spot: (2.7, 4.03) in the opponents' frame,
+ * rotated into the defender's own frame. Tracking shows no time lost per cycle; the cost is fuel per cycle (defended
+ * alliances score 0.90 of their scorers' OPR against 1.15 undefended). The delay is the time equivalent of that loss. */
+export const DEFENSE_2026 = { pos: { x: 16.541 - 2.7, y: 8.069 - 4.03 }, radius: 2, delay: Number(process.env.DEF2026_DELAY ?? 7) };
+
+/** 2026 Einstein roles: only defense changes the loop (roles2026.py). */
+function role2026(spec: TeamSpec): RealRole | undefined {
+  return spec.role?.role === 'defense' ? { kind: 'defense', defense: { ...DEFENSE_2026 } } : undefined;
+}
 
 /** 2024 Einstein roles: feeders lob notes from the source into the wing; wing robots cycle wing → speaker/amp. */
 function role2024(spec: TeamSpec, src: [string, string]): RealRole | undefined {
@@ -235,13 +246,14 @@ export function recipeFor(year: number, s: TeamSpec, variant: RealVariant): Real
   const autoPieces: RealRecipe['auto']['pieces'] = [];
   if (autoN > 0.05) autoPieces.push({ target: 'Hub', source: null, count: Math.min(8, autoN) });
   if (autoN > 8) autoPieces.push({ target: 'Hub', source: neutral, count: autoN - 8 });
-  // Fuel per trip: division teleop fuel spread over the trips its tracked cycle time allows in ~110 s of active scoring.
-  const trkCycle = s.tracking?.cycle;
-  const perTrip = variant === 'tracking' && trkCycle ? Math.max(5, Math.round((pos(c.tele_fuel) * trkCycle) / 110)) : 40;
+  // Fuel per trip (both versions): measured on Einstein, attributed teleop fuel per match ÷ tracked trips (roles2026.py:
+  // median 50, 23–100). It's the typical load, not capacity (4414 quotes 85+ and averaged 47). Unmeasured: 50.
+  const perTrip = s.role?.load ?? 50;
   const l1 = pos(r.end_L1), l2 = pos(r.end_L2), l3 = pos(r.end_L3);
   const ev = 10 * l1 + 20 * l2 + 30 * l3;
   return {
     ...base,
+    role: role2026(s),
     auto: { actions: pos(r.auto_tower) >= 0.5 ? ['Auto tower L1'] : [], pieces: autoPieces },
     teleop: {
       loop: pos(c.tele_fuel) > 0.5 ? [{ target: 'Hub', source: neutral, cycles: 1 }] : [],
