@@ -724,6 +724,173 @@ function robots2025(game: GameConfig): RobotStrategy[] {
   ];
 }
 
+/**
+ * 2019 (DESTINATION: DEEP SPACE), built only from the game manual and this repo's measured timings: no 2019 match data.
+ * Positions come from the manual's dimensions and figures (4-4, 4-16, 4-21, 5-2). Both halves of the field are
+ * symmetric about the midline, so each side has a loading station, a depot and a rocket.
+ *
+ * A bay needs a hatch panel to hold cargo. Cargo ship staging is the alliance's choice; this assumes null panels in the
+ * 4 side bays nearest mid-field, and cargo in the other 4 (the 2 front bays always get cargo). A panel placed on one of
+ * those 4 in the sandstorm also keeps its staged cargo (2 + 3 points); once teleop starts, cargo in open bays rolls out.
+ * "Upper" = rocket levels 2 and 3. Half the rocket hatches face away from the loading station: +0.4 s on average.
+ */
+function deepSpace2019(): GameConfig {
+  const panel = newPieceType('Hatch panel', [['Loading station', 21]]); // 24 less 3 preloads
+  const cargo = newPieceType('Cargo', [
+    ['Right depot (floor)', 6],
+    ['Left depot (floor)', 6],
+    ['Loading station', 12],
+  ]);
+  const loading: [string, number, number, number][] = [
+    ['Right', 0.45, 0.75, 1],
+    ['Left', 0.45, 7.48, 1],
+  ];
+  stations(panel.sources[0], 'wall', loading);
+  place(cargo.sources[0], 1.5, 1.75);
+  place(cargo.sources[1], 1.5, 6.48);
+  stations(cargo.sources[2], 'wall', loading);
+  const FAR_SIDE = 0.4; // driving around to the far face, averaged over both faces
+  const LIFT = 0.6; // levels 2–3
+  const rocket = (side: string, flip: (y: number) => number) => {
+    const panelLow = place(t(`${side} rocket panel – low`, 'place', panel, 2, 2, 2, { scoreTimeAdjust: FAR_SIDE }), 4.9, flip(0.75));
+    const panelUp = place(t(`${side} rocket panel – upper`, 'place', panel, 2, 2, 4, { scoreTimeAdjust: FAR_SIDE + LIFT }), 4.9, flip(0.75));
+    const cargoLow = place(t(`${side} rocket cargo – low`, 'place', cargo, 3, 3, 2, { needs: { targetId: panelLow.id, open: 0 } }), 5.79, flip(1.2));
+    const cargoUp = place(t(`${side} rocket cargo – upper`, 'place', cargo, 3, 3, 4, { scoreTimeAdjust: LIFT, needs: { targetId: panelUp.id, open: 0 } }), 5.79, flip(1.2));
+    return [panelLow, panelUp, cargoLow, cargoUp];
+  };
+  const right = rocket('Right', (y) => y);
+  const left = rocket('Left', (y) => 8.23 - y);
+  const shipPanel = place(t('Cargo ship panel', 'place', panel, 5, 2, 4), 6.4, 2.95);
+  // Capacity 8 less the 4 bays whose staged cargo may be kept is handled by `needs`: 4 null bays + teleop panels.
+  const shipCargo = place(t('Cargo ship cargo', 'place', cargo, 3, 3, 8, { needs: { targetId: shipPanel.id, open: 4, teleopOnly: true } }), 7.13, 2.95);
+  return {
+    name: '2019-style (rockets, cargo ship, HAB climb)',
+    winRankingPoints: 2,
+    field: { length: 16.46, width: 8.23, symmetry: 'rotational' },
+    autoLength: 15,
+    teleopLength: 135,
+    endgameLength: 30,
+    endgameRestricted: false,
+    pieceTypes: [panel, cargo],
+    targets: [...right, ...left, shipPanel, shipCargo],
+    setBonuses: [],
+    boosts: [],
+    maxPiecesHeld: 1,
+    endgameElements: [place(newEndgame('HAB platform', [['Level 1', 3], ['Level 2', 6], ['Level 3', 12]]), 1.9, 4.11)],
+    autoActions: [action('Leave HAB from level 1', 3), action('Leave HAB from level 2', 6)],
+    rankingPoints: [
+      {
+        // The rule accepts either rocket; the example robots finish the right one.
+        id: uid('rp'),
+        name: 'Complete rocket (right)',
+        conditions: right.map((x) => ({ id: uid('rpc'), type: 'pieces' as const, targetIds: [x.id], bonusIds: [], min: x.capacity! })),
+      },
+      { id: uid('rp'), name: 'HAB docking (15 pts)', conditions: [{ id: uid('rpc'), type: 'endgamePoints', targetIds: [], bonusIds: [], min: 15 }] },
+    ],
+  };
+}
+
+/**
+ * Timings from docs/elite-action-timings.md, by analogy. Elite = medians; solid = about p75.
+ *  - Panel pickup: hangs at a fixed height on a wall you drive into → between the 2023 shelf (0.5 s) and 2025 chute (1.3 s).
+ *  - Panel placement: one precise placement (1.2 s); upper levels add LIFT, giving the 2025 multi-level 1.8 s.
+ *  - Cargo: floor pickup in a corral 0.6 s, scoring like a fixed-spot shot or amp (1 s).
+ *  - legOverhead 0.7 s (elite): at the default 0.1 s, 2025-length cycles come out ~1–1.5 s under the measured median. Solid 1.1 s.
+ *  - Climb: high climb 5 s, arriving about 6 s before the end. Success: elite ~80% on level 3 (2024–2025 elite climbs
+ *    reached 70–80% of matches), solid ~60%.
+ *  - Accuracy: elite 100%, because the measured times already include re-aligns and re-grabs (real-robot sims with
+ *    measured cycle times run low even at 100%). Solid: pickup × score ≈ 0.87 (non-elite robots turn ~80–85% of cycles
+ *    into points at 2023pncmp).
+ */
+function robots2019(game: GameConfig): RobotStrategy[] {
+  const [panelT, cargoT] = game.pieceTypes;
+  const [panelSrc] = panelT.sources;
+  const [depotRight, depotLeft, cargoStation] = cargoT.sources;
+  const [rpl, rpu, rcl, rcu, lpl, lpu, lcl, lcu, shipPanel, shipCargo] = game.targets;
+  const [leaveL1, leaveL2] = game.autoActions;
+  const hab = game.endgameElements[0];
+
+  const tiers = {
+    elite: { overhead: 0.7, panelPick: 0.8, panelScore: 1.2, depotPick: 0.6, stationPick: 1, cargoScore: 1, pick: 100, score: 100, auto: 90 },
+    solid: { overhead: 1.1, panelPick: 1.4, panelScore: 2, depotPick: 1, stationPick: 1.7, cargoScore: 1.8, pick: 97, score: 90, auto: 85 },
+  };
+  type Side = 'Right' | 'Left';
+  const make = (slot: number, name: string, tier: keyof typeof tiers, side: Side, autoPanels: [ScoringTarget, number], habStart: AutoAction, level: 0 | 1 | 2, climb: [number, number, number], order: ScoringTarget[]) => {
+    const k = tiers[tier];
+    const station = (src: PieceSource) => src.stations?.find((s) => s.name === side)?.id ?? null;
+    const depot = side === 'Right' ? depotRight : depotLeft;
+    const r = newRobot(game, slot, { name });
+    r.drive = newDrivetrain(game, { legOverhead: k.overhead });
+    const [tg, count] = autoPanels;
+    r.auto = {
+      actionIds: [habStart.id],
+      accuracy: k.auto,
+      scores: [
+        { id: uid('as'), targetId: tg.id, count: 1, sourceId: null },
+        ...(count > 1 ? [{ id: uid('as'), targetId: tg.id, count: count - 1, sourceId: panelSrc.id }] : []),
+      ],
+    };
+    r.teleop.repeatPatterns = true;
+    r.teleop.priorities = order.map((x) => ({ id: uid('pr'), targetId: x.id, maxCount: null }));
+    const [executeTime, successRate, leaveAt] = climb;
+    r.endgame = { ...r.endgame, elementId: hab.id, levelId: hab.levels[level].id, driveTime: 3, executeTime, successRate, leaveAt };
+    const panels = (partial: Partial<CyclePattern> = {}) =>
+      newPattern(panelSrc.id, { name: 'Panel from loading station', stationId: station(panelSrc), driveToPickup: 2.5, pickupTime: k.panelPick, driveToScore: 2.5, scoreTime: k.panelScore, pickupAccuracy: k.pick, scoreAccuracy: k.score, ...partial });
+    const cargo = (src: PieceSource, partial: Partial<CyclePattern> = {}) =>
+      newPattern(src.id, {
+        name: src === depot ? 'Cargo from depot' : 'Cargo from loading station',
+        stationId: station(src),
+        driveToPickup: 2.5,
+        pickupTime: src === depot ? k.depotPick : k.stationPick,
+        driveToScore: 2.5,
+        scoreTime: k.cargoScore,
+        pickupAccuracy: k.pick,
+        scoreAccuracy: k.score,
+        ...partial,
+      });
+    return { r, panels, cargo, depot };
+  };
+  /** The cargo ship bays on the left side, for robots working that side. */
+  const leftShip = { scoreFrom: 'custom' as const, scoreFromPos: { x: 7.13, y: 8.23 - 2.95 } };
+
+  // Panel, cargo, panel, cargo … up the right rocket, then the ship.
+  const e1 = make(0, 'Elite: right rocket, L3 climb', 'elite', 'Right', [shipPanel, 2], leaveL2, 2, [5, 80, 9.5], [rpl, rpu, rcl, rcu, shipPanel, shipCargo, lpl, lpu, lcl, lcu]);
+  // Alternates depot and station cargo, so the 6 depot balls on this side last.
+  e1.r.teleop.patterns = [e1.panels({ maxCycles: 1 }), e1.cargo(e1.depot, { maxCycles: 1 }), e1.panels({ maxCycles: 1 }), e1.cargo(cargoStation, { maxCycles: 1 })];
+
+  // Null-panel bays first (3 points a trip), then the left rocket.
+  const e2 = make(1, 'Elite: cargo ship, left rocket, L2 climb', 'elite', 'Left', [shipPanel, 2], leaveL2, 1, [3, 95, 8], [lpl, lpu, lcl, lcu, shipPanel, rpl, rpu, rcl, rcu]);
+  e2.r.teleop.patterns = [
+    e2.cargo(e2.depot, { name: 'Depot → cargo ship', targetId: shipCargo.id, ...leftShip }),
+    e2.panels({ maxCycles: 1 }),
+    e2.cargo(e2.depot, { maxCycles: 1 }),
+    e2.panels({ maxCycles: 1 }),
+    e2.cargo(cargoStation, { maxCycles: 1 }),
+  ];
+
+  // No lift: rocket level 1 and the cargo ship only.
+  const s1 = make(2, 'Solid: low only, panels + cargo, L2 climb', 'solid', 'Right', [shipPanel, 1], leaveL2, 1, [4, 85, 9.5], [rpl, rcl, shipPanel, shipCargo, lpl, lcl]);
+  s1.r.teleop.patterns = [s1.panels({ maxCycles: 1 }), s1.cargo(s1.depot, { maxCycles: 1 }), s1.panels({ maxCycles: 1 }), s1.cargo(cargoStation, { maxCycles: 1 })];
+
+  const s2 = make(3, 'Solid: all levels, left rocket, L3 climb', 'solid', 'Left', [shipPanel, 1], leaveL1, 2, [8, 60, 13], [lpl, lpu, lcl, lcu, shipPanel]);
+  s2.r.teleop.patterns = [s2.panels({ maxCycles: 1 }), s2.cargo(s2.depot, { maxCycles: 1 }), s2.panels({ maxCycles: 1 }), s2.cargo(cargoStation, { maxCycles: 1 })];
+
+  // Cargo only: fills null-panel bays, then whatever its partners have opened.
+  const s3 = make(4, 'Solid: cargo only (needs partners’ panels), L1 return', 'solid', 'Right', [shipPanel, 1], leaveL1, 0, [1.5, 98, 7], [shipCargo, rcl, rcu, lcl, lcu]);
+  s3.r.auto.scores = [{ id: uid('as'), targetId: shipCargo.id, count: 1, sourceId: null }]; // preloads cargo for a null bay
+  s3.r.teleop.patterns = [s3.cargo(s3.depot), s3.cargo(cargoStation)];
+
+  // Opens the right rocket, then contests the opponents' right rocket (their panel and cargo faces), clear of their
+  // HAB zone and loading zone. Delay = C × L / (1 − L) with the opponents' ~8–10 s cycles and L ≈ 0.22 for defense at
+  // the scoring spot (docs/elite-action-timings.md, Defense for a new game) ≈ 2.3–2.8 s.
+  const s4 = make(5, 'Solid: panels, then defense, L1 return', 'solid', 'Right', [rpl, 1], leaveL1, 0, [1.5, 98, 9], [rpl, rpu, shipPanel]);
+  s4.r.teleop.patterns = [
+    s4.panels({ maxCycles: 3 }),
+    newPattern(panelSrc.id, { name: 'Defend opponents’ rocket', defense: { pos: { x: 11.1, y: 7.2 }, radius: 1.5, delay: 2.5, duration: null } }),
+  ];
+  return [e1, e2, s1, s2, s3, s4].map((x) => x.r);
+}
+
 function rapidReact2022(): GameConfig {
   const cargo = newPieceType('Cargo', [['Field (recycled)', null]]);
   place(cargo.sources[0], 4.5, 2.0, 'through');
@@ -883,6 +1050,14 @@ function einsteinFinal(year: 2023 | 2024 | 2025 | 2026, make: () => GameConfig, 
 export const PRESETS: Preset[] = [
   { key: 'blank', label: 'Generic starting point', make: blank },
   { key: '2013', label: '2013-style — feeder/ground discs, pyramid goal', make: ultimateAscent2013, robots: robots2013 },
+  {
+    key: '2019',
+    label: '2019-style — rockets, cargo ship, HAB (from the manual)',
+    make: deepSpace2019,
+    robots: robots2019,
+    // Two elite robots + a defender against three solid playoff robots.
+    match: (r) => ({ red: [r[0].id, r[1].id, r[5].id], blue: [r[2].id, r[3].id, r[4].id], traffic: true }),
+  },
   { key: '2022', label: '2022-style — recycling shooter', make: rapidReact2022 },
   { key: '2023', label: '2023-style — cone/cube grid w/ links', make: chargedUp2023, robots: robots2023 },
   { key: '2024', label: '2024-style — speaker/amp, amplify, trap', make: crescendo2024, robots: robots2024 },

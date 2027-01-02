@@ -9,7 +9,8 @@ Status: **2026 (REBUILT) measured. 2023 (CHARGED UP) measured from Zebra RF trac
 1. **Drive legs:** use field mode and place the sources, targets and endgame elements on the field map. Keep the app's default `pathFactor` 1.15 and `legOverhead` 0.1 s. With the drive model's driver caps, they reproduce elite leg times for 1–6 m legs (see [Driving](#driving)). Tick **Very low & compact** only for a robot under about 1 ft tall while driving. For full-field legs of 10–15 m, the model is still about 1–2 s fast per leg; see [Long legs](#long-legs-615-m-elite-2023-zebra). Don't type drive seconds by hand.
 2. **Pickup and score times:** pick the closest action archetype in [Action archetypes](#action-archetypes) and use its median for an elite robot. Use p25 for "best in the world" and p75 for a solid playoff robot.
 3. **Endgame:** use [Endgame](#endgame) for the execute time and the time-before-end that robots commit.
-4. **Note what doesn't transfer:** game-specific geometry, such as bump crossings, changes every year. Treat those rows as analogies, not values.
+4. **Accuracy and defense:** see [Accuracy and reliability](#accuracy-and-reliability) and [Defense for a new game](#defense-for-a-new-game). Don't leave accuracies at the app defaults (95 / 90), and don't copy a defense delay from another year: derive it from the opponents' cycle time.
+5. **Note what doesn't transfer:** game-specific geometry, such as bump crossings, changes every year. Treat those rows as analogies, not values.
 
 Percentiles below are over individual events (actions or moves), pooled across elite robots, unless they say "per team".
 
@@ -336,6 +337,44 @@ The 2023 charge station is a shared balance, so robots commit earlier (about 11 
 
 The settle time is an upper bound on how long climbs take, because robots that climb early also sit still. It agrees with 254's target of under 6 s for Level 3. For a 2027 multi-level climb, use `executeTime` ≈ 2 s for a simple level, 4–6 s for a high-level climb by an elite robot, and `leaveAt` so it arrives about 6 s before the end.
 
+## Accuracy and reliability
+
+Scoring misses aren't recorded anywhere we have data. TBA counts only pieces that scored. Parallax's 2026 shot counts miss shots: hub points ÷ counted shots per team has a median of 1.09 over 175 robots at Curie, California State and Beach Blitz, so they can't give an accuracy. The numbers below are measured where possible and otherwise implied by comparing measured cycles with pieces scored.
+
+| Measure | Value | How it's known |
+| --- | --- | --- |
+| Elite scoring and pickup accuracy, **with measured cycle times** | **≈ 100%** | The tracking sims use measured Einstein cycle times with 100% accuracy and still run low: −23 (2023), −24 (2024), −17 (2025) points per alliance. Re-aligns, re-grabs and dropped pieces are already inside the measured dwell and cycle times, so a lower accuracy on top counts them twice |
+| Elite pieces per cycle-time (2023pncmp) | 7.0 teleop pieces against ~6.4 substation cycles of time (about 124 s of teleop ÷ 19.5 s) | Above 1 because some cycles are shorter floor pickups. Treat it as the elite reference (100%) |
+| All robots, same measure | 4.8 pieces against ~5.6 cycles of time (÷ 22 s): 0.86, or **0.78 of the elite ratio** | Non-elite robots turn about 80–85% of their cycles into points, if they're given their own (slower) cycle times |
+| Endgame reached, elite (Einstein teams in their division quals, TBA per-robot status) | 2023 charge station engaged **0.6** (p75 0.73; docked 0.1, parked 0.2). 2024 onstage **0.7** (p25 0.6, p75 0.9; parked 0.2). 2025 deep cage **0.8** (p25 0.6, p75 0.9; parked 0.2) | Fraction of matches; includes matches where the alliance chose not to climb. 2026 per-robot tower status is blank in TBA |
+| Auto leave, elite | **1.0** (2023 median 1.0, p25 0.9; 2024–2025 1.0) | TBA per-robot |
+| Robot failures, 2026 qualifications (announcer-flagged, per robot-match) | dead 1.2–2.1%, broken 0.8–2.0%, tipped 0–0.3%: **about 2–4%** in total. "Stuck" (usually briefly, on a bump or another robot) 11–18% | Parallax announcer transcripts at Curie, California State and Beach Blitz. An undercount: only what the announcer said |
+
+Preset guidance:
+- **Elite robot with measured times:** `pickupAccuracy` and `scoreAccuracy` 100. Lower them only for an action that is genuinely hit-or-miss and isn't already inside a measured time (a long shot at a small goal, a human-player throw).
+- **Solid or typical robot:** the combined pickup × score accuracy is about 0.8–0.9 (e.g. 97 × 90). Use it together with that tier's slower station times, not instead of them.
+- **Endgame `successRate`:** an elite robot's climb succeeds in about 60–80% of matches, depending on difficulty (hardest level or shared task 60%, single-robot climb 70–80%). A robot that practices a simple level: about 95%.
+- **Auto accuracy:** about 90% for elite multi-piece autos (no direct data; Einstein 2023 alliances beat their division auto OPR, 4.9 pieces against 3).
+- The sim doesn't model breakdowns. If a comparison needs it, about 2–4% of robot-matches lose the robot.
+
+## Defense for a new game
+
+Measured defense costs, as the delay per opposing cycle the sim uses:
+
+| Where the defender plays | Measured cost | Delay in the sim |
+| --- | --- | --- |
+| **On a path** (2024 Einstein: 294 and 321 between a stage leg and the wall, on opposing feeders' route to their source) | Opposing source loops median +1.6–2 s on ~15 s loops: about **12% of output** | 2 s, 1.5 m radius |
+| **On a crossing** (2026 qualifications, Parallax: bump and trench crossings) | Blocked crossings take 3.0 s against 1.5 s clean (median, +1.5 s); 8–14% of crossings are blocked; paired per-team delay 1.0–1.8 s; robots get stuck on 2–5% of blocked crossings (about 1% clean) | +1.5 s per blocked crossing (not used by the Einstein presets) |
+| **At the scoring spot** (2026 Einstein: six defenders in the opponents' shooting area) | No extra time per cycle on tracking, but **22% less fuel** per alliance | 7 s per trip, 2 m radius: the time equivalent |
+
+The delay is the fraction of output lost, expressed in time on the opponents' cycle: **delay ≈ C × L / (1 − L)**, where C is the opponents' cycle time and L the fraction lost. This reproduces both measured delays: 2024 ≈ 15 s × 0.12 / 0.88 ≈ 2 s, and 2026 ≈ 22–25 s × 0.22 / 0.78 ≈ 6–7 s.
+
+For a new game:
+1. **Place the defender** where the opponents already have to go: a narrow path or crossing between their pickup and scoring, or the scoring spot itself. Keep it out of areas the manual protects (their loading zone, their endgame zone). Set the radius to cover only that spot (1.5–2 m). Cycles routed elsewhere aren't slowed, so a wide radius overstates defense.
+2. **Pick L:** about 0.12 for a defender on a path that opponents can route around; about 0.22 for a defender contesting the scoring spot (blocking shots or alignment).
+3. **Compute the delay** from the opponents' simulated cycle time. Short-cycle games get short delays: on an 8 s cycle, contesting the scoring spot is ≈ 2.3 s and blocking a path ≈ 1.1 s.
+4. **Count the defender's own points as gone,** and give it an endgame (Einstein defenders climbed).
+
 ## Scaling to non-elite robots
 
 Measured on the same 2026 data (all robots against elite):
@@ -420,6 +459,7 @@ Design implication: build presets from cycle times and piece counts, and give ea
 | Long legs, 6–15 m: top-speed cap validation | 2023: Zebra (done). Einstein 2023–2025 | Done: driver caps added to the model (normal 4.5 m/s / 6 m/s², very low & compact 5.5 m/s / 8 m/s²). Full-field legs still run about +1 s (p25) to +1.85 s (median) over the model, from lining up and traffic |
 | Drive validation against binder ratios | 254 (2024 MK4i L3 18 ft/s; 2025 X2i X1 10T 13.2 ft/s), 1678 and 2910 binders | 2910 2023 done (62% of free speed held). Einstein 2024: 1690 91%, 4522 92%, 254 88%, 1678 77%, 3061 64%. 2025: 1323 67%, 2910 65%. 2026: 254 88% |
 | Charge-station balance (2023), stage climb (2024), cage/barge (2025) | 2023: Zebra settle time (done). Einstein 2023–2025 | 2024 stage settle done (5.2 s before end). 2025 pending |
+| Scoring accuracy (misses) | No source records misses; Parallax 2026 shot counts miss shots | Implied only (≈ 100% elite with measured cycle times). A Parallax shot detector that agrees with scored fuel would measure it for shooting games |
 | Parallax accuracy against Zebra ground truth | A Parallax run on a 2023pncmp match video, compared with its Zebra track | Possible: needs a calibration for the PNW venue |
 | Einstein 2025 | Same run | Done: 16/16 matches, periods detected |
 | Einstein 2023 | Same run | Done: 14 of 15 matches usable (clock inferred from motion) |

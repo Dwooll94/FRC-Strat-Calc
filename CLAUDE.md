@@ -2,7 +2,7 @@
 
 A Vite + React + TypeScript webapp that simulates expected-value FRC strategies for an unknown future game (2027).
 You configure a game from its manual, describe robot strategies as cycle patterns, and compare scores over match time.
-Presets cover 2013 and 2022–2026, plus "Einstein final — real robots" presets for 2023–2026. Those are built from real tracking
+Presets cover 2013, 2019 (from the manual and the timing reference only, no 2019 match data) and 2022–2026, plus "Einstein final — real robots" presets for 2023–2026. Those are built from real tracking
 data and checked against real Einstein scores.
 
 ## Commands
@@ -43,7 +43,7 @@ old saves still load, and adding a round-trip test.
   and an optional throw distance, so ground-intake robots can grab pieces short of the station. There's a per-piece
   and per-robot held limit (`maxHeld`, `maxPiecesHeld`).
 - **Targets:** place or shoot. Auto and teleop points; **slot-limited** `capacity`; `scoreTimeAdjust`; `fillPenalty`
-  (slots get farther away as the target fills); `opponentPoints` (2025 processor); **active windows** (2026 hub shifts)
+  (slots get farther away as the target fills); `needs` (each piece needs one already in another target: 2019 cargo ↔ hatch panel); `opponentPoints` (2025 processor); **active windows** (2026 hub shifts)
   and `opponentActiveWindows`.
 - **Bonuses:** set bonuses from recipes (2023 links); **boost windows** (2024 amplify), either `charged` (opens when
   charged) or `staged` (banked until a robot lines up); ranking-point goals (pieces, sets, total points, endgame points);
@@ -113,6 +113,13 @@ reproduce elite 1–6 m legs. Default drivetrain: X3 11T with FOC; the caps are 
   add +1 s / +1.5–2 s.
 - **Endgame:** `executeTime` ≈ 2 s for a simple level and 4–6 s for a high elite climb. Set `leaveAt` so the robot arrives
   ~5–6 s before the end (it settles ~5.2–5.3 s before). For a shared balancing task, arrive 8–11 s before.
+- **Accuracy (don't leave the 95 / 90 defaults):** misses aren't recorded anywhere, but with measured elite cycle
+  times the real-robot sims already run low at 100% accuracy. Re-aligns and re-grabs are inside the measured times. So:
+  - **Elite:** `pickupAccuracy` / `scoreAccuracy` **100**. Go lower only for a genuinely hit-or-miss action not already
+    inside a measured time (e.g. a long shot at a small goal).
+  - **Solid / typical:** pickup × score ≈ **0.8–0.9** (e.g. 97 × 90), together with that tier's slower station times.
+  - **Endgame `successRate`:** elite ≈ 60% for the hardest level or a shared task, 70–80% for a single-robot high climb
+    (2023–2025 TBA), ~95% for a simple level. **Auto** accuracy ≈ 90% for multi-piece autos.
 - **Pieces per cycle:** one for single-piece games. For bulk games, use a **typical load, not capacity**: 2026 elite
   robots averaged ~50 fuel per trip (p25 44, p75 67), even when they quoted 85+ capacity, because they shoot when the target
   opens rather than when full.
@@ -139,9 +146,13 @@ Elite alliances differ from qualification rates mainly through **roles**. Give r
 scaled-up qualification loop:
 - **Feeder:** a pass pattern into an alliance-zone source.
 - **Wing/zone cycler:** cycles from that passed-into source.
-- **Defender:** a defense pattern at a choke point where the opponents already have traffic. Measured values:
-  - 2024: 2 s delay, 1.5 m radius at a stage leg.
-  - 2026: 7 s per trip, 2 m radius in the opponents' shooting area. That is the time equivalent of ~22% fuel lost.
+- **Defender:** a defense pattern where the opponents already have to go. **Don't copy another year's delay;** derive it
+  from the opponents' cycle time C and the fraction of output lost L: **delay ≈ C × L / (1 − L)**.
+  - L ≈ 0.12 for a defender on a path the opponents can route around (2024 Einstein: 2 s on ~15 s loops, 1.5 m radius).
+  - L ≈ 0.22 for a defender contesting the scoring spot (2026 Einstein: 7 s on ~22–25 s trips, 2 m radius).
+  - So an 8 s cycle game gets ≈ 1.1 s (path) or ≈ 2.3 s (scoring spot).
+  - Radius 1.5–2 m covering only the contested spot: only opposing cycles routed through it pay. Stay out of areas the
+    manual protects. Details: *Defense for a new game* in the doc.
 
 A defender's own qualification points disappear, so the alliance scores below the sum of its OPRs.
 

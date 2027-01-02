@@ -159,6 +159,7 @@ export function RobotEditor({ robot, game, result, onChange, onDuplicate, onRemo
                 throwReach={throwReachOf(sources.find((x) => x.id === p.sourceId))}
                 stations={sources.find((x) => x.id === p.sourceId)?.stations ?? []}
                 stationUse={stationUse(result, p.id)}
+                pieces={result.cycles.reduce((a, c) => (c.patternId === p.id ? a + c.pieces : a), 0)}
                 stats={result.patterns.find((x) => x.patternId === p.id)}
                 onChange={(np) => setTp({ patterns: arr.set(tp.patterns, i, np) })}
                 onMove={(d) => setTp({ patterns: arr.move(tp.patterns, i, d) })}
@@ -227,6 +228,7 @@ export function RobotEditor({ robot, game, result, onChange, onDuplicate, onRemo
             </div>
             <p className="muted small stat-line">
               Simulated {result.cycles.filter((c) => !c.defense).length} cycles, avg {result.avgCycleTime.toFixed(1)}s
+              {' '}· total <strong>{result.cycles.reduce((a, c) => (tp.patterns.find((x) => x.id === c.patternId)?.passToSourceId ? a : a + c.pieces), 0).toFixed(1)}</strong> teleop pieces scored
               {result.defendingTime > 0.5 && ` · defending ${result.defendingTime.toFixed(0)}s`}
               {result.idleTime > 0.5 && ` · waiting ${result.idleTime.toFixed(0)}s for conditions`}
               {game.boosts.length > 0 && (
@@ -431,6 +433,7 @@ function PatternCard({
   throwReach,
   stations,
   stationUse,
+  pieces,
   stats,
   onChange,
   onMove,
@@ -446,6 +449,8 @@ function PatternCard({
   throwReach: number;
   stations: FeederStation[];
   stationUse: string;
+  /** Simulated pieces scored (or delivered) by this pattern's cycles. */
+  pieces: number;
   stats: PatternStats | undefined;
   onChange: (p: CyclePattern) => void;
   onMove: (d: number) => void;
@@ -696,6 +701,12 @@ function PatternCard({
             · <strong>{stats.cycles}</strong> cycles
             {stats.start != null && stats.end != null && ` (${stats.start.toFixed(0)}–${stats.end.toFixed(0)}s)`}, then {STOP_TEXT[stats.stop]}
             {stationUse && ` · stations: ${stationUse}`}
+            {stats.cycles > 0 && !p.defense && (
+              <>
+                {' '}
+                · total <strong>{pieces.toFixed(1)}</strong> pieces{p.passToSourceId ? ' delivered' : ''}
+              </>
+            )}
           </>
         )}
       </p>

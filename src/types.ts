@@ -83,6 +83,9 @@ export interface ScoringTarget {
   teleopPoints: number;
   /** Slot limit: max pieces this target can hold for one alliance. null = unlimited. */
   capacity: number | null;
+  /** Each piece here needs one already scored in another target (2019: cargo only stays in a bay with a hatch panel).
+   *  null/undefined = no prerequisite. */
+  needs?: TargetPrerequisite | null;
   /** Extra seconds added to the scoring step for each piece scored here (e.g. a high goal is slower). */
   scoreTimeAdjust: number;
   /** Extra seconds added to each cycle per piece already in this target (open slots get farther away as it fills — 2023). */
@@ -99,6 +102,16 @@ export interface ScoringTarget {
   pos?: FieldPoint | null;
   /** How robots usually arrive here. Default 'stop'. */
   arrive?: ArriveKind;
+}
+
+/** Slots that only open once a piece is scored in another target. */
+export interface TargetPrerequisite {
+  /** Every piece scored in this target opens one slot. */
+  targetId: string;
+  /** Slots already open at the start of the match (2019 null hatch panels). */
+  open: number;
+  /** Auto pieces in the other target don't open a slot (2019 cargo ship: those bays already hold staged cargo). */
+  teleopOnly?: boolean;
 }
 
 /**

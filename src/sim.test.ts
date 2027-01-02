@@ -458,6 +458,47 @@ describe('2025', () => {
   });
 });
 
+describe('prerequisite targets (2019 cargo needs a hatch panel)', () => {
+  const setup = () => {
+    const { game, robots } = makeState('2019');
+    const tgt = (name: string) => game.targets.find((x) => x.name === name)!;
+    return { game, robots, tgt };
+  };
+
+  it('cargo never goes in a bay nobody has opened', () => {
+    const { game, robots, tgt } = setup();
+    // The cargo-only robot alone can only use the cargo ship's 4 null-panel bays.
+    const solo = simulate(game, robots[4]).piecesByTarget;
+    expect(solo[tgt('Cargo ship cargo').id]).toBeCloseTo(4);
+    expect(solo[tgt('Right rocket cargo – low').id] ?? 0).toBe(0);
+    const { red, blue } = simulateMatch(game, [robots[0], robots[1], robots[5]], [robots[2], robots[3], robots[4]]);
+    for (const a of [red, blue]) {
+      for (const side of ['Right', 'Left']) {
+        for (const lvl of ['low', 'upper']) {
+          const cargo = a.piecesByTarget[tgt(`${side} rocket cargo – ${lvl}`).id] ?? 0;
+          expect(cargo).toBeLessThanOrEqual((a.piecesByTarget[tgt(`${side} rocket panel – ${lvl}`).id] ?? 0) + 1e-6);
+        }
+      }
+    }
+  });
+
+  it('a waiting cargo robot resumes when a partner opens bays', () => {
+    const { game, robots } = setup();
+    const alone = simulate(game, robots[4]).cycles.length;
+    expect(simulateAlliance(game, [robots[4], robots[3]]).robots[0].cycles.length).toBeGreaterThan(alone);
+  });
+
+  it('auto panels on staged-cargo bays do not open a cargo slot', () => {
+    const { game, robots, tgt } = setup();
+    const r = structuredClone(robots[4]);
+    r.auto = { actionIds: [], accuracy: 100, scores: [{ id: 'a', targetId: tgt('Cargo ship panel').id, count: 1, sourceId: null }] };
+    const ship = tgt('Cargo ship cargo');
+    expect(simulate(game, r).piecesByTarget[ship.id]).toBeCloseTo(4);
+    ship.needs = { ...ship.needs!, teleopOnly: false };
+    expect(simulate(game, r).piecesByTarget[ship.id]).toBeCloseTo(5);
+  });
+});
+
 describe('migrate keeps current settings', () => {
   it('preserves repeatPatterns and other current teleop fields through a save/load round trip', () => {
     const s = makeState('2025');
@@ -468,7 +509,7 @@ describe('migrate keeps current settings', () => {
   });
 
   it('every preset survives a round trip unchanged', () => {
-    for (const key of ['blank', '2013', '2022', '2023', '2024', '2025', '2026']) {
+    for (const key of ['blank', '2013', '2019', '2022', '2023', '2024', '2025', '2026']) {
       const s = JSON.parse(JSON.stringify(makeState(key)));
       expect(migrate(JSON.parse(JSON.stringify(s)))).toEqual(s);
     }

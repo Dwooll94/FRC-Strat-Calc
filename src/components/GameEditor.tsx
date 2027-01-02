@@ -147,6 +147,7 @@ export function GameEditor({ game, onChange, onTargetAdded, onLoadPreset }: Prop
           {game.targets.map((t, i) => (
             <TargetCard
               key={t.id}
+              targets={game.targets}
               target={t}
               pieceTypes={game.pieceTypes}
               onChange={(nt) => set('targets', arr.set(game.targets, i, nt))}
@@ -595,12 +596,14 @@ function PieceCard({ piece: p, canRemove, onChange, onRemove }: { piece: GamePie
 
 function TargetCard({
   target: t,
+  targets,
   pieceTypes,
   onChange,
   onRemove,
   onMove,
 }: {
   target: ScoringTarget;
+  targets: ScoringTarget[];
   pieceTypes: GamePieceType[];
   onChange: (t: ScoringTarget) => void;
   onRemove: () => void;
@@ -694,6 +697,31 @@ function TargetCard({
             hint="Cycles get longer as this target fills (remaining open slots are farther away / harder to reach, like the 2023 grid)."
             width={64}
           />
+        </div>
+        <div className="row gap wrap">
+          <SelectField
+            label="Needs a piece already in"
+            value={t.needs?.targetId ?? ''}
+            options={[{ value: '', label: 'nothing' }, ...targets.filter((x) => x.id !== t.id).map((x) => ({ value: x.id, label: x.name }))]}
+            onChange={(v) => set('needs', v ? { open: 0, ...t.needs, targetId: v } : null)}
+          />
+          {t.needs && (
+            <>
+              <NumField
+                label="Open at start"
+                min={0}
+                value={t.needs.open}
+                onChange={(v) => set('needs', { ...t.needs!, open: v })}
+                hint="Slots usable without the other piece (2019 cargo ship bays with a null hatch panel)."
+                width={64}
+              />
+              <Check
+                label="Auto pieces don't open a slot"
+                checked={!!t.needs.teleopOnly}
+                onChange={(v) => set('needs', { ...t.needs!, teleopOnly: v })}
+              />
+            </>
+          )}
         </div>
         <WindowsField value={t.activeWindows ?? null} onChange={(w) => set('activeWindows', w)} />
         {(t.activeWindows?.length ?? 0) > 0 && (

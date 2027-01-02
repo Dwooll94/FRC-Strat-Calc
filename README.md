@@ -11,7 +11,7 @@ npm test        # simulation unit tests
 - **1 · Game setup** — period lengths (endgame is the last N seconds *of* teleop); game pieces, each with one or
   more sources (feeder, ground, …) that can have a limited supply (piece-limited); scoring targets that accept one or
   more piece types, with an optional slot limit (slot-limited), fill penalties and set bonuses; endgame elements
-  (multi-level, optional carried game pieces); auto actions; ranking-point goals. Presets for 2013 and 2022–2026-style games, plus 2023–2026 Einstein finals with real robots (each finalist fitted to its division component OPRs and to its Einstein tracking; see `docs/elite-action-timings.md`).
+  (multi-level, optional carried game pieces); auto actions; ranking-point goals. Presets for 2013, 2019 and 2022–2026-style games, plus 2023–2026 Einstein finals with real robots (each finalist fitted to its division component OPRs and to its Einstein tracking; see `docs/elite-action-timings.md`).
   Also: a held-piece limit, timed boost windows (2024 amplification, optionally banked until a robot lines up), active windows on targets (2026 hub
   shifts), and set bonuses (2023 links). A **field map** places every pickup source, scoring spot and endgame element, each
   with how robots arrive there: precise stop, drive into a wall, or drive through. A source can be split into several

@@ -76,7 +76,9 @@ export function ResultsTable({ game, robots, results }: { game: GameConfig; robo
                   className="num"
                   title={res.patterns.map((p) => `${p.name}: ${p.cycles} cycles${p.cycles ? ` (avg ${f1(p.avgCycleTime)}s)` : ''}`).join('\n')}
                 >
-                  {res.patterns.length > 1 ? res.patterns.map((p) => p.cycles).join(' + ') : res.cycles.length}
+                  {res.patterns.length > 1
+                    ? `${res.patterns.map((p) => p.cycles).join(' + ')} = ${res.patterns.reduce((a, p) => a + p.cycles, 0)}`
+                    : res.cycles.length}
                 </td>
                 <td className="num">{res.avgCycleTime ? `${f1(res.avgCycleTime)}s` : '—'}</td>
                 {game.targets.map((t) => (

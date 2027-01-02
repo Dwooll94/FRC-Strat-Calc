@@ -394,10 +394,18 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
 
   // ---------- Shared limits ----------
   const counts: Record<string, number> = {};
+  const autoCounts: Record<string, number> = {};
   const capFor = (t: ScoringTarget) => (t.capacity == null ? Infinity : t.capacity * share);
   const room = (t: ScoringTarget, maxCount: number | null = null) => {
     const c = counts[t.id] ?? 0;
-    return Math.max(0, Math.min(capFor(t), maxCount ?? Infinity) - c);
+    const left = Math.max(0, Math.min(capFor(t), maxCount ?? Infinity) - c);
+    const need = t.needs && targets.get(t.needs.targetId);
+    if (!t.needs || !need) return left;
+    // Prerequisite (2019 cargo needs a hatch panel): only slots a piece in the other target has opened.
+    const opened = t.needs.open * share + (counts[need.id] ?? 0) - (t.needs.teleopOnly ? (autoCounts[need.id] ?? 0) : 0) - c;
+    if (opened >= left - EPS) return left;
+    // Less than half a slot open (an expected-value crumb) isn't worth a trip: wait for the next one to open.
+    return opened < 0.5 ? 0 : opened;
   };
   const supplyLeft: Record<string, number> = {};
   for (const s of sources.values()) supplyLeft[s.id] = s.supply == null ? Infinity : s.supply * share;
@@ -592,6 +600,7 @@ function setupAlliance(game: GameConfig, robots: RobotStrategy[], opts: { share?
       if (n <= EPS) return 0;
       if (opens && category === 'teleop' && boostState.get(opens.id)?.armed) openBoost(opens, t);
       counts[target.id] = (counts[target.id] ?? 0) + n;
+      if (category === 'auto') autoCounts[target.id] = (autoCounts[target.id] ?? 0) + n;
       const ppp = category === 'auto' ? target.autoPoints : target.teleopPoints;
       const active = isActive(target, t);
       let pts = active ? n * ppp : 0;
